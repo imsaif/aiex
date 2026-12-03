@@ -182,7 +182,7 @@ export function PatternShowcase() {
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
       <div className="flex flex-col gap-loose text-text-on-band">
-        <div className="flex flex-col gap-tight min-h-[11rem]" aria-live="polite">
+        <div className="flex flex-col gap-tight h-[12.5rem] overflow-hidden" aria-live="polite">
           <p className="text-base text-text-on-band-muted">An airline chat built with the skills</p>
           <p className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
             {current ? current.title : 'A traveller asks to change a flight'}
@@ -203,7 +203,7 @@ export function PatternShowcase() {
                 type="button"
                 aria-pressed={i === a}
                 onClick={() => pick(i)}
-                className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-2 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
+                className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-3 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
                   i === a
                     ? 'text-text-on-band font-bold lg:border-text-on-band'
                     : 'text-text-on-band-muted hover:text-text-on-band lg:border-transparent'
