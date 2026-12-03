@@ -171,23 +171,23 @@ export function PatternShowcase() {
   };
 
   const row = (i: number, extra = '') =>
-    `relative -mx-2.5 -my-2 rounded-lg px-2.5 py-2 outline outline-2 transition-[opacity,transform,outline-color] duration-500 ease-out motion-reduce:transition-none ${
+    `relative -mx-2 -my-1.5 rounded-lg px-2 py-1.5 outline outline-2 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
       i <= a ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
     } ${i === a ? 'outline-demo-outline' : 'outline-transparent'} ${extra}`;
 
   return (
     <div
       ref={rootRef}
-      className="rounded-modal bg-band-surface bg-band-grid p-loose sm:p-roomy lg:p-14 grid gap-roomy lg:gap-14 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] items-start text-left"
+      className="rounded-modal bg-band-surface bg-band-grid p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
-      <div className="flex flex-col gap-loose text-text-on-band pt-tight">
-        <div className="flex flex-col gap-default min-h-[11rem] sm:min-h-[12.5rem]" aria-live="polite">
-          <p className="text-sm text-text-on-band-muted">An airline chat built with the skills</p>
+      <div className="flex flex-col gap-loose text-text-on-band">
+        <div className="flex flex-col gap-tight min-h-[11rem]" aria-live="polite">
+          <p className="text-base text-text-on-band-muted">An airline chat built with the skills</p>
           <p className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
             {current ? current.title : 'A traveller asks to change a flight'}
           </p>
-          <p className="text-base leading-relaxed text-text-on-band-muted">
+          <p className="text-base sm:text-lg leading-relaxed text-text-on-band-muted">
             {current
               ? current.body
               : 'Watch the airline chat answer. Each part of the reply uses one pattern.'}
@@ -195,7 +195,7 @@ export function PatternShowcase() {
         </div>
         <ul
           aria-label="Patterns in this chat"
-          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-1.5 lg:border-l lg:border-band-border"
+          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-0 lg:border-l lg:border-band-border"
         >
           {PATTERNS.map((p, i) => (
             <li key={p.name}>
@@ -203,7 +203,7 @@ export function PatternShowcase() {
                 type="button"
                 aria-pressed={i === a}
                 onClick={() => pick(i)}
-                className={`w-full flex items-center gap-snug text-left text-sm sm:text-base py-2 lg:py-3 lg:px-5 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
+                className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-2 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
                   i === a
                     ? 'text-text-on-band font-bold lg:border-text-on-band'
                     : 'text-text-on-band-muted hover:text-text-on-band lg:border-transparent'
@@ -231,7 +231,7 @@ export function PatternShowcase() {
       </div>
 
       {/* Right: the example chat. */}
-      <div className="rounded-card bg-demo-surface text-demo-text shadow-modal px-default py-loose sm:px-9 sm:py-roomy flex flex-col gap-loose text-sm sm:text-base">
+      <div className="rounded-card bg-demo-surface text-demo-text shadow-modal px-default py-default sm:px-loose sm:py-loose flex flex-col gap-default text-base">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
             <span
@@ -250,16 +250,16 @@ export function PatternShowcase() {
             a >= -1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
           }`}
         >
-          <p className="rounded-2xl rounded-br-md bg-demo-brand text-demo-on-brand px-4 py-2.5 leading-normal">
+          <p className="rounded-2xl rounded-br-md bg-demo-brand text-demo-on-brand px-4 py-2 leading-normal">
             Can I move my Lisbon flight to Friday?
           </p>
-          <span className="text-xs text-demo-muted">Sent 09:41</span>
+          <span className="text-sm text-demo-muted">Sent 09:41</span>
         </div>
 
         <div className="relative">
           {typing && a + 1 === 0 && <TypingDots />}
           <div className={row(0)}>
-            <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2.5 leading-relaxed">
+            <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2 leading-normal">
               Yes. Your fare allows one change for €40.{' '}
               <span className="text-demo-brand underline underline-offset-4">Fare rules, section 4</span>
             </p>
@@ -269,9 +269,9 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 1 && <TypingDots />}
           <div className={row(1)}>
-            <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2.5 leading-relaxed">
+            <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2 leading-normal">
               Friday 14:10 has 4 seats left.{' '}
-              <span className="whitespace-nowrap rounded-pill border border-demo-brand-border px-2 text-xs font-semibold text-demo-brand-strong">
+              <span className="whitespace-nowrap rounded-pill border border-demo-brand-border px-2 text-sm font-semibold text-demo-brand-strong">
                 Checked 2 min ago
               </span>
             </p>
@@ -281,16 +281,22 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 2 && <TypingDots />}
           <div className={row(2)}>
-            <p className="mb-tight leading-relaxed">Here&apos;s the change before I book it:</p>
-            <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-y-0.5 rounded-card border border-demo-border px-4 py-2.5 text-sm">
-              <dt className="text-demo-muted">Flight</dt>
-              <dd>
-                Wed 09:30 → <strong className="text-demo-brand-strong">Fri 14:10</strong>
-              </dd>
-              <dt className="text-demo-muted">Seat</dt>
-              <dd>Stays 14A</dd>
-              <dt className="text-demo-muted">You pay</dt>
-              <dd>€40 today</dd>
+            <p className="mb-1.5 leading-normal">Here&apos;s the change before I book it:</p>
+            <dl className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)] gap-snug rounded-card border border-demo-border px-4 py-2 text-base">
+              <div>
+                <dt className="text-sm text-demo-muted">Flight</dt>
+                <dd className="whitespace-nowrap">
+                  Wed 09:30 → <strong className="text-demo-brand-strong">Fri 14:10</strong>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-demo-muted">Seat</dt>
+                <dd>Stays 14A</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-demo-muted">You pay</dt>
+                <dd>€40 today</dd>
+              </div>
             </dl>
           </div>
         </div>
@@ -298,10 +304,9 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 3 && <TypingDots />}
           <div className={row(3)}>
-            <p className="mb-1.5 leading-relaxed">How would you like to pay?</p>
-            <div className="flex items-center justify-between gap-snug rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-sm">
-              <span>Your saved card ···· 4242</span>
-              <span className="whitespace-nowrap text-xs text-demo-brand underline underline-offset-4">
+            <div className="flex items-center justify-between gap-snug rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-base">
+              <span>Pay with your saved card ···· 4242</span>
+              <span className="whitespace-nowrap text-sm text-demo-brand underline underline-offset-4">
                 Don&apos;t remember it
               </span>
             </div>
@@ -311,20 +316,20 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 4 && <TypingDots />}
           <div className={row(4)}>
-            <div className="flex justify-end gap-tight text-sm font-semibold">
-              <span className="rounded-pill border border-demo-brand-border px-4 py-2 text-demo-brand-strong">
+            <div className="flex items-center justify-between gap-snug">
+              <p className="text-sm text-demo-muted">Saved to your trip history. Undo free for 24 hours.</p>
+              <div className="flex flex-shrink-0 gap-tight text-base font-semibold">
+              <span className="rounded-pill border border-demo-brand-border px-4 py-1.5 text-demo-brand-strong">
                 Keep Wednesday
               </span>
-              <span className="rounded-pill bg-demo-brand px-4 py-2 text-demo-on-brand">Move to Friday</span>
+              <span className="rounded-pill bg-demo-brand px-4 py-1.5 text-demo-on-brand">Move to Friday</span>
+              </div>
             </div>
-            <p className="mt-tight text-right text-xs text-demo-muted">
-              Saved to your trip history. Undo free for 24 hours.
-            </p>
           </div>
         </div>
 
         <div
-          className={`border-t border-demo-border -my-1.5 transition-opacity duration-500 ${
+          className={`border-t border-demo-border -my-1 transition-opacity duration-500 ${
             a >= LAST ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -332,7 +337,7 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 5 && <TypingDots />}
           <div className={row(5)}>
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex items-center justify-between">
               <span className="text-demo-muted">Something else?</span>
               <span className="font-semibold text-demo-brand underline underline-offset-4">Talk to a person</span>
             </div>
