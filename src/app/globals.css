@@ -37,10 +37,6 @@ body {
   --demo-brand-border: #99d5cf;
   --demo-on-brand: #ffffff;
   --demo-outline: #162036;
-  /* The panel the showcase sits in: a softer navy than the newsletter band,
-     so it does not outweigh the headline above it. */
-  --showcase-surface: #2a3552;
-  --showcase-line: #46526f;
 
   /* Clean white background system */
   --background-primary: #ffffff;
@@ -606,13 +602,6 @@ p {
 }
 
 /* Canvas grid background — subtle architectural grid lines, light & dark variants */
-/* Faint white grid on the navy band (homepage pattern showcase). */
-.bg-band-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
 .bg-canvas-grid {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),

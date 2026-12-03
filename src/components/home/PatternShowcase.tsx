@@ -124,6 +124,28 @@ function TypingDots() {
   );
 }
 
+// A Figma-style selection: thin outline, square corner handles and a name
+// tag, so the highlight reads as a designer selecting a layer.
+function Selection({ on, name }: { on: boolean; name: string }) {
+  const handle = 'absolute h-2 w-2 border border-demo-outline bg-demo-surface';
+  return (
+    <span
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 border-2 border-demo-outline transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+        on ? 'opacity-100' : 'opacity-0'
+      }`}
+    >
+      <span className={`${handle} -left-1 -top-1`} />
+      <span className={`${handle} -right-1 -top-1`} />
+      <span className={`${handle} -left-1 -bottom-1`} />
+      <span className={`${handle} -right-1 -bottom-1`} />
+      <span className="absolute -top-2.5 right-3 whitespace-nowrap rounded-sm bg-demo-outline px-1.5 py-0.5 text-xs font-semibold text-demo-on-brand">
+        {name}
+      </span>
+    </span>
+  );
+}
+
 export function PatternShowcase() {
   const [step, setStep] = useState<Step>({ active: -2, typing: false });
   const [paused, setPaused] = useState(false);
@@ -171,31 +193,31 @@ export function PatternShowcase() {
   };
 
   const row = (i: number, extra = '') =>
-    `relative -mx-2 -my-1.5 rounded-lg px-2 py-1.5 outline outline-2 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+    `relative -mx-2 -my-1.5 px-2 py-1.5 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
       i <= a ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-    } ${i === a ? 'outline-demo-outline' : 'outline-transparent'} ${extra}`;
+    } ${extra}`;
 
   return (
     <div
       ref={rootRef}
-      className="rounded-modal bg-demo-panel bg-band-grid p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
+      className="rounded-modal border border-border-primary bg-surface-primary shadow-card p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
-      <div className="flex flex-col gap-loose text-text-on-band">
-        <div className="flex flex-col gap-tight h-[12.5rem] overflow-hidden" aria-live="polite">
-          <p className="text-base text-text-on-band-muted">An airline chat built with the skills</p>
-          <p className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+      <div className="flex flex-col gap-loose text-text-primary">
+        <div className="flex flex-col h-[11rem] overflow-hidden" aria-live="polite">
+          <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
+          <div className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
             {current ? current.title : 'A traveller asks to change a flight'}
-          </p>
-          <p className="text-base sm:text-lg leading-relaxed text-text-on-band-muted">
+          </div>
+          <div className="text-base leading-normal text-text-secondary">
             {current
               ? current.body
               : 'Watch the airline chat answer. Each part of the reply uses one pattern.'}
-          </p>
+          </div>
         </div>
         <ul
           aria-label="Patterns in this chat"
-          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-0 lg:border-l lg:border-demo-line"
+          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-0 lg:border-l lg:border-border-primary"
         >
           {PATTERNS.map((p, i) => (
             <li key={p.name}>
@@ -205,8 +227,8 @@ export function PatternShowcase() {
                 onClick={() => pick(i)}
                 className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-3 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
                   i === a
-                    ? 'text-text-on-band font-bold lg:border-text-on-band'
-                    : 'text-text-on-band-muted hover:text-text-on-band lg:border-transparent'
+                    ? 'text-text-primary font-bold lg:border-text-primary'
+                    : 'text-text-secondary hover:text-text-primary lg:border-transparent'
                 }`}
               >
                 <svg
@@ -230,8 +252,9 @@ export function PatternShowcase() {
         </ul>
       </div>
 
-      {/* Right: the example chat. */}
-      <div className="rounded-card bg-demo-surface text-demo-text shadow-modal px-default py-default sm:px-loose sm:py-loose flex flex-col gap-default text-base">
+      {/* Right: the example chat as a frame on a design canvas. */}
+      <div className="rounded-card bg-background-tertiary bg-dot-pattern p-default sm:p-loose">
+      <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose flex flex-col gap-default text-base">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
             <span
@@ -259,6 +282,7 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 0 && <TypingDots />}
           <div className={row(0)}>
+            <Selection on={a === 0} name={PATTERNS[0].name} />
             <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2 leading-normal">
               Yes. Your fare allows one change for €40.{' '}
               <span className="text-demo-brand underline underline-offset-4">Fare rules, section 4</span>
@@ -269,6 +293,7 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 1 && <TypingDots />}
           <div className={row(1)}>
+            <Selection on={a === 1} name={PATTERNS[1].name} />
             <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2 leading-normal">
               Friday 14:10 has 4 seats left.{' '}
               <span className="whitespace-nowrap rounded-pill border border-demo-brand-border px-2 text-sm font-semibold text-demo-brand-strong">
@@ -281,6 +306,7 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 2 && <TypingDots />}
           <div className={row(2)}>
+            <Selection on={a === 2} name={PATTERNS[2].name} />
             <p className="mb-1.5 leading-normal">Here&apos;s the change before I book it:</p>
             <dl className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)] gap-snug rounded-card border border-demo-border px-4 py-2 text-base">
               <div>
@@ -304,6 +330,7 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 3 && <TypingDots />}
           <div className={row(3)}>
+            <Selection on={a === 3} name={PATTERNS[3].name} />
             <div className="flex items-center justify-between gap-snug rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-base">
               <span>Pay with your saved card ···· 4242</span>
               <span className="whitespace-nowrap text-sm text-demo-brand underline underline-offset-4">
@@ -316,6 +343,7 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 4 && <TypingDots />}
           <div className={row(4)}>
+            <Selection on={a === 4} name={PATTERNS[4].name} />
             <div className="flex items-center justify-between gap-snug">
               <p className="text-sm text-demo-muted">Saved to your trip history. Undo free for 24 hours.</p>
               <div className="flex flex-shrink-0 gap-tight text-base font-semibold">
@@ -337,12 +365,14 @@ export function PatternShowcase() {
         <div className="relative">
           {typing && a + 1 === 5 && <TypingDots />}
           <div className={row(5)}>
+            <Selection on={a === 5} name={PATTERNS[5].name} />
             <div className="flex items-center justify-between">
               <span className="text-demo-muted">Something else?</span>
               <span className="font-semibold text-demo-brand underline underline-offset-4">Talk to a person</span>
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
