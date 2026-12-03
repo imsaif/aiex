@@ -40,6 +40,7 @@ import CompanyLogoCarousel from '@/components/ui/CompanyLogoCarousel';
 import { companyLogos } from '@/data/company-logos';
 import { PATTERN_COUNT } from '@/data/pattern-count';
 import { ClaudeMark } from '@/components/icons/ClaudeMark';
+import { CyclingToolMark } from '@/components/skills/CyclingToolMark';
 import { WorthChecking } from './WorthChecking';
 
 interface ExtendedResults extends AnalysisResults {
@@ -795,24 +796,25 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             below. */}
         <section className="relative pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 md:pb-20 overflow-hidden">
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-3xl mx-auto">
+            <div className="text-center max-w-6xl mx-auto">
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent-primary mb-5 before:content-[''] before:w-8 before:h-px before:bg-accent-primary/40 after:content-[''] after:w-8 after:h-px after:bg-accent-primary/40">
-                Stop shipping AI slop
+                Stop shipping slop
               </p>
               <h1
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-5 sm:mb-6"
+                className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold mb-5 sm:mb-6 text-balance lg:whitespace-nowrap"
                 style={{ color: 'var(--text-hero)' }}
               >
-                Teach Claude to design AI features people trust
+                AIUX skills for your AI tool
               </h1>
               {/* One offer per line (2026-12-03). The old hero promised skills
                   made from "your design", described the audit underneath, then
                   sent the button back to the skills: three promises, so nobody
                   could tell whether they were getting a download or an audit.
-                  The skills lead; the audit is the link under the button, for
-                  people who do not use Claude. */}
+                  The skills lead; the audit stays reachable from the menu and
+                  from the skills box. */}
               <p className="text-sm sm:text-base md:text-lg text-text-secondary mb-8 sm:mb-10 text-balance max-w-2xl mx-auto">
-                {PATTERN_COUNT} free skills for Claude Code and the Claude app.
+                {PATTERN_COUNT} free patterns that help <CyclingToolMark /> design AI features
+                people trust.
               </p>
 
               {/* CTA — moved into the hero text zone so the email form sits
@@ -831,16 +833,6 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
                     isUnlocked={isUnlocked}
                   />
                 )}
-                {/* Straight to the audit, past the skills box: this is for
-                    people who said no to Claude, so the box would ask again. */}
-                <Link
-                  href="/audit"
-                  prefetch={false}
-                  onClick={() => trackAuditEvent('home_audit_link_clicked')}
-                  className="text-sm text-text-secondary underline underline-offset-4 hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-input"
-                >
-                  Not using Claude? Upload a screenshot and see which patterns your design is missing.
-                </Link>
               </div>
             </div>
 
