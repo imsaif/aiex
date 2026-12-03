@@ -7,7 +7,6 @@ import {
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  XMarkIcon,
   ArrowPathIcon,
   LightBulbIcon,
   ArrowDownTrayIcon,
@@ -29,10 +28,7 @@ const SHOW_RESULTS_CHAT = false;
 import type { SavedAudit } from '@/hooks/useSavedAudits';
 import type { AnalysisResults, TopGap, ProductContext } from '@/types/audit';
 import { GapCard } from './GapCard';
-import { DemoProductMockup, DEMO_PINS } from './DemoProductMockup';
-import { LaptopFrame } from './LaptopFrame';
-import { PhoneFrame } from './PhoneFrame';
-import { DemoChatMockup } from './DemoChatMockup';
+import { PatternShowcase } from '@/components/home/PatternShowcase';
 import { trackAuditEvent } from '@/lib/audit/analytics';
 import { CHAT_SUGGESTIONS } from './shared';
 import { PaywallInlineCapture } from './PaywallInlineCapture';
@@ -100,61 +96,6 @@ function withFocusSuppress(onClick: () => void) {
       e.currentTarget.blur();
     },
   };
-}
-
-function GapSidePanel({ gap, pinNumber, onClose }: { gap: TopGap; pinNumber: number; onClose: () => void }) {
-  // Lock body scroll while the mobile bottom sheet is open so it doesn't
-  // double-scroll with the page underneath. No-op on desktop (the side
-  // panel is contained within the canvas).
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const isMobile = window.matchMedia('(max-width: 1023px)').matches;
-    if (!isMobile) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previous; };
-  }, []);
-
-  return (
-    <>
-      {/* Backdrop: fixed full-screen on mobile, absolute within canvas on desktop. */}
-      <button
-        onClick={onClose}
-        aria-label="Close panel"
-        className="fixed lg:absolute inset-0 bg-black/50 lg:bg-black/30 z-modal lg:z-sticky cursor-pointer animate-fade-in"
-      />
-      {/* Sheet: fixed bottom sheet on mobile, right-anchored side panel on desktop. */}
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Pattern detected: ${gap.pattern}`}
-        className="fixed lg:absolute inset-x-0 bottom-0 lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-0 w-full lg:w-[420px] max-h-[85vh] lg:max-h-none z-toast lg:z-overlay bg-background-primary border-t lg:border-t-0 lg:border-l border-border-primary shadow-xl overflow-y-auto overscroll-contain rounded-t-2xl lg:rounded-none animate-slide-up lg:animate-slide-in"
-      >
-        {/* Drag handle (mobile only) — visual affordance for the bottom-sheet pattern. */}
-        <div className="lg:hidden flex justify-center pt-2.5 pb-1" aria-hidden>
-          <div className="w-10 h-1.5 rounded-full bg-border-primary" />
-        </div>
-        <div className="sticky top-0 flex items-center justify-between px-5 py-4 border-b border-border-primary bg-background-primary">
-          <div className="flex items-center gap-2.5">
-            <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent-primary text-white dark:text-gray-900 text-sm font-bold">
-              {pinNumber}
-            </span>
-            <p className="text-sm font-semibold uppercase tracking-wider text-text-tertiary">Pattern detected</p>
-          </div>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="p-1.5 rounded-md hover:bg-background-secondary cursor-pointer"
-          >
-            <XMarkIcon className="w-5 h-5 text-text-tertiary" />
-          </button>
-        </div>
-        <div className="p-5">
-          <GapCard gap={gap} />
-        </div>
-      </aside>
-    </>
-  );
 }
 
 function FormattedChatMessage({ content }: { content: string }) {
@@ -552,9 +493,10 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
   // Optional "see it on your screenshot" disclosure
   const [showScreenshot, setShowScreenshot] = useState(false);
 
-  // Pin → side panel (demo mode)
-  const [openPin, setOpenPin] = useState<number | null>(null);
-  const [hoveredPin, setHoveredPin] = useState<number | null>(null);
+  // Pin state. Only the old homepage mockup ever set these (it was replaced
+  // by PatternShowcase on 2026-12-03), so in the results view they stay null.
+  const [openPin] = useState<number | null>(null);
+  const [hoveredPin] = useState<number | null>(null);
 
   // The rotating status messages, the pattern-scan checklist and the elapsed
   // timer that paced the progress bar all belonged to the old analysing screen.
@@ -785,9 +727,6 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
 
   // ----- Demo view: full-bleed dashboard mockup with clickable pins + side panel -----
   if (showDemoCTA) {
-    const openGap = openPin ? topGaps[openPin - 1] : null;
-    const openPinMeta = openPin ? DEMO_PINS.find(p => p.index === openPin) : null;
-
     return (
       <div className="relative">
         {/* Hero zone — transparent so the page background (solid + dot
@@ -851,65 +790,13 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
               </div>
             </div>
 
-            {/* Multi-device composition — laptop + glass phone laid out
-                side-by-side at center, vertically aligned. Hidden below md
-                because the desktop dashboard mockup can't reflow into a
-                phone-width viewport; mobile users see the gap list below
-                instead, which carries the same audit context. */}
+            {/* Pattern showcase (2026-12-03): an example chat that builds up
+                one reply at a time, each reply outlined while the left side
+                names its pattern. Replaced the laptop + phone audit mockup,
+                which showed what an audit finds rather than what the skills
+                make. */}
             <div className="relative mt-12 sm:mt-16 md:mt-20">
-              <div className="hidden md:flex items-center justify-center gap-6 lg:gap-10">
-                <div className="flex-1 max-w-3xl lg:max-w-4xl min-w-0">
-                  <LaptopFrame>
-                    <DemoProductMockup
-                      activePin={openPin ?? hoveredPin}
-                      onPinClick={(idx) => {
-                        setOpenPin(idx);
-                      }}
-                      onPinHover={setHoveredPin}
-                    />
-                  </LaptopFrame>
-                </div>
-
-                <div className="hidden md:block flex-shrink-0">
-                  <PhoneFrame>
-                    <DemoChatMockup
-                      activePin={openPin ?? hoveredPin}
-                      onPinClick={(idx) => {
-                        setOpenPin(idx);
-                      }}
-                      onPinHover={setHoveredPin}
-                    />
-                  </PhoneFrame>
-                </div>
-              </div>
-
-              {/* Mobile-only prototype — same DemoProductMockup as desktop but
-                  rendered in its responsive stacked layout with mobile pin
-                  positions. Each pin opens the same bottom-sheet flow. */}
-              <div className="md:hidden">
-                <div className="text-center mb-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-primary mb-2">
-                    Example audit
-                  </p>
-                  <p className="text-base text-text-secondary leading-relaxed max-w-xs mx-auto">
-                    Tap a numbered pin to see the fix.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-border-primary overflow-hidden shadow-md">
-                  <DemoProductMockup
-                    activePin={openPin ?? hoveredPin}
-                    onPinClick={(idx) => {
-                      setOpenPin(idx);
-                    }}
-                    onPinHover={setHoveredPin}
-                  />
-                </div>
-              </div>
-
-              {/* Slide-in side panel */}
-              {openGap && openPinMeta && openPin !== null && (
-                <GapSidePanel gap={openGap} pinNumber={openPin} onClose={() => setOpenPin(null)} />
-              )}
+              <PatternShowcase />
             </div>
           </div>
         </section>
@@ -934,7 +821,6 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
   const pinsForActiveScreenshot = topPinnedIssues
     .map((_, i) => ({ index: i + 1, ...REAL_PIN_POSITIONS[i], screenshotIdx: pinAssignments[i] }))
     .filter((p) => p.screenshotIdx === activeScreenshotIndex);
-  const realOpenGap = openPin ? topPinnedIssues[openPin - 1] : null;
 
   const surfaceDescription = (results as ExtendedResults | null)?.surfaceDescription;
   const noFindings = topPinnedIssues.length === 0;

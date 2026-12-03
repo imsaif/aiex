@@ -44,6 +44,22 @@ export default {
           surface: 'var(--band-surface)',
           border: 'var(--band-border)',
         },
+        // The example airline chat in the homepage pattern showcase. A
+        // made-up product, so it deliberately does not use aiux colours;
+        // same values in both themes (see globals.css).
+        demo: {
+          surface: 'var(--demo-surface)',
+          text: 'var(--demo-text)',
+          muted: 'var(--demo-muted)',
+          border: 'var(--demo-border)',
+          bubble: 'var(--demo-bubble)',
+          brand: 'var(--demo-brand)',
+          'brand-strong': 'var(--demo-brand-strong)',
+          'brand-subtle': 'var(--demo-brand-subtle)',
+          'brand-border': 'var(--demo-brand-border)',
+          'on-brand': 'var(--demo-on-brand)',
+          outline: 'var(--demo-outline)',
+        },
         tint: {
           surface: 'var(--tint-surface)',
           card: 'var(--tint-card)',

@@ -1,0 +1,344 @@
+'use client';
+
+/**
+ * Homepage pattern showcase (2026-12-03): replaces the laptop + phone audit
+ * mockup under the hero. An example airline chat builds up one reply at a
+ * time; each reply is one pattern, outlined while the left side names it.
+ *
+ * The chat is a made-up product, so it uses its own teal (`demo-*` tokens)
+ * rather than aiux navy. The only aiux mark inside it is the outline.
+ *
+ * Every row is always rendered and hidden with opacity, so the panel never
+ * changes height as the chat builds. Plain CSS transitions only: this sits
+ * on the homepage, so no animation library (see performance.md).
+ */
+
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+
+type Pattern = { name: string; title: string; body: string; icon: ReactNode };
+
+// Glyphs copied from the newsletter band drawings (public/images/newsletter/band)
+// so each pattern has the same icon here as in the newsletter.
+const PATTERNS: Pattern[] = [
+  {
+    name: 'Explainable AI',
+    title: 'Says where the answer came from',
+    body: 'The reply links to the fare rule it used, so people can check it.',
+    icon: (
+      <>
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </>
+    ),
+  },
+  {
+    name: 'Confidence Visualization',
+    title: 'Says how fresh and how sure it is',
+    body: 'Seat counts change. It says when it last checked.',
+    icon: (
+      <>
+        <path d="m12 14 4-4" />
+        <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+      </>
+    ),
+  },
+  {
+    name: 'Intent Preview',
+    title: 'Shows the change before you commit',
+    body: 'Old flight, new flight, seat and price, before anything is booked.',
+    icon: (
+      <>
+        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+        <circle cx="12" cy="12" r="3" />
+      </>
+    ),
+  },
+  {
+    name: 'Selective Memory',
+    title: 'Remembers what helps, and lets you say no',
+    body: 'It offers the saved card, with a way to make it forget.',
+    icon: (
+      <>
+        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+        <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
+        <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" />
+        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+        <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+        <path d="M19.938 10.5a4 4 0 0 1 .585.396" />
+        <path d="M6 18a4 4 0 0 1-1.967-.516" />
+        <path d="M19.967 17.484A4 4 0 0 1 18 18" />
+      </>
+    ),
+  },
+  {
+    name: 'Action Audit Trail',
+    title: 'Keeps a record you can undo',
+    body: 'The change is saved to the trip history and can be reversed for a day.',
+    icon: (
+      <>
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M12 7v5l4 2" />
+      </>
+    ),
+  },
+  {
+    name: 'Graceful Handoff',
+    title: 'A person is one tap away',
+    body: 'When the chat is not enough, a human takes over without starting again.',
+    icon: (
+      <>
+        <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+        <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+        <path d="m21 3 1 11h-2" />
+        <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+        <path d="M3 4h8" />
+      </>
+    ),
+  },
+];
+
+const LAST = PATTERNS.length - 1;
+const HOLD_MS = 3200; // each reply stays highlighted this long
+const TYPING_MS = 1000; // typing dots before each reply
+const ASK_MS = 1400; // the question on its own before the first reply
+
+// active: -2 empty chat, -1 question sent, 0..5 the reply for that pattern.
+type Step = { active: number; typing: boolean };
+
+function TypingDots() {
+  return (
+    <span
+      className="absolute left-0 top-0 flex gap-1 rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-3"
+      aria-hidden
+    >
+      {[0, 150, 300].map((d) => (
+        <span
+          key={d}
+          className="h-1.5 w-1.5 rounded-full bg-demo-muted animate-pulse motion-reduce:animate-none"
+          style={{ animationDelay: `${d}ms` }}
+        />
+      ))}
+    </span>
+  );
+}
+
+export function PatternShowcase() {
+  const [step, setStep] = useState<Step>({ active: -2, typing: false });
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // People who turn motion off get the whole chat at once, standing still.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setStep({ active: LAST, typing: false });
+      setPaused(true);
+    }
+  }, []);
+
+  // Only play while the panel is on screen, so nobody scrolls down to a
+  // chat that is halfway through.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !visible) return;
+    const { active, typing } = step;
+    let ms: number;
+    let next: Step;
+    if (active === -2) [ms, next] = [600, { active: -1, typing: false }];
+    else if (typing) [ms, next] = [TYPING_MS, { active: active + 1, typing: false }];
+    else if (active >= LAST) [ms, next] = [HOLD_MS, { active: -2, typing: false }];
+    else [ms, next] = [active === -1 ? ASK_MS : HOLD_MS, { active, typing: true }];
+    const t = window.setTimeout(() => setStep(next), ms);
+    return () => window.clearTimeout(t);
+  }, [step, paused, visible]);
+
+  const { active: a, typing } = step;
+  const current = a >= 0 ? PATTERNS[a] : null;
+
+  // Choosing a pattern stops the cycle, so it stays on what the reader picked.
+  const pick = (i: number) => {
+    setPaused(true);
+    setStep({ active: i, typing: false });
+  };
+
+  const row = (i: number, extra = '') =>
+    `relative -mx-2.5 -my-2 rounded-lg px-2.5 py-2 outline outline-2 transition-[opacity,transform,outline-color] duration-500 ease-out motion-reduce:transition-none ${
+      i <= a ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+    } ${i === a ? 'outline-demo-outline' : 'outline-transparent'} ${extra}`;
+
+  return (
+    <div
+      ref={rootRef}
+      className="rounded-modal bg-band-surface bg-band-grid p-loose sm:p-roomy lg:p-14 grid gap-roomy lg:gap-14 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] items-start text-left"
+    >
+      {/* Left: the pattern the chat is showing, and all six to jump between. */}
+      <div className="flex flex-col gap-loose text-text-on-band pt-tight">
+        <div className="flex flex-col gap-default min-h-[11rem] sm:min-h-[12.5rem]" aria-live="polite">
+          <p className="text-sm text-text-on-band-muted">An airline chat built with the skills</p>
+          <p className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+            {current ? current.title : 'A traveller asks to change a flight'}
+          </p>
+          <p className="text-base leading-relaxed text-text-on-band-muted">
+            {current
+              ? current.body
+              : 'Watch the airline chat answer. Each part of the reply uses one pattern.'}
+          </p>
+        </div>
+        <ul
+          aria-label="Patterns in this chat"
+          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-1.5 lg:border-l lg:border-band-border"
+        >
+          {PATTERNS.map((p, i) => (
+            <li key={p.name}>
+              <button
+                type="button"
+                aria-pressed={i === a}
+                onClick={() => pick(i)}
+                className={`w-full flex items-center gap-snug text-left text-sm sm:text-base py-2 lg:py-3 lg:px-5 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
+                  i === a
+                    ? 'text-text-on-band font-bold lg:border-text-on-band'
+                    : 'text-text-on-band-muted hover:text-text-on-band lg:border-transparent'
+                }`}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                  className="flex-shrink-0"
+                >
+                  {p.icon}
+                </svg>
+                {p.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Right: the example chat. */}
+      <div className="rounded-card bg-demo-surface text-demo-text shadow-modal px-default py-loose sm:px-9 sm:py-roomy flex flex-col gap-loose text-sm sm:text-base">
+        <div className="flex items-center justify-between">
+          <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
+            <span
+              className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-demo-brand text-demo-on-brand text-xs"
+              aria-hidden
+            >
+              ✈
+            </span>
+            Trip help
+          </p>
+          <span className="h-2 w-2 rounded-full bg-status-success" aria-hidden />
+        </div>
+
+        <div
+          className={`self-end max-w-[80%] flex flex-col items-end gap-1 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+            a >= -1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+          }`}
+        >
+          <p className="rounded-2xl rounded-br-md bg-demo-brand text-demo-on-brand px-4 py-2.5 leading-normal">
+            Can I move my Lisbon flight to Friday?
+          </p>
+          <span className="text-xs text-demo-muted">Sent 09:41</span>
+        </div>
+
+        <div className="relative">
+          {typing && a + 1 === 0 && <TypingDots />}
+          <div className={row(0)}>
+            <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2.5 leading-relaxed">
+              Yes. Your fare allows one change for €40.{' '}
+              <span className="text-demo-brand underline underline-offset-4">Fare rules, section 4</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="relative">
+          {typing && a + 1 === 1 && <TypingDots />}
+          <div className={row(1)}>
+            <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2.5 leading-relaxed">
+              Friday 14:10 has 4 seats left.{' '}
+              <span className="whitespace-nowrap rounded-pill border border-demo-brand-border px-2 text-xs font-semibold text-demo-brand-strong">
+                Checked 2 min ago
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div className="relative">
+          {typing && a + 1 === 2 && <TypingDots />}
+          <div className={row(2)}>
+            <p className="mb-tight leading-relaxed">Here&apos;s the change before I book it:</p>
+            <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-y-0.5 rounded-card border border-demo-border px-4 py-2.5 text-sm">
+              <dt className="text-demo-muted">Flight</dt>
+              <dd>
+                Wed 09:30 → <strong className="text-demo-brand-strong">Fri 14:10</strong>
+              </dd>
+              <dt className="text-demo-muted">Seat</dt>
+              <dd>Stays 14A</dd>
+              <dt className="text-demo-muted">You pay</dt>
+              <dd>€40 today</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div className="relative">
+          {typing && a + 1 === 3 && <TypingDots />}
+          <div className={row(3)}>
+            <p className="mb-1.5 leading-relaxed">How would you like to pay?</p>
+            <div className="flex items-center justify-between gap-snug rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-sm">
+              <span>Your saved card ···· 4242</span>
+              <span className="whitespace-nowrap text-xs text-demo-brand underline underline-offset-4">
+                Don&apos;t remember it
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative">
+          {typing && a + 1 === 4 && <TypingDots />}
+          <div className={row(4)}>
+            <div className="flex justify-end gap-tight text-sm font-semibold">
+              <span className="rounded-pill border border-demo-brand-border px-4 py-2 text-demo-brand-strong">
+                Keep Wednesday
+              </span>
+              <span className="rounded-pill bg-demo-brand px-4 py-2 text-demo-on-brand">Move to Friday</span>
+            </div>
+            <p className="mt-tight text-right text-xs text-demo-muted">
+              Saved to your trip history. Undo free for 24 hours.
+            </p>
+          </div>
+        </div>
+
+        <div
+          className={`border-t border-demo-border -my-1.5 transition-opacity duration-500 ${
+            a >= LAST ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        <div className="relative">
+          {typing && a + 1 === 5 && <TypingDots />}
+          <div className={row(5)}>
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-demo-muted">Something else?</span>
+              <span className="font-semibold text-demo-brand underline underline-offset-4">Talk to a person</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -22,6 +22,22 @@ body {
 }
 
 :root {
+  /* Homepage pattern showcase: the example airline chat. A made-up product,
+     so it has its own teal instead of aiux navy. Set only here, so it keeps
+     the same values in both themes (it is a picture of someone else's app).
+     --demo-outline is the aiux highlight that points at each pattern. */
+  --demo-surface: #ffffff;
+  --demo-text: #20294C;
+  --demo-muted: #64748b;
+  --demo-border: #e5e7eb;
+  --demo-bubble: #f1f5f4;
+  --demo-brand: #0f766e;
+  --demo-brand-strong: #0f5f58;
+  --demo-brand-subtle: #f3faf9;
+  --demo-brand-border: #99d5cf;
+  --demo-on-brand: #ffffff;
+  --demo-outline: #162036;
+
   /* Clean white background system */
   --background-primary: #ffffff;
   --background-secondary: #fafafa;
@@ -586,6 +602,13 @@ p {
 }
 
 /* Canvas grid background — subtle architectural grid lines, light & dark variants */
+/* Faint white grid on the navy band (homepage pattern showcase). */
+.bg-band-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
 .bg-canvas-grid {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
