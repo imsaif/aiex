@@ -7,9 +7,11 @@ import { PATTERN_COUNT } from '@/data/pattern-count';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: `AI UX Audit: Turn Your Design Into Claude Skills`,
+  // Matches the hero (2026-12-03). "Audit" stays in the title because the
+  // page ranks for audit searches today (see the keywords below).
+  title: `AIUX Skills for Your AI Tool: Free AI UX Patterns and Audit`,
   description:
-    `Upload any AI interface screenshot. See which of ${PATTERN_COUNT} patterns from 50+ shipped products you are missing, and take them away as Claude Code skills. Free, no signup.`,
+    `${PATTERN_COUNT} free AI UX patterns as skills that help Claude, Cursor, Copilot and Codex design AI features people trust. Or audit a screenshot. Free.`,
   keywords: [
     'ai ux audit',
     'ai ux audit tool',
@@ -34,9 +36,9 @@ export const metadata: Metadata = {
     canonical: 'https://www.aiuxdesign.guide/',
   },
   openGraph: {
-    title: `AI UX Audit: Turn Your Design Into Claude Skills`,
+    title: `AIUX Skills for Your AI Tool`,
     description:
-      `Upload a screenshot. See which of ${PATTERN_COUNT} patterns you are missing and take them as Claude skills. Free, no signup.`,
+      `${PATTERN_COUNT} free AI UX patterns that help Claude, Cursor, Copilot and Codex design AI features people trust. Free, no signup.`,
     url: 'https://www.aiuxdesign.guide/',
     siteName: 'AI UX Design Guide',
     type: 'website',
@@ -45,15 +47,15 @@ export const metadata: Metadata = {
         url: '/images/og/og-pattern-default.png',
         width: 1200,
         height: 630,
-        alt: `AI UX Audit Tool — Score your AI interface against ${PATTERN_COUNT} proven design patterns`,
+        alt: `AIUX skills for your AI tool: ${PATTERN_COUNT} free AI UX patterns`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `AI UX Audit: Turn Your Design Into Claude Skills`,
+    title: `AIUX Skills for Your AI Tool`,
     description:
-      `Upload a screenshot. See which of ${PATTERN_COUNT} patterns you are missing and take them as Claude skills. Free.`,
+      `${PATTERN_COUNT} free AI UX patterns that help Claude, Cursor, Copilot and Codex design AI features people trust. Free.`,
     images: ['/images/og/og-pattern-default.png'],
     creator: '@aiuxdesignguide',
   },
