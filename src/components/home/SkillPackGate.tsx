@@ -21,7 +21,9 @@ import { PackBand } from '@/components/skills/PackBand';
 import { SkillFormatMarks } from '@/components/skills/SkillFormatMarks';
 
 /**
- * Homepage-only email gate for the full pattern skill pack.
+ * The offer of the full pattern skill pack. Since 2026-12-03 the download needs
+ * no email; giving one is optional and adds a copy by email plus the newsletter.
+ * (It began as an email gate; 10 of 229 people shown it gave an address.)
  *
  * Why this exists, and why here rather than after the audit:
  *
@@ -41,7 +43,7 @@ import { SkillFormatMarks } from '@/components/skills/SkillFormatMarks';
 const BENEFITS = [
   `One skill file per pattern, all ${PATTERN_COUNT}`,
   'Ask your AI tool to use them while it designs',
-  'Daily AI UX newsletter (unsubscribe anytime)',
+  'No email needed; the daily newsletter is optional',
 ];
 
 const TARGET_ICONS: Record<PackTarget, typeof CommandLineIcon> = {
@@ -203,8 +205,11 @@ function DoneSteps({
   source,
   footer,
   where = 'dialog',
+  emailed = false,
 }: {
   target: PackTarget;
+  /** An address was given, so a copy is on its way by email. */
+  emailed?: boolean;
   source: NewsletterSource;
   /** Which screen this sits on, so Copy presses can be told apart. */
   where?: 'dialog' | 'pattern_page';
@@ -228,7 +233,10 @@ function DoneSteps({
           >
             {guide.doneTitle}
           </h2>
-          <p className="mt-1 text-sm text-text-secondary">{guide.doneIntro}</p>
+          <p className="mt-1 text-sm text-text-secondary">
+            {guide.doneIntro}
+            {emailed && ' We emailed you a copy too.'}
+          </p>
         </div>
       </div>
 
@@ -309,9 +317,12 @@ export function SkillPackGate({
   source = 'homepage-skills-pack',
 }: SkillPackGateProps) {
   const [email, setEmail] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  // Which route is working, so only that button says so.
+  const [busy, setBusy] = useState<'download' | 'email' | null>(null);
+  const isLoading = busy !== null;
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [emailed, setEmailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   // Which package to build. Starts on Not sure yet: it is right whatever tool
   // someone uses (an example first, then a choice). A Claude Code default once
@@ -363,6 +374,76 @@ export function SkillPackGate({
     return () => observer.disconnect();
   }, [source]);
 
+  // The target this instance will build for. The compact variant has no
+  // chooser, so it counts as not sure.
+  const resolveTarget = (): PackTarget | null => chosen ?? (variant === 'compact' ? 'unsure' : null);
+
+  /**
+   * Build the pack from the whole library and save it. No audit is involved, so
+   * there are no audits to attach. Shared by both routes to the files: the plain
+   * download and the optional email.
+   */
+  const buildAndSavePack = async (target: PackTarget, withEmail: boolean) => {
+    const [
+      { default: patterns },
+      { composeSkillPack, skillPackFilename },
+      { composeSingleSkillZipEntries, singleSkillFilename },
+      { saveBlob },
+    ] = await Promise.all([
+      import('@/data/patterns'),
+      import('@/lib/skills/composePack'),
+      import('@/lib/skills/composeSingleSkill'),
+      import('@/lib/skills/auditPack'),
+    ]);
+
+    // Same guidance either way — only the arrangement differs.
+    const files =
+      target === 'code'
+        ? composeSkillPack(patterns, [])
+        : composeSingleSkillZipEntries(patterns);
+    const filename = target === 'code' ? skillPackFilename() : singleSkillFilename();
+
+    const { zipSync, strToU8 } = await import('fflate');
+    const zippable = Object.fromEntries(
+      Object.entries(files).map(([path, contents]) => [path, strToU8(contents)])
+    );
+    saveBlob(
+      new Blob([zipSync(zippable, { level: 6 }) as BlobPart], { type: 'application/zip' }),
+      filename
+    );
+
+    // `withEmail` separates the two routes, so downloads per week can be
+    // compared with the weeks when an email was required (before 2026-12-03).
+    trackAuditEvent('skills_gate_pack_downloaded', {
+      skillCount: patterns.length,
+      source,
+      target,
+      withEmail,
+    });
+  };
+
+  // The main route since 2026-12-03: the files, no email. Only 10 of 229 people
+  // shown the email-first version in Oct-Dec 2026 gave an address.
+  const handleDownload = async () => {
+    setError(null);
+    const target = resolveTarget();
+    if (!target) {
+      setError(CHOOSE_ERROR);
+      return;
+    }
+
+    setBusy('download');
+    try {
+      await buildAndSavePack(target, false);
+      setSuccess(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  // The optional route: subscribe, download, and email a copy.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -373,14 +454,13 @@ export function SkillPackGate({
       return;
     }
 
-    // The compact variant has no chooser, so it counts as not sure.
-    const target = chosen ?? (variant === 'compact' ? 'unsure' : null);
+    const target = resolveTarget();
     if (!target) {
       setError(CHOOSE_ERROR);
       return;
     }
 
-    setIsLoading(true);
+    setBusy('email');
 
     try {
       const response = await fetch('/api/newsletter/subscribe', {
@@ -401,37 +481,7 @@ export function SkillPackGate({
 
       trackAuditEvent('skills_gate_submitted', { source, target });
 
-      // Build the pack from the whole library. No audit is involved, so there
-      // are no audits to attach.
-      const [
-        { default: patterns },
-        { composeSkillPack, skillPackFilename },
-        { composeSingleSkillZipEntries, singleSkillFilename },
-        { saveBlob },
-      ] = await Promise.all([
-        import('@/data/patterns'),
-        import('@/lib/skills/composePack'),
-        import('@/lib/skills/composeSingleSkill'),
-        import('@/lib/skills/auditPack'),
-      ]);
-
-      // Same guidance either way — only the arrangement differs.
-      const files =
-        target === 'code'
-          ? composeSkillPack(patterns, [])
-          : composeSingleSkillZipEntries(patterns);
-      const filename = target === 'code' ? skillPackFilename() : singleSkillFilename();
-
-      const { zipSync, strToU8 } = await import('fflate');
-      const zippable = Object.fromEntries(
-        Object.entries(files).map(([path, contents]) => [path, strToU8(contents)])
-      );
-      saveBlob(
-        new Blob([zipSync(zippable, { level: 6 }) as BlobPart], { type: 'application/zip' }),
-        filename
-      );
-
-      trackAuditEvent('skills_gate_pack_downloaded', { skillCount: patterns.length, source, target });
+      await buildAndSavePack(target, true);
 
       // Email a copy too, best-effort. The download above races the navigation
       // that follows, and some browsers cancel a blob download when the page
@@ -446,12 +496,13 @@ export function SkillPackGate({
         /* already downloaded; nothing to tell the visitor */
       });
 
+      setEmailed(true);
       setSuccess(true);
     } catch (err) {
       // Say what happened rather than leaving a dead button.
       setError(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
-      setIsLoading(false);
+      setBusy(null);
     }
   };
 
@@ -494,6 +545,7 @@ export function SkillPackGate({
             <DoneSteps
               target={chosen ?? 'unsure'}
               source={source}
+              emailed={emailed}
               footer={
                 <button
                   type="button"
@@ -558,30 +610,44 @@ export function SkillPackGate({
           />
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-default flex flex-col gap-snug">
-          <label htmlFor="skill-pack-email" className="sr-only">
-            Email address
+        {/* The files first, no email. The email row below is optional and
+            says plainly what it adds. */}
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={isLoading}
+          className="mt-default self-start inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill bg-accent-primary text-text-on-accent text-sm font-semibold hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
+        >
+          <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
+          {busy === 'download' ? 'Building\u2026' : `Download the ${PATTERN_COUNT} skills`}
+        </button>
+        <p className="mt-tight w-0 min-w-full text-sm text-text-secondary">Free and MIT licensed. No email needed.</p>
+
+        <form onSubmit={handleSubmit} className="mt-loose flex flex-col gap-snug border-t border-border-primary pt-default">
+          <label htmlFor="skill-pack-email" className="w-0 min-w-full text-sm text-text-secondary">
+            Optional: get a copy by email and the daily AI UX newsletter. Unsubscribe anytime.
           </label>
-          <input
-            id="skill-pack-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@company.com"
-            autoComplete="email"
-            disabled={isLoading}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? 'skill-pack-error' : 'skill-pack-terms'}
-            className="flex-1 min-w-0 px-4 py-3 rounded-pill border border-border-primary bg-surface-primary text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-primary disabled:opacity-60"
-          />
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill bg-accent-primary text-text-on-accent text-sm font-semibold hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
-          >
-            <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
-            {isLoading ? 'Sending…' : 'Send me the skills'}
-          </button>
+          <div className="flex flex-col sm:flex-row gap-tight">
+            <input
+              id="skill-pack-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@company.com"
+              autoComplete="email"
+              disabled={isLoading}
+              aria-invalid={error && error !== CHOOSE_ERROR ? true : undefined}
+              aria-describedby={error ? 'skill-pack-error' : undefined}
+              className="flex-1 min-w-0 px-4 py-3 rounded-pill border border-border-primary bg-surface-primary text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-primary disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-pill border-2 border-accent-primary bg-surface-primary text-accent-primary text-sm font-semibold hover:bg-accent-primary hover:text-text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
+            >
+              {busy === 'email' ? 'Sending\u2026' : 'Email me a copy'}
+            </button>
+          </div>
         </form>
 
         {error && (
@@ -589,10 +655,6 @@ export function SkillPackGate({
             {error}
           </p>
         )}
-
-        <p id="skill-pack-terms" className="mt-3 w-0 min-w-full text-sm text-text-secondary">
-          Free and MIT licensed. Includes the daily newsletter, unsubscribe anytime.
-        </p>
         </div>
 
         {/* The no-email path, stated rather than implied. Someone who does not
@@ -713,7 +775,7 @@ export function SkillPackGate({
 
         {success ? (
           <div className="mt-8 overflow-hidden rounded-card border border-border-primary bg-surface-primary">
-            <DoneSteps target={chosen ?? 'unsure'} source={source} where="pattern_page" />
+            <DoneSteps target={chosen ?? 'unsure'} source={source} where="pattern_page" emailed={emailed} />
           </div>
         ) : (
           <>
@@ -727,30 +789,43 @@ export function SkillPackGate({
               invalid={error === CHOOSE_ERROR}
             />
           </div>
-          <form onSubmit={handleSubmit} className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-            <label htmlFor="skill-pack-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="skill-pack-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
-              autoComplete="email"
-              disabled={isLoading}
-              aria-invalid={error ? true : undefined}
-              aria-describedby={error ? 'skill-pack-error' : undefined}
-              className="flex-1 sm:max-w-xs px-4 py-3 rounded-full border border-border-primary bg-surface-primary text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-primary disabled:opacity-60"
-            />
+          <div className="mt-5 flex flex-col items-center gap-tight">
             <button
-              type="submit"
+              type="button"
+              onClick={handleDownload}
               disabled={isLoading}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent-primary text-text-on-accent font-medium hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill bg-accent-primary text-text-on-accent font-medium hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
             >
               <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
-              {isLoading ? 'Building your pack…' : `Send me the ${PATTERN_COUNT} skills`}
+              {busy === 'download' ? 'Building your pack\u2026' : `Download the ${PATTERN_COUNT} skills`}
             </button>
+            <p className="text-sm text-text-secondary">Free and MIT licensed. No email needed.</p>
+          </div>
+          <form onSubmit={handleSubmit} className="mt-loose border-t border-border-primary pt-loose">
+            <label htmlFor="skill-pack-email" className="block text-sm text-text-secondary">
+              Optional: get a copy by email and the daily AI UX newsletter. Unsubscribe anytime.
+            </label>
+            <div className="mt-snug flex flex-col sm:flex-row gap-snug justify-center">
+              <input
+                id="skill-pack-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com"
+                autoComplete="email"
+                disabled={isLoading}
+                aria-invalid={error && error !== CHOOSE_ERROR ? true : undefined}
+                aria-describedby={error ? 'skill-pack-error' : undefined}
+                className="flex-1 sm:max-w-xs px-4 py-3 rounded-pill border border-border-primary bg-surface-primary text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-primary disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="inline-flex items-center justify-center px-6 py-3 rounded-pill border-2 border-accent-primary bg-surface-primary text-accent-primary font-medium hover:bg-accent-primary hover:text-text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
+              >
+                {busy === 'email' ? 'Sending\u2026' : 'Email me a copy'}
+              </button>
+            </div>
           </form>
           </>
         )}
