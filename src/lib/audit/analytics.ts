@@ -42,6 +42,9 @@ export const AUDIT_EVENT_NAMES = [
   // events: `audit_demo_viewed` (the denominator) and this (the numerator).
   // Everything else there ran at 1-6 events a month and measured nothing.
   'audit_get_skills_clicked',
+  // The homepage's audit link under the skills button (2026-12-03), which goes
+  // straight to /audit without the skills box.
+  'home_audit_link_clicked',
   // Arrival on the upload screen, from any entry point. Since `/audit` shipped,
   // this — not audit_demo_viewed — is "reached the tool": a pattern reader can
   // now land on upload without ever seeing the homepage, so counting homepage

@@ -803,14 +803,16 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
                 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-5 sm:mb-6"
                 style={{ color: 'var(--text-hero)' }}
               >
-                Turn Your Design Into Claude Skills
+                Teach Claude to design AI features people trust
               </h1>
-              {/* The headline says what you get; this says what to hand over.
-                  The uploader takes images only, so "your design" without a
-                  stated mechanic invites people to arrive with a Figma link. */}
+              {/* One offer per line (2026-12-03). The old hero promised skills
+                  made from "your design", described the audit underneath, then
+                  sent the button back to the skills: three promises, so nobody
+                  could tell whether they were getting a download or an audit.
+                  The skills lead; the audit is the link under the button, for
+                  people who do not use Claude. */}
               <p className="text-sm sm:text-base md:text-lg text-text-secondary mb-8 sm:mb-10 text-balance max-w-2xl mx-auto">
-                Free AI UX audit. Upload a screenshot and see what your design is missing
-                before your users do.
+                {PATTERN_COUNT} free skills for Claude Code and the Claude app.
               </p>
 
               {/* CTA — moved into the hero text zone so the email form sits
@@ -829,6 +831,16 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
                     isUnlocked={isUnlocked}
                   />
                 )}
+                {/* Straight to the audit, past the skills box: this is for
+                    people who said no to Claude, so the box would ask again. */}
+                <Link
+                  href="/audit"
+                  prefetch={false}
+                  onClick={() => trackAuditEvent('home_audit_link_clicked')}
+                  className="text-sm text-text-secondary underline underline-offset-4 hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-input"
+                >
+                  Not using Claude? Upload a screenshot and see which patterns your design is missing.
+                </Link>
               </div>
             </div>
 
