@@ -37,6 +37,10 @@ body {
   --demo-brand-border: #99d5cf;
   --demo-on-brand: #ffffff;
   --demo-outline: #162036;
+  /* The panel the showcase sits in: a softer navy than the newsletter band,
+     so it does not outweigh the headline above it. */
+  --showcase-surface: #2a3552;
+  --showcase-line: #46526f;
 
   /* Clean white background system */
   --background-primary: #ffffff;

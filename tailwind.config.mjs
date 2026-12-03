@@ -59,6 +59,8 @@ export default {
           'brand-border': 'var(--demo-brand-border)',
           'on-brand': 'var(--demo-on-brand)',
           outline: 'var(--demo-outline)',
+          panel: 'var(--showcase-surface)',
+          line: 'var(--showcase-line)',
         },
         tint: {
           surface: 'var(--tint-surface)',

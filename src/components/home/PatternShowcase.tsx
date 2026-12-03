@@ -178,7 +178,7 @@ export function PatternShowcase() {
   return (
     <div
       ref={rootRef}
-      className="rounded-modal bg-band-surface bg-band-grid p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
+      className="rounded-modal bg-demo-panel bg-band-grid p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
       <div className="flex flex-col gap-loose text-text-on-band">
@@ -195,7 +195,7 @@ export function PatternShowcase() {
         </div>
         <ul
           aria-label="Patterns in this chat"
-          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-0 lg:border-l lg:border-band-border"
+          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-0 lg:border-l lg:border-demo-line"
         >
           {PATTERNS.map((p, i) => (
             <li key={p.name}>
