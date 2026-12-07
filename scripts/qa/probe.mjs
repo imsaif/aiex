@@ -28,6 +28,10 @@
  *   --limit <n>         Cap the number of paths (default 400).
  *   --viewports <list>  Comma-separated, from: desktop, phone (default both).
  *   --check-links       Also request every internal link found (GET, no JS).
+ *   --theme <t>         light or dark: sets the site's theme toggle and the
+ *                       system colour scheme before the page loads. Without
+ *                       it, pages load as a first-time visitor on a light
+ *                       system sees them.
  *   --out <file>        Write JSON here instead of stdout.
  *
  * Env: VERCEL_AUTOMATION_BYPASS_SECRET and QA_PREVIEW_HOST. The secret is
@@ -70,9 +74,12 @@ function parseArgs(argv) {
     else if (a === '--viewports') args.viewports = next().split(',');
     else if (a === '--check-links') args.checkLinks = true;
     else if (a === '--out') args.out = next();
+    else if (a === '--theme') args.theme = next();
     else throw new Error(`Unknown option ${a}`);
   }
   if (!args.base) throw new Error('--base is required');
+  if (args.theme && !['light', 'dark'].includes(args.theme))
+    throw new Error('--theme must be light or dark');
   args.base = args.base.replace(/\/$/, '');
   if (args.compare) args.compare = args.compare.replace(/\/$/, '');
   return args;
@@ -181,6 +188,58 @@ function collectInPage() {
       .map((h) => new URL(h).pathname),
   )];
 
+  // Text that is nearly invisible against what is behind it. The bar is 3:1,
+  // well under WCAG's 4.5:1, so this reports only clear failures (light text
+  // on a light card), not borderline greys. Backgrounds are composited up the
+  // ancestor chain; an element over an image or gradient is skipped because
+  // its real background cannot be known from styles.
+  const parse = (c) => {
+    const m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (!m) return null;
+    const v = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 };
+  };
+  const over = (top, under) => ({
+    r: top.r * top.a + under.r * (1 - top.a),
+    g: top.g * top.a + under.g * (1 - top.a),
+    b: top.b * top.a + under.b * (1 - top.a),
+    a: 1,
+  });
+  const backdrop = (el) => {
+    const layers = [];
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.backgroundImage !== 'none') return null;
+      const bg = parse(cs.backgroundColor);
+      if (bg === null) return null;
+      if (bg.a > 0) layers.push(bg);
+      if (bg.a >= 1) break;
+    }
+    let out = { r: 255, g: 255, b: 255, a: 1 };
+    for (const layer of layers.reverse()) out = over(layer, out);
+    return out;
+  };
+  const lum = ({ r, g, b }) => {
+    const ch = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+  };
+  const lowContrast = [];
+  for (const el of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,a,span,td,th,dt,dd,label,button,strong,em,div')) {
+    const ownText = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
+    if (ownText.length < 3) continue;
+    if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    if (el.closest('[aria-hidden="true"]')) continue;
+    const bg = backdrop(el);
+    const fgRaw = parse(getComputedStyle(el).color);
+    if (!bg || !fgRaw) continue;
+    const fg = fgRaw.a < 1 ? over(fgRaw, bg) : fgRaw;
+    const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+    const ratio = (hi + 0.05) / (lo + 0.05);
+    if (ratio < 3) lowContrast.push({ text: ownText.slice(0, 60), ratio: Math.round(ratio * 100) / 100 });
+  }
+
   return {
     title: document.title,
     h1s,
@@ -192,14 +251,17 @@ function collectInPage() {
     canScrollSideways,
     unnamedControls,
     brokenImages,
+    lowContrastCount: lowContrast.length,
+    lowContrast: lowContrast.slice(0, 10),
     internalLinks,
     textLength: document.body.innerText.length,
   };
 }
 
-async function probePath(browser, base, path, viewportName) {
+async function probePath(browser, base, path, viewportName, theme) {
   const vp = VIEWPORTS[viewportName];
   const context = await browser.newContext({
+    colorScheme: theme ?? 'light',
     viewport: { width: vp.width, height: vp.height },
     isMobile: vp.isMobile,
     hasTouch: vp.hasTouch,
@@ -208,6 +270,10 @@ async function probePath(browser, base, path, viewportName) {
     extraHTTPHeaders: bypassHeaders(base, { browser: true }),
   });
   const blocked = await guardContext(context);
+  if (theme) {
+    // The same key the site's own theme script reads (src/app/layout.tsx).
+    await context.addInitScript((t) => localStorage.setItem('theme-choice', t), theme);
+  }
   const page = await context.newPage();
   const consoleErrors = [];
   const failedRequests = [];
@@ -226,7 +292,7 @@ async function probePath(browser, base, path, viewportName) {
   });
 
   const started = Date.now();
-  const result = { path, viewport: viewportName };
+  const result = { path, viewport: viewportName, ...(theme ? { theme } : {}) };
   try {
     const res = await page.goto(base + path, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
     await page.waitForLoadState('load', { timeout: 15_000 }).catch(() => {});
@@ -309,7 +375,7 @@ function diff(a, b) {
  * Problems that break a page for everyone, as opposed to quality issues that
  * tend to repeat across every page from one shared component.
  */
-const SEVERE = /failed to load|HTTP \d|not found|scrolls sideways|console error|failed asset|broken image/;
+const SEVERE = /failed to load|HTTP \d|not found|scrolls sideways|console error|failed asset|broken image|nearly invisible/;
 
 /**
  * One line per distinct problem with a page count, read before anything else.
@@ -349,6 +415,7 @@ function problems(r) {
   if (r.failedRequests?.length) p.push(`${r.failedRequests.length} failed asset request(s)`);
   if (r.unnamedControls?.length) p.push(`${r.unnamedControls.length} control(s) with no accessible name`);
   if (r.brokenImages?.length) p.push(`${r.brokenImages.length} broken image(s)`);
+  if (r.lowContrastCount) p.push(`${r.lowContrastCount} text element(s) nearly invisible (contrast under 3:1)`);
   if (r.h1s && r.h1s.length !== 1) p.push(`${r.h1s.length} h1 headings`);
   if (r.status === 200 && !r.metaDescription) p.push('no meta description');
   return p;
@@ -363,7 +430,7 @@ async function main() {
 
   const browser = await chromium.launch();
   const jobs = paths.flatMap((p) => args.viewports.map((v) => [p, v]));
-  const runSite = (base) => pool(jobs, ([p, v]) => probePath(browser, base, p, v));
+  const runSite = (base) => pool(jobs, ([p, v]) => probePath(browser, base, p, v, args.theme));
 
   const results = await runSite(args.base);
   const compared = args.compare ? await runSite(args.compare) : null;
@@ -399,6 +466,7 @@ async function main() {
     probedAt: new Date().toISOString(),
     pathCount: paths.length,
     viewports: args.viewports,
+    theme: args.theme ?? null,
     summary: {
       pagesWithProblems: pages.filter((p) => p.problems.length).length,
       pagesChanged: compared ? pages.filter((p) => p.changesVsCompare.length).length : null,

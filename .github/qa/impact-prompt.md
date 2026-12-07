@@ -81,6 +81,21 @@ pick one or two real slugs by reading the data files). Then:
   `node scripts/qa/probe.mjs --base $PROD_URL --sitemap --limit 1000 --check-links --out qa-out/probe.json`
   plus a second run on the traced paths if the week's changes reach pages the
   sitemap does not list.
+  Then a dark-mode run on one page of each kind: `/`, `/news`, the newest
+  issue linked from `/news`, one pattern page and one guide lesson. Write them
+  to `qa-out/dark-paths.txt` and run
+  `node scripts/qa/probe.mjs --base $PROD_URL --paths-file qa-out/dark-paths.txt --theme dark --out qa-out/probe-dark.json`.
+  The sitemap run only sees light mode, and the news pages show email HTML
+  that carries its own colours, so dark mode breaks there without any code
+  change to the page (December 2026: cards stayed white while their text
+  turned light, for two months).
+- In `pr` mode, if the change touches colours, `globals.css`, the newsletter
+  HTML or the news pages, run the traced paths a second time with
+  `--theme dark` and compare.
+
+"nearly invisible (contrast under 3:1)" means text a reader cannot see. Report
+it under Needs attention with the text samples from `lowContrast`, even when
+it was already there before the change.
 
 Read `qa-out/probe.json`, starting with `problemRollup`: one line per distinct
 problem with how many pages have it. A problem on nearly every page usually
