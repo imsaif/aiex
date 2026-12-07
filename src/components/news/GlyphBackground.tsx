@@ -222,8 +222,8 @@ function createRenderer(gl: WebGLRenderingContext) {
   gl.uniform1i(at('atlas'), 0);
   gl.uniform1f(at('count'), CHARACTERS.length);
   gl.uniform1f(at('rest'), 0);
-  gl.uniform1f(at('haze'), 0.1);
-  gl.uniform1f(at('hoverInk'), 0.3);
+  gl.uniform1f(at('haze'), 0.18);
+  gl.uniform1f(at('hoverInk'), 0.45);
 
   return {
     atlas(image: HTMLCanvasElement) {

@@ -36,7 +36,7 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
   const wall = recentProducts.slice(0, 15);
 
   return (
-    <GlyphBackground className="pt-10 md:pt-14 pb-8 md:pb-12" canvasClassName={`text-text-tertiary ${styles.fade}`}>
+    <GlyphBackground className="pt-16 md:pt-28 pb-8 md:pb-12" canvasClassName={`text-text-tertiary ${styles.fade}`}>
       <div className="max-w-7xl mx-auto px-6">
         {/* The H1 is the LCP element, so nothing here animates in. */}
         <div className="max-w-2xl mx-auto text-center">
@@ -54,7 +54,7 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
           </p>
         </div>
 
-        <div className="mt-roomy md:mt-16 grid gap-default md:grid-cols-3">
+        <div className="mt-16 md:mt-28 grid gap-default md:grid-cols-3">
           {wall.length > 0 && (
             <div className={`min-w-0 ${totalStories ? 'md:col-span-2' : 'md:col-span-3'} rounded-card border border-primary bg-background-secondary p-loose md:p-roomy`}>
               <h2 className="type-h3 text-text-primary mb-tight">Companies covered this month</h2>
