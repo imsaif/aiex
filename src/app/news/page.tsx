@@ -97,12 +97,29 @@ async function getPublishedDrafts(): Promise<Newsletter[]> {
   }
 }
 
+// Total stories ever published, for the /news hero. One scalar computed in
+// Postgres, so the list query still never ships structuredData. A failure just
+// hides the tile (null); it must not take the page down.
+async function getTotalStories(): Promise<number | null> {
+  try {
+    const rows = await prisma.$queryRaw<Array<{ total: bigint | null }>>`
+      SELECT SUM(jsonb_array_length("structuredData"->'items'))::bigint AS total
+      FROM "NewsletterDraft"
+      WHERE status = 'published' AND jsonb_typeof("structuredData"->'items') = 'array'`;
+    const total = rows[0]?.total;
+    return total == null ? null : Number(total);
+  } catch (error) {
+    console.error('[News] Story count failed; hiding the tile.', error);
+    return null;
+  }
+}
+
 export default async function NewsPage() {
   // Get newsletters from static file
   const staticNewsletters = getNewsletters();
 
   // Get published drafts from database
-  const dbNewsletters = await getPublishedDrafts();
+  const [dbNewsletters, totalStories] = await Promise.all([getPublishedDrafts(), getTotalStories()]);
 
   // Invariant: the cron has been publishing 1+ newsletter/day for months, so a
   // successful query returning ZERO rows means something is wrong — schema
@@ -167,7 +184,7 @@ export default async function NewsPage() {
           titles, metadata and JSON-LD are unchanged; only the frame moved. */}
       <Navbar inConsole />
       <LearnShell sidebar={<LearnSidebar active="none" />}>
-        <NewsClient initialNewsletters={allNewsletters} availableTags={tags} />
+        <NewsClient initialNewsletters={allNewsletters} availableTags={tags} totalStories={totalStories} />
       </LearnShell>
       <Footer />
     </>

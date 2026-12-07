@@ -5,8 +5,8 @@ import { PRODUCT_ICONS } from '@/lib/newsletter/product-icons';
 interface NewsHeroProps {
   /** Products covered in the last 30 days, most covered first. */
   recentProducts: string[];
-  /** Issues published in the last 30 days (quiet days excluded). */
-  recentIssueCount: number;
+  /** Stories across every published issue, or null to hide the tile. */
+  totalStories: number | null;
   onPickProduct: (product: string) => void;
   /** The signup form, passed in so the list page keeps its lazy import. */
   signup: ReactNode;
@@ -30,14 +30,14 @@ function LogoTile({ product }: { product: string }) {
  * covered in the last 30 days (real data; each logo filters the list below)
  * beside the issue count.
  */
-export default function NewsHero({ recentProducts, recentIssueCount, onPickProduct, signup }: NewsHeroProps) {
+export default function NewsHero({ recentProducts, totalStories, onPickProduct, signup }: NewsHeroProps) {
   const wall = recentProducts.slice(0, 15);
 
   return (
     <section className="pt-10 md:pt-14 pb-8 md:pb-12">
       <div className="max-w-7xl mx-auto px-6">
         {/* The H1 is the LCP element, so nothing here animates in. */}
-        <div className="max-w-2xl">
+        <div className="max-w-2xl mx-auto text-center">
           <span className="inline-block px-3 py-1.5 rounded-pill type-caption font-medium bg-accent-subtle text-accent-primary border border-info mb-loose">
             Daily AI product design updates
           </span>
@@ -46,7 +46,7 @@ export default function NewsHero({ recentProducts, recentIssueCount, onPickProdu
             What&apos;s new in AI products and what it means for design. One email a day with what
             matters most for designers.
           </p>
-          <div className="max-w-md">{signup}</div>
+          <div className="max-w-md mx-auto">{signup}</div>
           <p className="type-body font-medium text-text-secondary mt-default">
             46,000+ reads · 50+ products analyzed daily
           </p>
@@ -54,7 +54,7 @@ export default function NewsHero({ recentProducts, recentIssueCount, onPickProdu
 
         <div className="mt-roomy md:mt-16 grid gap-default md:grid-cols-3">
           {wall.length > 0 && (
-            <div className="min-w-0 md:col-span-2 rounded-card border border-primary bg-background-secondary p-loose md:p-roomy">
+            <div className={`min-w-0 ${totalStories ? 'md:col-span-2' : 'md:col-span-3'} rounded-card border border-primary bg-background-secondary p-loose md:p-roomy`}>
               <h2 className="type-h3 text-text-primary mb-tight">Companies covered this month</h2>
               <p className="type-body text-text-secondary mb-loose">Pick one to see its issues.</p>
               {/* One sideways-scrolling row on phones so the issues stay near the top. */}
@@ -81,13 +81,14 @@ export default function NewsHero({ recentProducts, recentIssueCount, onPickProdu
             </div>
           )}
 
-          <div className="hidden md:flex flex-col justify-end rounded-card border border-primary bg-surface-primary p-loose md:p-roomy">
-            <p className="type-display text-text-primary">{recentIssueCount}</p>
-            <p className="type-body text-text-secondary">
-              issues in the last 30 days, each story with a designer&apos;s takeaway, plus a
-              weekly roundup on Mondays
-            </p>
-          </div>
+          {totalStories ? (
+            <div className="hidden md:flex flex-col justify-end rounded-card border border-primary bg-surface-primary p-loose md:p-roomy">
+              <p className="type-display text-text-primary">{totalStories.toLocaleString('en-US')}</p>
+              <p className="type-body text-text-secondary">
+                AI product stories covered so far, each with a designer&apos;s takeaway
+              </p>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

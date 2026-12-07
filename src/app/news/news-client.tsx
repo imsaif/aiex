@@ -20,6 +20,8 @@ const InlineNewsletterSignup = dynamic(
 interface NewsClientProps {
   initialNewsletters: Newsletter[];
   availableTags: NewsletterTag[];
+  /** Stories across every published issue, or null if the count failed. */
+  totalStories?: number | null;
 }
 
 // Reading time is precomputed at write time (`readMinutes`) so this list does not
@@ -42,7 +44,7 @@ function isNew(date: string | Date): boolean {
   return d >= twoDaysAgo;
 }
 
-export default function NewsClient({ initialNewsletters }: NewsClientProps) {
+export default function NewsClient({ initialNewsletters, totalStories = null }: NewsClientProps) {
   // Date-derived UI (isToday / isNew badges) runs `new Date()` which produces
   // different output server-side (UTC) vs client-side (user TZ), causing the
   // documented React #418 hydration mismatch on /news. Gate all such UI behind
@@ -227,7 +229,7 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
 
       <NewsHero
         recentProducts={recentProducts}
-        recentIssueCount={issuesWithContent.length}
+        totalStories={totalStories}
         onPickProduct={pickProductFromHero}
         signup={
           <InlineNewsletterSignup
