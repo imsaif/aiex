@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { PRODUCT_ICONS } from '@/lib/newsletter/product-icons';
 import styles from './NewsHero.module.css';
+import GlyphBackground from './GlyphBackground';
 
 interface NewsHeroProps {
   /** Products covered in the last 30 days, most covered first. */
@@ -35,11 +36,7 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
   const wall = recentProducts.slice(0, 15);
 
   return (
-    <section className="relative isolate pt-10 md:pt-14 pb-8 md:pb-12">
-      <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.dots} />
-        <div className={styles.glow} />
-      </div>
+    <GlyphBackground className="pt-10 md:pt-14 pb-8 md:pb-12" canvasClassName={`text-text-tertiary ${styles.fade}`}>
       <div className="max-w-7xl mx-auto px-6">
         {/* The H1 is the LCP element, so nothing here animates in. */}
         <div className="max-w-2xl mx-auto text-center">
@@ -104,6 +101,6 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
           ) : null}
         </div>
       </div>
-    </section>
+    </GlyphBackground>
   );
 }

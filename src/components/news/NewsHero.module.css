@@ -1,58 +1,8 @@
 /*
- * /news hero backdrop: a faint dot grid that fades out at the edges, with a soft
- * accent glow drifting slowly across it. Pure CSS, no script, colours from
- * tokens so it follows light and dark. It sits behind the H1 (the LCP element),
- * which never animates itself.
+ * /news hero: fades the glyph field out towards the edges and the bottom, so
+ * it sits behind the headline and dies away before the cards and the list.
  */
-.backdrop {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 36rem;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.dots {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--text-tertiary) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-  opacity: 0.28;
-  -webkit-mask-image: radial-gradient(ellipse 65% 70% at 50% 35%, black 25%, transparent 75%);
-  mask-image: radial-gradient(ellipse 65% 70% at 50% 35%, black 25%, transparent 75%);
-}
-
-.glow {
-  position: absolute;
-  top: -10%;
-  left: 20%;
-  width: 60%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent-primary) 16%, transparent) 0%,
-    transparent 65%
-  );
-  animation: drift 22s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes drift {
-  0% {
-    transform: translate(-18%, -4%) scale(1);
-  }
-  50% {
-    transform: translate(10%, 6%) scale(1.08);
-  }
-  100% {
-    transform: translate(22%, -2%) scale(0.96);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glow {
-    animation: none;
-  }
+.fade {
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, black 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, black 30%, transparent 80%);
 }
