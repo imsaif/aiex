@@ -872,48 +872,68 @@ html[data-theme="dark"] .newsletter-content a[style*="background-color: #162036"
   color: #162036 !important;
 }
 
-/* Media query fallback for system dark mode */
+/* Fallback for system dark mode before the theme script has set data-theme.
+   Scoped to html:not([data-theme]) so a reader who chose light on a dark
+   system does not get light text on the light page. */
 @media (prefers-color-scheme: dark) {
-  .newsletter-content h2[style],
-  .newsletter-content h3[style] {
+  html:not([data-theme]) .newsletter-content h2[style],
+  html:not([data-theme]) .newsletter-content h3[style] {
     color: #f1f5f9 !important;
   }
 
-  .newsletter-content p[style] {
+  html:not([data-theme]) .newsletter-content p[style] {
     color: #cbd5e1 !important;
   }
 
-  .newsletter-content div[style*="border-left"] > p:nth-child(2) {
+  html:not([data-theme]) .newsletter-content div[style*="border-left"] > p:nth-child(2) {
     color: #f1f5f9 !important;
   }
 
-  .newsletter-content strong {
+  html:not([data-theme]) .newsletter-content strong {
     color: #f1f5f9 !important;
   }
 
-  .newsletter-content div[style*="border-top"] {
+  html:not([data-theme]) .newsletter-content div[style*="border-top"] {
     border-color: #475569 !important;
   }
 
-  .newsletter-content a[href*="/patterns/"] {
+  html:not([data-theme]) .newsletter-content a[href*="/patterns/"] {
     border-color: rgba(255, 255, 255, 0.25) !important;
     color: #f1f5f9 !important;
     background: transparent !important;
   }
 
-  .newsletter-content a[style*="color: #162036"] {
+  html:not([data-theme]) .newsletter-content a[style*="color: #162036"] {
     color: #93c5fd !important;
   }
 
-  .newsletter-content td[style] {
+  html:not([data-theme]) .newsletter-content td[style] {
     color: #94a3b8 !important;
   }
 
-  .newsletter-content a[style*="background-color: #162036"] {
+  html:not([data-theme]) .newsletter-content a[style*="background-color: #162036"] {
     background-color: #f1f5f9 !important;
     color: #162036 !important;
   }
 }
+
+/* Card-based newsletter (Oct 2026 redesign). The email carries its own dark
+   colours in a <style> block keyed to the aiux-* classes, but DOMPurify drops
+   that block on /news, so the cards stayed white while the rules above turned
+   their text light. These mirror the values in emailStyleBlock()
+   (src/lib/newsletter/daily-email.ts) and follow the site's theme toggle. They
+   sit after the generic rules so they win at equal specificity. */
+html[data-theme="dark"] .newsletter-content .aiux-tint { background-color: #141821 !important; }
+html[data-theme="dark"] .newsletter-content .aiux-card { background-color: #1c2130 !important; }
+html[data-theme="dark"] .newsletter-content .aiux-panel { background-color: #242b3c !important; }
+html[data-theme="dark"] .newsletter-content .aiux-idea-panel { background-color: #262e42 !important; }
+html[data-theme="dark"] .newsletter-content .aiux-ink,
+html[data-theme="dark"] .newsletter-content .aiux-ink span { color: #f1f5f9 !important; }
+html[data-theme="dark"] .newsletter-content .aiux-sub,
+html[data-theme="dark"] .newsletter-content .aiux-sub span { color: #a7b0c0 !important; }
+html[data-theme="dark"] .newsletter-content .aiux-rule { border-color: #2a3142 !important; }
+html[data-theme="dark"] .newsletter-content .aiux-pill { border-color: #3a4357 !important; }
+html[data-theme="dark"] .newsletter-content .aiux-mono { background-color: #2c3650 !important; }
 
 /* Thin, faint scrollbar for panels that scroll inside the page — the pinned
    guide sidebars, whose lesson lists overflow on longer courses (23 lessons on
