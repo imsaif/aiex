@@ -19,9 +19,22 @@ export default function WebIssueStories({ issue }: { issue: WebIssue }) {
             className={`py-roomy ${i > 0 ? 'border-t border-primary' : 'pt-0'}`}
           >
             <article>
-              <p className="type-caption text-text-secondary mb-tight">
-                <span className="font-medium text-text-primary">{story.label}</span>
-                {story.dateLabel && <span> · {story.dateLabel}</span>}
+              <p className="type-caption text-text-secondary mb-tight flex items-center gap-tight">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-input border border-primary bg-surface-primary type-caption font-semibold text-text-primary"
+                >
+                  {story.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG mark
+                    <img src={story.logo} alt="" width={14} height={14} className="dark:invert" />
+                  ) : (
+                    story.label.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase() || '•'
+                  )}
+                </span>
+                <span>
+                  <span className="font-medium text-text-primary">{story.label}</span>
+                  {story.dateLabel && <span> · {story.dateLabel}</span>}
+                </span>
               </p>
 
               <h2 className="type-h3 text-text-primary mb-snug">

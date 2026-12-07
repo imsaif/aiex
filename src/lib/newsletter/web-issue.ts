@@ -10,8 +10,9 @@
  *
  * Server-only: it imports the pattern registry for titles.
  *
- * No product logos on the web: the email's PNG logos include black marks
- * (GitHub, OpenAI) that disappear on the dark theme. The source name is enough.
+ * Logos come from the site's single-colour icon set (the one the /news filter
+ * chips use), not the email's PNGs, so they flip with the theme. Sources with no
+ * logo get a lettered tile, so every story's source row lines up.
  *
  * Mirrors the email's story labelling (route.ts toEmailStories):
  * - practitioner/opinion items are badged with their publication, never the
@@ -28,8 +29,54 @@ import { VOICE_TIERS, storyTier, storySourceName } from '@/lib/newsletter/source
 
 const DIGEST_DATED_SOURCES = new Set(['TLDR Design']);
 
+// Label keyword -> icon in /public/images/logos/simple-icons. Single-colour marks
+// only (they are inverted in dark mode); the multi-colour files in that folder
+// (cursor, meta, midjourney, v0, ...) are left out because inverting them breaks.
+// More specific names come first: Copilot before GitHub, Gemini before Google.
+const LOGO_KEYWORDS: Array<[RegExp, string]> = [
+  [/\bcopilot\b/, 'githubcopilot'],
+  [/\bgithub\b/, 'github'],
+  [/\bgemini\b/, 'googlegemini'],
+  [/\b(gmail)\b/, 'gmail'],
+  [/\bgoogle\b/, 'google'],
+  [/\b(openai|chatgpt|gpt-?\d)/, 'openai'],
+  [/\b(anthropic|claude)\b/, 'anthropic'],
+  [/\bphotoshop\b/, 'adobephotoshop'],
+  [/\b(adobe|firefly)\b/, 'adobe'],
+  [/\bfigma\b/, 'figma'],
+  [/\bapple\b|\bios\s?\d/, 'apple'],
+  [/\bmicrosoft\b/, 'microsoft'],
+  [/\bamazon\b/, 'amazon'],
+  [/\bslack\b/, 'slack'],
+  [/\bcanva\b/, 'canva'],
+  [/\bvercel\b/, 'vercel'],
+  [/\batlassian\b|\bjira\b/, 'atlassian'],
+  [/\breddit\b/, 'reddit'],
+  [/\breplit\b/, 'replit'],
+  [/\bperplexity\b/, 'perplexity'],
+  [/\bnotion\b/, 'notion'],
+  [/\bloom\b/, 'loom'],
+  [/\bhugging\s?face\b/, 'huggingface'],
+  [/\bduolingo\b/, 'duolingo'],
+  [/\bspotify\b/, 'spotify'],
+  [/\bnetflix\b/, 'netflix'],
+  [/\bdiscord\b/, 'discord'],
+  [/\bgrammarly\b/, 'grammarly'],
+  [/\bsignal\b/, 'signal'],
+  [/\btesla\b/, 'tesla'],
+  [/\bduckduckgo\b/, 'duckduckgo'],
+];
+
+function logoFor(label: string): string | null {
+  const name = label.toLowerCase();
+  const hit = LOGO_KEYWORDS.find(([re]) => re.test(name));
+  return hit ? `/images/logos/simple-icons/${hit[1]}.svg` : null;
+}
+
 export interface WebStory {
   label: string;
+  /** Single-colour logo for the source, or null to show a lettered tile. */
+  logo: string | null;
   dateLabel: string;
   headline: string;
   description: string;
@@ -91,6 +138,9 @@ function toStory(item: StoredItem): WebStory | null {
   const label = isVoice ? sourceName : product || sourceName;
   return {
     label,
+    // Practitioner posts never get a company logo: it would credit the company
+    // they write about (the Jul 2026 misattribution the email also guards).
+    logo: isVoice ? null : logoFor(label),
     dateLabel: DIGEST_DATED_SOURCES.has(str(item.sourceName)) ? '' : str(item.date),
     headline,
     description: str(item.description),
