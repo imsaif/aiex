@@ -266,23 +266,23 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
 
       {/* max-w-7xl to match the hero container above. Was 5xl, which left a lot of
           dead margin on wide screens and forced the product chips onto 2-3 rows. */}
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
+      <div className="max-w-7xl mx-auto px-6 py-8 md:py-16">
         {/* Filter Bar. Contained in a bordered panel so the controls read as one
             object distinct from the list beneath them — on an all-white page the
             rows previously floated with nothing grouping them. Rows are separated
             by a divider rather than spacing alone, so each facet is its own band. */}
-        <div className="mb-12 rounded-card border border-border-secondary bg-surface-primary divide-y divide-border-secondary">
+        <div className="mb-8 md:mb-12 rounded-card border border-border-secondary bg-surface-primary divide-y divide-border-secondary">
           {/* Range + type + search on one line. They are all "which issues do I
               see" controls, so they read as one group; product gets its own row
               because it is a long wrapping list. The row renders even when there
               are no older issues, so search never disappears with the pills. */}
-          <div className="flex items-center gap-4 px-5 py-4">
+          <div className="flex items-center gap-4 px-4 sm:px-5 py-4">
               {/* The count lives with "Clear filters" in the panel footer, so this
                   is just the row label. Heading kept for document structure but
                   visually hidden — "Show" is a control label, not a section title. */}
               <h2 className="sr-only">Browse issues</h2>
-              <span className="text-xs font-medium text-text-tertiary uppercase tracking-wider w-20 flex-shrink-0">Show</span>
-              <div className="flex flex-1 items-center gap-3 flex-wrap">
+              <span className="hidden sm:block text-xs font-medium text-text-tertiary uppercase tracking-wider w-20 flex-shrink-0">Show</span>
+              <div className="flex flex-1 items-center gap-tight sm:gap-3 flex-wrap">
                 {olderNewsletters.length > 0 && (
                   <>
                     {([
@@ -293,7 +293,7 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
                         key={label}
                         onClick={() => setShowAll(key)}
                         aria-pressed={showAll === key}
-                        className={`px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                        className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                           showAll === key
                             ? 'bg-accent-primary text-text-on-accent'
                             : 'bg-background-tertiary text-text-secondary hover:bg-background-secondary'
@@ -304,14 +304,14 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
                     ))}
                     {/* Separates the date-range pair from the type pair, so "All
                         issues" and "All" don't read as one run of options. */}
-                    <span className="w-px h-6 bg-border-secondary mx-1" aria-hidden="true" />
+                    <span className="hidden sm:block w-px h-6 bg-border-secondary mx-1" aria-hidden="true" />
                   </>
                 )}
                 {(['all', 'daily', 'weekly'] as const).map((type) => (
                   <button
                     key={type}
                     onClick={() => setTypeFilter(type)}
-                    className={`px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                    className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                       typeFilter === type
                         ? 'bg-accent-primary text-text-on-accent'
                         : 'bg-background-tertiary text-text-secondary hover:bg-background-secondary'
@@ -354,9 +354,15 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
               </div>
             </div>
           {/* Product row */}
-          <div className="flex items-start gap-4 px-5 py-4">
-              <span className="text-xs font-medium text-text-tertiary uppercase tracking-wider w-20 flex-shrink-0 mt-3">Product</span>
-              <div className="flex items-center gap-3 flex-wrap">
+          {/* On phones the chips scroll sideways in one line instead of wrapping
+              into a tall block that pushed the issues off the first screen. */}
+          <div className="flex items-start gap-4 py-4 sm:px-5">
+              <span className="hidden sm:block text-xs font-medium text-text-tertiary uppercase tracking-wider w-20 flex-shrink-0 mt-3">Product</span>
+              <div
+                role="group"
+                aria-label="Filter by product"
+                className="flex min-w-0 items-center gap-tight sm:gap-3 overflow-x-auto sm:overflow-visible sm:flex-wrap px-4 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
                 {allProducts.map((product) => {
                   const isSelected = productFilters.includes(product);
                   // Nothing to show for this product in the current window. Keep
@@ -371,7 +377,7 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
                       onClick={() => setProductFilters((prev) =>
                         isSelected ? prev.filter((p) => p !== product) : [...prev, product]
                       )}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${
+                      className={`inline-flex flex-shrink-0 whitespace-nowrap items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-sm font-medium transition-colors ${
                         isSelected
                           ? 'bg-accent-primary text-text-on-accent cursor-pointer'
                           : isUnavailable
@@ -398,7 +404,7 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
           {/* Result count + reset, as the panel's footer band. The count is always
               shown (not only when filters are active) so the panel always reports
               what the list below contains. */}
-          <div className="flex items-center gap-3 px-5 py-3">
+          <div className="flex items-center gap-3 px-4 sm:px-5 py-3">
             <span className="text-sm text-text-secondary">
               {filteredNewsletters.length} {filteredNewsletters.length === 1 ? 'issue' : 'issues'}
             </span>
@@ -470,8 +476,9 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
                         : 'bg-text-tertiary group-hover:bg-accent-primary'
                     }`} />
 
-                    {/* Date */}
-                    <span className="text-text-tertiary text-base w-20 flex-shrink-0 mt-0.5">
+                    {/* Date column from sm up. On phones it moves under the title
+                        (beside the read time) so the title gets the full width. */}
+                    <span className="hidden sm:block text-text-tertiary text-base w-20 flex-shrink-0 mt-0.5">
                       {formatDate(newsletter.publishedAt)}
                     </span>
 
@@ -498,6 +505,7 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
                         </p>
                       )}
                       <span className="text-sm text-text-secondary mt-1 inline-block">
+                        <span className="sm:hidden">{formatDate(newsletter.publishedAt)} · </span>
                         {readingTime} min read
                       </span>
                     </div>
