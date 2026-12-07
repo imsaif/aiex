@@ -26,12 +26,14 @@ const CHARACTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567
 const MAX_WAVES = 12;
 const TRAIL = 12;
 const TRAIL_LIFE = 700;
-const WAVE_LIFE = 4;
-const WAVE_GAP = 0.3;
-const WAVE_SPEED = 560;
-const WAVE_SLOWDOWN = 0.66;
-const WAVE_EDGE = 10;
-const WAVE_TAIL = 30;
+// Click: a paper press rather than a liquid ripple. One crisp, faceted
+// outline snaps out, creases run from the click to its corners, then it fades.
+const WAVE_LIFE = 1.4;
+const WAVE_REACH = 150;
+const WAVE_SNAP = 7;
+const WAVE_EDGE = 3;
+const WAVE_TAIL = 7;
+const CREASE_WIDTH = 2.5;
 const DRIFT = [-30, 12] as const;
 const ACTIVITY_DECAY = 900;
 
@@ -75,14 +77,17 @@ float smoothNoise(vec2 p) {
   );
 }
 
-float outline(float kind, float angle, float phase) {
-  if (kind < 0.5) return 1.0;
-  if (kind < 1.5) {
-    float s = sin(angle);
-    float c = cos(angle);
-    return (2.0 - 2.0 * s + s * sqrt(abs(c)) / (s + 1.4)) * 0.42;
-  }
-  return 1.0 + 0.14 * sin(3.0 * angle + phase) + 0.08 * sin(5.0 * angle - phase * 1.3);
+const float TAU = 6.2831853;
+
+// Radius of an irregular n-sided polygon at this angle: straight edges with
+// facets of slightly different depth, like a crumpled sheet.
+float facet(float sides, float seed, float angle) {
+  float slice = TAU / sides;
+  float a = mod(angle, TAU);
+  float which = floor(a / slice);
+  float local = a - which * slice - slice * 0.5;
+  float jitter = 0.82 + 0.3 * hash(vec2(which, seed));
+  return jitter * cos(slice * 0.5) / cos(local);
 }
 
 void main() {
@@ -96,12 +101,17 @@ void main() {
     vec4 b = waves[i * 2 + 1];
     if (a.w <= 0.0) continue;
     vec2 v = point - a.xy;
-    float angle = atan(-v.y, v.x);
-    float shape = mix(1.0, outline(b.x, angle, b.z), b.y);
-    shape *= 1.0 + 0.07 * sin(3.0 * angle + b.z + b.w) + 0.05 * sin(5.0 * angle - b.z * 1.7 - b.w * 1.3) + 0.03 * sin(9.0 * angle + b.w * 2.1);
-    float d = length(v) - a.z * shape;
+    float r = length(v);
+    float angle = atan(-v.y, v.x) - b.z;
+    float d = r - a.z * facet(b.x, b.y, angle);
     float k = d > 0.0 ? d / ${WAVE_EDGE.toFixed(1)} : d / ${WAVE_TAIL.toFixed(1)};
     ring = max(ring, exp(-k * k) * a.w);
+    // Creases: straight lines from the click out to each corner.
+    float slice = TAU / b.x;
+    float off = mod(angle, slice);
+    float gap = r * sin(min(off, slice - off));
+    float crease = (1.0 - smoothstep(0.0, ${CREASE_WIDTH.toFixed(1)}, gap)) * step(r, a.z * 0.95);
+    ring = max(ring, crease * a.w * b.w);
   }
 
   float hover = 0.0;
@@ -135,7 +145,7 @@ void main() {
 }
 `;
 
-type Wave = { x: number; y: number; kind: number; phase: number; strength: number; born: number };
+type Wave = { x: number; y: number; kind: number; phase: number; seed: number; strength: number; born: number };
 
 type Frame = {
   width: number;
@@ -323,18 +333,18 @@ export default function GlyphBackground({ className = '', canvasClassName = '', 
       waves.forEach((wave, i) => {
         const age = seconds - wave.born;
         if (age <= 0) return;
-        const fade =
-          Math.min(1, age / 0.05) * Math.exp(-Math.max(0, age - 0.4) / 1.3) * Math.min(1, (WAVE_LIFE - age) / 0.5);
+        // Snaps out fast and stops dead (no overshoot), holds, then fades.
+        const fade = Math.min(1, age / 0.04) * Math.min(1, (WAVE_LIFE - age) / 0.6);
         waveData.set(
           [
             wave.x,
             wave.y,
-            (WAVE_SPEED * age) / (1 + WAVE_SLOWDOWN * age),
+            WAVE_REACH * (1 - Math.exp(-age * WAVE_SNAP)),
             fade * wave.strength,
             wave.kind,
-            0.12 + 0.5 * Math.min(1, age / 2.2),
+            wave.seed,
             wave.phase,
-            age * 3,
+            0.85,
           ],
           i * 8
         );
@@ -399,14 +409,10 @@ export default function GlyphBackground({ className = '', canvasClassName = '', 
     const onDown = (e: PointerEvent) => {
       if (!raf || (e.target as Element).closest?.(INTERACTIVE)) return;
       const { x, y } = local(e);
-      const kind = 1 + Math.floor(Math.random() * 2);
+      const kind = 4 + Math.floor(Math.random() * 3); // 4-6 sided
       const phase = Math.random() * Math.PI * 2;
-      const born = time / 1000;
-      waves = [
-        ...waves.slice(2 - MAX_WAVES),
-        { x, y, kind, phase, strength: 1, born },
-        { x, y, kind, phase, strength: 0.55, born: born + WAVE_GAP },
-      ];
+      const seed = Math.random() * 100;
+      waves = [...waves.slice(1 - MAX_WAVES), { x, y, kind, phase, seed, strength: 1, born: time / 1000 }];
     };
 
     resize();
