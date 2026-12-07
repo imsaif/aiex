@@ -20,7 +20,10 @@
  * still frame for reduced motion.
  */
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+
+/** The field only runs on tablet and desktop widths; phones get a plain hero. */
+const WIDE = '(min-width: 768px)';
 
 const CHARACTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const MAX_WAVES = 12;
@@ -264,8 +267,18 @@ const INTERACTIVE = 'a, button, input, textarea, select, label, [role="button"]'
 export default function GlyphBackground({ className = '', canvasClassName = '', fontSize = 10, children }: GlyphBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [wide, setWide] = useState(false);
 
   useEffect(() => {
+    const query = window.matchMedia(WIDE);
+    const sync = () => setWide(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!wide) return; // No WebGL work at all on phones.
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
@@ -435,14 +448,14 @@ export default function GlyphBackground({ className = '', canvasClassName = '', 
       container.removeEventListener('pointermove', onMove);
       container.removeEventListener('pointerdown', onDown);
     };
-  }, [fontSize]);
+  }, [fontSize, wide]);
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 h-full w-full ${canvasClassName}`}
+        className={`pointer-events-none absolute inset-0 hidden h-full w-full md:block ${canvasClassName}`}
       />
       {/* Positioned so it paints above the canvas. */}
       <div className="relative">{children}</div>
