@@ -86,17 +86,15 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
               {/* Heading at the top, like the companies card beside it, so the
                   two cards line up instead of this one opening on empty space. */}
               <div>
+                <p className="type-display text-text-primary mb-snug">{totalStories.toLocaleString('en-US')}</p>
                 <h2 className="type-h3 text-text-primary mb-tight">Stories so far</h2>
                 <p className="type-body text-text-secondary">
                   Every AI product story we&apos;ve covered, each with a designer&apos;s takeaway.
                 </p>
               </div>
-              <div>
-                <p className="type-display text-text-primary">{totalStories.toLocaleString('en-US')}</p>
-                <a href="#browse-issues" className="type-caption font-medium text-accent-primary hover:underline">
-                  Browse the archive ↓
-                </a>
-              </div>
+              <a href="#browse-issues" className="type-caption font-medium text-accent-primary hover:underline">
+                Browse the archive ↓
+              </a>
             </div>
           ) : null}
         </div>
