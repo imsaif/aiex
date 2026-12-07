@@ -43,8 +43,8 @@ export default function WebIssueStories({ issue }: { issue: WebIssue }) {
                 <p className="type-body text-text-secondary mb-default">{story.description}</p>
               )}
 
-              <div className="border-l-2 border-accent-primary pl-default">
-                <p className="type-caption font-semibold text-text-primary mb-tight">Designer&apos;s takeaway</p>
+              <div className="rounded-input bg-background-secondary px-default py-snug">
+                <p className="type-caption font-semibold text-text-secondary mb-tight">Designer&apos;s takeaway</p>
                 <p className="type-body text-text-primary">{story.takeaway}</p>
               </div>
 
