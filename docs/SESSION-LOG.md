@@ -36,6 +36,12 @@
 ## Recent Sessions
 
 _This section tracks the last 10 work sessions across all machines. It's automatically updated by the /save command._
+### Session 2026-12-07 (MacBook)
+- **Pattern:** /news: web layout for issue pages, landing redesign, hero glyph background
+- **Status:** Merged: PRs #195, #196, #197 on `master`, each verified live, main checkout updated, worktrees removed
+- **Tests Added/Modified:** none (checked with type-check, Playwright screenshots at 1280/390 in both themes, a touch-swipe probe and a click probe)
+- **Notes:** #195 renders /news/[slug] natively from `structuredData` (`src/lib/newsletter/web-issue.ts`, `WebIssueStories`: summary under the title, tinted "Designer's takeaway" block, simple-icons logos, phone fixes); the email is unchanged and RSS source maps moved to `src/lib/newsletter/sources.ts`. #196 rebuilt the /news landing: centred hero, two-line subtitle, one-row signup, "Companies covered this month" logo wall that filters the list, and a live story count (one `SUM(jsonb_array_length(...))` query in `page.tsx`, hides on failure; 1,333 on the day) in place of the 30-day issue count and patterns tile. The hero background is Animate UI's Glyph Background rewritten without `motion`/`@animate-ui` (~4 KB gzipped, credit kept per its MIT + Commons Clause licence). #197 runs it at 768px and up only.
+- **The finding worth remembering:** the newsletter has 378 subscribers, so "Join 46,000 readers" was not used; "46,000+ reads" stays. Past Week in Design's pixel hero is three.js plus a dither shader (~950 KB script), the wrong trade for us. `npm install`/`uninstall` inside a worktree whose `node_modules` is a symlink replaced the symlink with a real folder and left Turbopack stale until restart; the main checkout was not affected. Chrome's responsive mode with a mouse does not scroll touch rows; switch to a device preset to test swiping. Open: the email still has no summary under the title; a soft fade on the logo row's edge was offered.
 ### Session 2026-11-25/26 (MacBook)
 - **Pattern:** Skill pack: live install tests, dialog redesign, walkthrough pages, course lesson, tracking
 - **Status:** Merged — PRs #182 to #185 on `master`, each verified live, main checkout updated, worktrees removed
