@@ -188,10 +188,6 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
     () => recentNewsletters.filter((n) => (n.readMinutes ?? 0) > 0),
     [recentNewsletters]
   );
-  const latestIssue = useMemo(
-    () => initialNewsletters.find((n) => (n.readMinutes ?? 0) > 0) ?? null,
-    [initialNewsletters]
-  );
   const recentProducts = useMemo(() => {
     const counts = new Map<string, number>();
     issuesWithContent.forEach((n) => n.products?.forEach((p) => counts.set(p, (counts.get(p) || 0) + 1)));
@@ -230,7 +226,6 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
     <main className="text-text-primary">
 
       <NewsHero
-        latest={latestIssue}
         recentProducts={recentProducts}
         recentIssueCount={issuesWithContent.length}
         onPickProduct={pickProductFromHero}
