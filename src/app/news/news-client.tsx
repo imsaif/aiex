@@ -7,31 +7,8 @@ import ScrollToTop from '@/components/ui/ScrollToTop';
 import dynamic from 'next/dynamic';
 import { Newsletter, NewsletterTag } from '@/types';
 
-// Chip icons. Keys must match PRODUCT_KEYWORDS in src/lib/newsletter/products.ts;
-// a product with no entry here still renders as a text-only chip (the JSX guards
-// on presence), so a missing logo degrades rather than breaking.
-// Every logo is self-hosted under /public/images/logos/simple-icons/ — do NOT
-// hotlink a CDN when adding one; fetch the SVG and commit it alongside the others.
-const PRODUCT_ICONS: Record<string, string> = {
-  'ChatGPT': '/images/logos/simple-icons/openai.svg',
-  'Claude': '/images/logos/simple-icons/anthropic.svg',
-  'Gemini': '/images/logos/simple-icons/googlegemini.svg',
-  'Copilot': '/images/logos/simple-icons/githubcopilot.svg',
-  'Perplexity': '/images/logos/simple-icons/perplexity.svg',
-  'Figma': '/images/logos/simple-icons/figma.svg',
-  'OpenAI': '/images/logos/simple-icons/openai.svg',
-  'Google': '/images/logos/simple-icons/google.svg',
-  'Apple': '/images/logos/simple-icons/apple.svg',
-  'Microsoft': '/images/logos/simple-icons/microsoft.svg',
-  'GitHub': '/images/logos/simple-icons/github.svg',
-  'Adobe': '/images/logos/simple-icons/adobe.svg',
-  'Slack': '/images/logos/simple-icons/slack.svg',
-  'Canva': '/images/logos/simple-icons/canva.svg',
-  'Vercel': '/images/logos/simple-icons/vercel.svg',
-  'Atlassian': '/images/logos/simple-icons/atlassian.svg',
-  'Reddit': '/images/logos/simple-icons/reddit.svg',
-  'Replit': '/images/logos/simple-icons/replit.svg',
-};
+import { PRODUCT_ICONS } from '@/lib/newsletter/product-icons';
+import NewsHero from '@/components/news/NewsHero';
 
 const InlineNewsletterSignup = dynamic(
   () => import('@/components/newsletter/InlineNewsletterSignup').then(mod => ({ default: mod.InlineNewsletterSignup })),
@@ -206,6 +183,30 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
 
   const hasActiveFilters = typeFilter !== 'all' || productFilters.length > 0 || filterQuery !== '';
 
+  // Hero data. Quiet days (0 read minutes) have no page, so they never feature.
+  const issuesWithContent = useMemo(
+    () => recentNewsletters.filter((n) => (n.readMinutes ?? 0) > 0),
+    [recentNewsletters]
+  );
+  const latestIssue = useMemo(
+    () => initialNewsletters.find((n) => (n.readMinutes ?? 0) > 0) ?? null,
+    [initialNewsletters]
+  );
+  const recentProducts = useMemo(() => {
+    const counts = new Map<string, number>();
+    issuesWithContent.forEach((n) => n.products?.forEach((p) => counts.set(p, (counts.get(p) || 0) + 1)));
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([name]) => name);
+  }, [issuesWithContent]);
+
+  // A logo in the hero filters the list to that product and brings it into view.
+  const pickProductFromHero = useCallback((product: string) => {
+    setShowAll(false);
+    setTypeFilter('all');
+    setFilterQuery('');
+    setProductFilters([product]);
+    document.getElementById('browse-issues')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
   const formatDate = (date: string | Date) => {
     return new Date(date).toLocaleDateString('en-US', {
       month: 'short',
@@ -228,41 +229,21 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
   return (
     <main className="text-text-primary">
 
-      {/* Hero Section - with background + grain */}
-      <section className="pt-10 md:pt-12 pb-10 md:pb-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-4xl mx-auto">
-            {/* Info Chip */}
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <span className="px-3 py-1.5 rounded-full text-xs font-medium bg-accent-subtle text-accent-primary border border-info">
-                Daily AI Product Design Updates
-              </span>
-            </div>
-
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold mb-6 text-text-primary">
-              AIUX News
-            </h1>
-            <p className="text-lg md:text-xl text-text-secondary mb-8">
-              What&apos;s new in AI products and what it means for design.
-            </p>
-
-            {/* Subscribe Form */}
-            <div className="max-w-md mx-auto">
-              <InlineNewsletterSignup
-                variant="hero"
-                source="news"
-                customSubheading="Get daily AI product updates, pattern breakdowns & design insights"
-                customButtonText="Solve my AI design overload →"
-                customSuccessMessage="You're in! Watch for our next issue."
-                stacked
-              />
-              <p className="text-base font-medium text-text-secondary mt-4">
-                46,000+ reads · 50+ products analyzed daily
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <NewsHero
+        latest={latestIssue}
+        recentProducts={recentProducts}
+        recentIssueCount={issuesWithContent.length}
+        onPickProduct={pickProductFromHero}
+        signup={
+          <InlineNewsletterSignup
+            variant="news"
+            source="news"
+            customButtonText="Subscribe free →"
+            customSuccessMessage="You're in! Watch for our next issue."
+            stacked
+          />
+        }
+      />
 
       {/* max-w-7xl to match the hero container above. Was 5xl, which left a lot of
           dead margin on wide screens and forced the product chips onto 2-3 rows. */}
@@ -271,7 +252,7 @@ export default function NewsClient({ initialNewsletters }: NewsClientProps) {
             object distinct from the list beneath them — on an all-white page the
             rows previously floated with nothing grouping them. Rows are separated
             by a divider rather than spacing alone, so each facet is its own band. */}
-        <div className="mb-8 md:mb-12 rounded-card border border-border-secondary bg-surface-primary divide-y divide-border-secondary">
+        <div id="browse-issues" className="scroll-mt-24 mb-8 md:mb-12 rounded-card border border-border-secondary bg-surface-primary divide-y divide-border-secondary">
           {/* Range + type + search on one line. They are all "which issues do I
               see" controls, so they read as one group; product gets its own row
               because it is a long wrapping list. The row renders even when there
