@@ -73,7 +73,7 @@ jobs:
         run: |
           set -o pipefail  # without this, tee hides a failed agent run as green
           npm install -g @anthropic-ai/claude-code
-          claude -p --model claude-sonnet-5 --max-turns 80 \
+          claude -p --model claude-sonnet-5 --max-turns 110 \
             --allowedTools "Read" "Grep" "Glob" "Edit(qa-out/**)" \
               "Bash(git log *)" "Bash(git diff *)" "Bash(git show *)" \
               "Bash(node scripts/qa/probe.mjs *)" \
