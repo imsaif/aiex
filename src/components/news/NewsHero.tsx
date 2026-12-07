@@ -36,26 +36,23 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
   const wall = recentProducts.slice(0, 15);
 
   return (
-    <GlyphBackground className="pt-16 md:pt-28 pb-8 md:pb-12" canvasClassName={`text-text-tertiary ${styles.fade}`}>
+    <GlyphBackground className="pt-20 md:pt-40 pb-8 md:pb-12" canvasClassName={`text-text-tertiary ${styles.fade}`}>
       <div className="max-w-7xl mx-auto px-6">
         {/* The H1 is the LCP element, so nothing here animates in. */}
         <div className="max-w-2xl mx-auto text-center">
-          <span className="inline-block px-3 py-1.5 rounded-pill type-caption font-medium bg-accent-subtle text-accent-primary border border-info mb-loose">
-            Daily AI product design updates
-          </span>
-          <h1 className="type-display text-text-primary mb-default">AIUX News</h1>
-          <p className="type-lead text-text-secondary mb-loose">
+          <h1 className="type-display text-text-primary mb-loose">AIUX News</h1>
+          <p className="type-lead text-text-secondary mb-10">
             What&apos;s new in AI products and what it means for design.{' '}
             <br className="hidden sm:block" />
             One email a day with what matters most for designers.
           </p>
           <div className="max-w-md mx-auto">{signup}</div>
-          <p className="type-body font-medium text-text-secondary mt-default">
+          <p className="type-body font-medium text-text-secondary mt-loose">
             46,000+ reads · 50+ products analyzed daily
           </p>
         </div>
 
-        <div className="mt-16 md:mt-28 grid gap-default md:grid-cols-3">
+        <div className="mt-20 md:mt-40 grid gap-default md:grid-cols-3">
           {wall.length > 0 && (
             <div className={`min-w-0 ${totalStories ? 'md:col-span-2' : 'md:col-span-3'} rounded-card border border-primary bg-background-secondary p-loose md:p-roomy`}>
               <h2 className="type-h3 text-text-primary mb-tight">Companies covered this month</h2>
