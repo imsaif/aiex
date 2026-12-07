@@ -45,8 +45,9 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
           </span>
           <h1 className="type-display text-text-primary mb-default">AIUX News</h1>
           <p className="type-lead text-text-secondary mb-loose">
-            What&apos;s new in AI products and what it means for design. One email a day with what
-            matters most for designers.
+            What&apos;s new in AI products and what it means for design.{' '}
+            <br className="hidden sm:block" />
+            One email a day with what matters most for designers.
           </p>
           <div className="max-w-md mx-auto">{signup}</div>
           <p className="type-body font-medium text-text-secondary mt-default">
