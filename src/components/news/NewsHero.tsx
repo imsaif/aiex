@@ -46,7 +46,7 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
             <br className="hidden sm:block" />
             One email a day with what matters most for designers.
           </p>
-          <div className="max-w-md mx-auto">{signup}</div>
+          <div className="max-w-lg mx-auto">{signup}</div>
           <p className="type-body font-medium text-text-secondary mt-loose">
             46,000+ reads · 50+ products analyzed daily
           </p>

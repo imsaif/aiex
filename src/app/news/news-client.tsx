@@ -237,7 +237,6 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
             source="news"
             customButtonText="Subscribe free →"
             customSuccessMessage="You're in! Watch for our next issue."
-            stacked
           />
         }
       />
