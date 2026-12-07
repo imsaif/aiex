@@ -55,7 +55,14 @@ export default function NewsletterDetailClient({
         ADD_TAGS: ['style'],
         ADD_ATTR: ['target', 'rel'],
       });
-      const withTargets = sanitized.replace(
+      // The email marks inline colours `!important` so beehiiv's render pass
+      // cannot rewrite them. On the page that lock beats the dark-mode rules
+      // in globals.css (inline !important outranks any stylesheet), leaving
+      // navy text on dark cards, so drop it from style attributes here.
+      const unlocked = sanitized.replace(/style="[^"]*"/g, (attr) =>
+        attr.replace(/\s*!important/g, '')
+      );
+      const withTargets = unlocked.replace(
         /<a /g,
         '<a target="_blank" rel="noopener noreferrer" '
       );
