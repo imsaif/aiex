@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 import dynamic from 'next/dynamic';
@@ -18,12 +18,15 @@ interface NewsletterDetailClientProps {
   newsletter: Newsletter;
   previousNewsletter: Newsletter | null;
   nextNewsletter: Newsletter | null;
+  /** Server-rendered web layout of the stories. When set, the email HTML is not used. */
+  body?: ReactNode;
 }
 
 export default function NewsletterDetailClient({
   newsletter,
   previousNewsletter,
   nextNewsletter,
+  body,
 }: NewsletterDetailClientProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [sanitizedContent, setSanitizedContent] = useState(newsletter.content || '');
@@ -75,7 +78,7 @@ export default function NewsletterDetailClient({
 
       {/* Header */}
       <section className="pt-10 md:pt-12 pb-8">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6`}>
           {/* Back link */}
           <Link prefetch={false}
             href="/news"
@@ -136,21 +139,30 @@ export default function NewsletterDetailClient({
               <span>{readingTime} min read</span>
             </div>
           </div>
+
+          {body && newsletter.summary && (
+            <p className="type-lead text-text-secondary mt-loose">{newsletter.summary}</p>
+          )}
         </div>
       </section>
 
-      {/* Content */}
-      <article className="max-w-4xl mx-auto px-6 py-12 md:py-16">
-        <div
-          ref={contentRef}
-          className="max-w-none [&>*]:max-w-none newsletter-content newsletter-dark-mode animate-fade-in"
-          style={{ animationDelay: '100ms' }}
-          dangerouslySetInnerHTML={{ __html: sanitizedContent }}
-        />
-      </article>
+      {/* Content: the web layout when the issue has stored stories, otherwise
+          the email HTML (issues from before February 2026). */}
+      {body ? (
+        <article className="max-w-3xl mx-auto px-6 pb-12 md:pb-16">{body}</article>
+      ) : (
+        <article className="max-w-4xl mx-auto px-6 py-12 md:py-16">
+          <div
+            ref={contentRef}
+            className="max-w-none [&>*]:max-w-none newsletter-content newsletter-dark-mode animate-fade-in"
+            style={{ animationDelay: '100ms' }}
+            dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+          />
+        </article>
+      )}
 
       {/* Newsletter Subscription CTA */}
-      <section className="max-w-4xl mx-auto px-6 py-12 md:py-16">
+      <section className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6 py-12 md:py-16`}>
         <div className="bg-surface-primary border border-primary rounded-2xl p-8 md:p-12 shadow-card">
           <InlineNewsletterSignup
             variant="news"
@@ -163,7 +175,7 @@ export default function NewsletterDetailClient({
       </section>
 
       {/* Navigation */}
-      <div className="max-w-4xl mx-auto px-6 pb-16">
+      <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6 pb-16`}>
         <div className="border-t border-primary pt-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Previous */}

@@ -14,6 +14,11 @@ import { computeReadMinutes } from '@/lib/newsletter/products';
 import NewsletterDetailClient from './newsletter-detail-client';
 import RelatedPatternsForNews from '@/components/PatternIntel/RelatedPatternsForNews';
 import type { Newsletter } from '@/types';
+import { toWebIssue, type WebIssue } from '@/lib/newsletter/web-issue';
+import WebIssueStories from '@/components/news/WebIssueStories';
+
+// The web version of the issue, when the row has stories to build it from.
+type NewsletterWithWeb = Newsletter & { webIssue?: WebIssue | null };
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -26,7 +31,7 @@ interface PageProps {
 export const revalidate = 86400; // ISR: revalidate daily
 export const dynamicParams = true; // Allow DB-only slugs to render on-demand
 
-async function getNewsletterFromDb(slug: string): Promise<Newsletter | undefined> {
+async function getNewsletterFromDb(slug: string): Promise<NewsletterWithWeb | undefined> {
   try {
     const draft = await prisma.newsletterDraft.findFirst({
       where: { slug, status: 'published' },
@@ -49,6 +54,10 @@ async function getNewsletterFromDb(slug: string): Promise<Newsletter | undefined
       tags: [],
       products: draft.products ?? [],
       readMinutes: draft.readMinutes ?? computeReadMinutes(draft.content),
+      type: draft.type === 'weekly' ? 'weekly' : 'daily',
+      // Only the derived stories leave the server, never the raw structuredData
+      // (it also carries the qa, poll and send records).
+      webIssue: toWebIssue(draft.structuredData, draft.type),
     };
   } catch {
     return undefined;
@@ -102,7 +111,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function NewsletterPage({ params }: PageProps) {
   const { slug } = await params;
-  let newsletter = getNewsletterBySlug(slug);
+  let newsletter: NewsletterWithWeb | undefined = getNewsletterBySlug(slug);
 
   // Try database if not in static file
   if (!newsletter) {
@@ -117,6 +126,8 @@ export default async function NewsletterPage({ params }: PageProps) {
   if (!newsletter.content || newsletter.content.trim() === '') {
     notFound();
   }
+
+  const { webIssue, ...pageNewsletter } = newsletter;
 
   // Get adjacent newsletters for navigation (static only for now)
   const { previous, next } = getAdjacentNewsletters(slug);
@@ -152,10 +163,13 @@ export default async function NewsletterPage({ params }: PageProps) {
           Article JSON-LD are unchanged; only the frame moved. */}
       <Navbar inConsole />
       <LearnShell sidebar={<LearnSidebar active="none" />}>
+        {/* Issues with stored stories get the web layout (server-rendered, no
+            email HTML shipped to the browser). Older issues keep the email view. */}
         <NewsletterDetailClient
-          newsletter={newsletter}
+          newsletter={webIssue ? { ...pageNewsletter, content: '' } : pageNewsletter}
           previousNewsletter={previous}
           nextNewsletter={next}
+          body={webIssue ? <WebIssueStories issue={webIssue} /> : undefined}
         />
         <RelatedPatternsForNews newsletterId={newsletter.id} />
       </LearnShell>
