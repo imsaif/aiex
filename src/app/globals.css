@@ -935,6 +935,24 @@ html[data-theme="dark"] .newsletter-content .aiux-rule { border-color: #2a3142 !
 html[data-theme="dark"] .newsletter-content .aiux-pill { border-color: #3a4357 !important; }
 html[data-theme="dark"] .newsletter-content .aiux-mono { background-color: #2c3650 !important; }
 
+/* White text on the accent background. In dark mode --accent-primary turns
+   white, so `bg-accent-primary text-white` (121 uses across ~65 files in Dec
+   2026) renders white on white: "Save this skill", demo tabs, primary buttons.
+   The right class is `text-text-on-accent`, which flips with the theme; this
+   rule gives every existing pair that colour without touching each file
+   (most are legacy files the brand:check hook would block on). New code
+   should use `text-text-on-accent`. Unlayered, so it beats the utilities. */
+html[data-theme="dark"] .bg-accent-primary.text-white,
+html[data-theme="dark"] .hover\:bg-accent-primary.hover\:text-white:hover {
+  color: var(--text-on-accent);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .bg-accent-primary.text-white,
+  html:not([data-theme]) .hover\:bg-accent-primary.hover\:text-white:hover {
+    color: var(--text-on-accent);
+  }
+}
+
 /* Thin, faint scrollbar for panels that scroll inside the page — the pinned
    guide sidebars, whose lesson lists overflow on longer courses (23 lessons on
    the Claude Code path). The default track competes with the nav text for
