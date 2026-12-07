@@ -1,0 +1,8 @@
+/*
+ * /news hero: fades the glyph field out towards the edges and the bottom, so
+ * it sits behind the headline and dies away before the cards and the list.
+ */
+.fade {
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, black 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, black 30%, transparent 80%);
+}
