@@ -7,7 +7,7 @@ const HOST = 'www.aiuxdesign.guide';
 
 describe('classifyVisit', () => {
   it('reads common referrers', () => {
-    expect(classifyVisit('https://www.google.com/', '', HOST)).toEqual({ channel: 'search', ref: null });
+    expect(classifyVisit('https://www.google.com/', '', HOST)).toEqual({ channel: 'search', ref: null, from: 'google.com' });
     expect(classifyVisit('https://www.linkedin.com/feed/', '', HOST)?.channel).toBe('linkedin');
     expect(classifyVisit('https://lnkd.in/abc', '', HOST)?.channel).toBe('linkedin');
     expect(classifyVisit('https://t.co/xyz', '', HOST)?.channel).toBe('x');
@@ -25,6 +25,7 @@ describe('classifyVisit', () => {
     expect(classifyVisit('', '?utm_source=linkedin&utm_campaign=agent-oversight', HOST)).toEqual({
       channel: 'linkedin',
       ref: 'agent-oversight',
+      from: 'linkedin',
     });
     expect(classifyVisit('https://www.google.com/', '?utm_source=newsletter&utm_medium=email', HOST)?.channel).toBe('newsletter');
   });
@@ -39,12 +40,21 @@ describe('classifyVisit', () => {
   });
 
   it('calls a bare arrival direct', () => {
-    expect(classifyVisit('', '', HOST)).toEqual({ channel: 'direct', ref: null });
+    expect(classifyVisit('', '', HOST)).toEqual({ channel: 'direct', ref: null, from: null });
+  });
+
+  it('keeps who sent a newsletter link, so a mention can be traced', () => {
+    expect(
+      classifyVisit('', '?utm_source=someones-letter.beehiiv.com&utm_medium=newsletter&utm_campaign=the-next-step', HOST),
+    ).toEqual({ channel: 'newsletter', ref: 'the-next-step', from: 'someones-letter.beehiiv.com' });
+    expect(classifyVisit('https://news.ycombinator.com/', '', HOST)?.from).toBe('news.ycombinator.com');
   });
 
   it('round-trips through the cookie and rejects junk', () => {
-    const v = { channel: 'reddit' as const, ref: 'my post' };
+    const v = { channel: 'reddit' as const, ref: 'my post', from: 'reddit.com' };
     expect(decodeVisit(encodeVisit(v))).toEqual(v);
+    // A cookie written before `from` existed still reads.
+    expect(decodeVisit(encodeURIComponent('linkedin|a-post'))).toEqual({ channel: 'linkedin', ref: 'a-post', from: null });
     expect(decodeVisit('nonsense|x')).toBeNull();
     expect(decodeVisit(undefined)).toBeNull();
   });

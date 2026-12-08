@@ -210,7 +210,7 @@ function beaconEvent(event: AuditEvent, properties?: Record<string, unknown>) {
     const visit = currentVisit();
     const payload = JSON.stringify({
       name: event,
-      properties: { ...(properties ?? {}), channel: visit.channel, ref: visit.ref, vid: visitorId() },
+      properties: { ...(properties ?? {}), channel: visit.channel, ref: visit.ref, from: visit.from, vid: visitorId() },
       path: window.location.pathname,
       role,
       sessionId,

@@ -19,7 +19,7 @@ export function currentVisit(): VisitSource {
   // A bare direct load (no referrer, no tag) is usually a reload or a restored
   // tab, so it never overwrites a known source.
   const isRealArrival = landing && (landing.channel !== 'direct' || landing.ref);
-  resolved = (isRealArrival ? landing : existing) ?? landing ?? { channel: 'direct', ref: null };
+  resolved = (isRealArrival ? landing : existing) ?? landing ?? { channel: 'direct', ref: null, from: null };
   try {
     document.cookie = `${VISIT_COOKIE}=${encodeVisit(resolved)}; path=/; SameSite=Lax; Secure`;
   } catch {
