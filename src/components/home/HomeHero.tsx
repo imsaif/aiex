@@ -320,6 +320,9 @@ export function HomeHero({
     <div className="relative" data-cursor-hero>
       <HeroSketches />
       <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-roomy pt-default text-center sm:px-6 md:pt-12 xl:pb-24 xl:pt-12">
+        <p className="mb-loose inline-flex items-center gap-snug text-base font-medium text-text-secondary before:h-px before:w-8 before:bg-border-primary before:content-[''] after:h-px after:w-8 after:bg-border-primary after:content-['']">
+          Stop shipping slop
+        </p>
         <h1
           className="text-5xl font-black leading-[0.98] tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
           style={{ color: "var(--text-hero)" }}
