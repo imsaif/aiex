@@ -1,140 +1,144 @@
 'use client';
 
 /**
- * "Which reply would you ship?" (2026-12-08). The reader is shown two AI
- * replies to the same question and picks one. Both verdicts and the pattern
- * behind the better reply then appear, with a link to that pattern.
+ * "Which screen would you ship?" (2026-12-08). The reader is shown two screens
+ * from a made-up AI product that differ in one visible detail, and picks one.
+ * Both verdicts and the pattern behind the better screen then appear, with a
+ * link to that pattern.
  *
- * Rounds live in src/data/home/ship-rounds.ts. The replies are drawn with the
- * `demo-*` tokens because they belong to made-up products, as in
- * PatternShowcase.
+ * Hovering a screen outlines it. Once a pick is made each screen is ringed
+ * (it ships, or it does not), short notes pin onto the details that decide
+ * it, and the homepage cursors fly in to point at them: ShipRound fires
+ * `cursors:point` after a pick and `cursors:release` when the round moves on,
+ * and CanvasCursors listens for the notes marked `data-cursor-point`.
  *
- * Every verdict row is always rendered and hidden with opacity, so the cards
- * keep their height when the answer appears. Plain CSS transitions only: this
- * sits on the homepage (see performance.md on animation libraries).
+ * The score screen suggests where to start: the patterns behind the rounds
+ * missed or skipped, first one as the main button, or the courses when
+ * every round was right (the Courses page, so people pick their own tool).
+ *
+ * Rounds live in ./ship-rounds.tsx. Every verdict row is always rendered and
+ * hidden with opacity, so the cards keep their height when the answer
+ * appears. Plain CSS transitions only: this sits on the homepage (see
+ * performance.md on animation libraries).
  */
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import { SHIP_ROUNDS, type ShipReply, type ShipRound as Round } from '@/data/home/ship-rounds';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { SHIP_ROUNDS, type ShipNote, type ShipRoundData } from './ship-rounds';
 
 const FADE_MS = 160;
 
-function Mark({ good }: { good: boolean }) {
+function Mark({ good, small = false }: { good: boolean; small?: boolean }) {
   return (
     <span
       aria-hidden
-      className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-pill ${
-        good ? 'bg-status-success/15 text-text-primary' : 'bg-status-error/15 text-text-primary'
+      className={`flex flex-shrink-0 items-center justify-center rounded-pill text-text-primary ${small ? 'h-4 w-4' : 'mt-0.5 h-5 w-5'} ${
+        good ? 'bg-status-success/15' : 'bg-status-error/15'
       }`}
     >
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <svg width={small ? 10 : 12} height={small ? 10 : 12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
         {good ? <path d="M20 6 9 17l-5-5" /> : <path d="M18 6 6 18M6 6l12 12" />}
       </svg>
     </span>
   );
 }
 
-function ReplyCard({
+function Option({
+  letter,
+  screen,
   label,
-  reply,
-  product,
+  verdict,
+  notes,
   picked,
   revealed,
   isGood,
   onPick,
 }: {
+  letter: string;
+  screen: ReactNode;
   label: string;
-  reply: ShipReply;
-  product: string;
+  verdict: string;
+  notes: ShipNote[];
   picked: boolean;
   revealed: boolean;
   isGood: boolean;
   onPick: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-snug">
+    <div className="flex flex-col">
       <button
         type="button"
         onClick={onPick}
         disabled={revealed}
         aria-pressed={picked}
-        aria-label={`Reply ${label}: ${reply.text}`}
-        className={`group relative flex h-full flex-col gap-snug rounded-card border p-default text-left transition-[transform,box-shadow,border-color,opacity] duration-200 ease-out motion-reduce:transition-none sm:p-loose ${
+        aria-label={`Option ${letter}: ${label}`}
+        className={`group relative flex h-full flex-col rounded-card border border-border-primary bg-demo-surface text-left transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none ${
           revealed
-            ? picked
-              ? 'border-text-primary bg-surface-primary shadow-card'
-              : 'border-border-primary bg-surface-primary opacity-70'
-            : 'cursor-pointer border-border-primary bg-surface-primary hover:-translate-y-0.5 hover:border-text-primary hover:shadow-card-hover focus-visible:border-text-primary active:translate-y-0 active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100'
+            ? isGood
+              ? 'shadow-card ring-2 ring-status-success'
+              : 'shadow-card ring-2 ring-status-error'
+            : 'cursor-pointer hover:-translate-y-0.5 hover:shadow-card-hover hover:ring-2 hover:ring-text-primary hover:ring-offset-4 focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-4 active:translate-y-0 active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100'
         }`}
       >
-        <span className="flex items-center justify-between gap-tight">
-          <span className="flex h-7 w-7 items-center justify-center rounded-pill bg-text-primary text-sm font-bold text-background-primary">
-            {label}
-          </span>
-          <span
-            className={`rounded-pill border px-snug py-1 text-sm font-medium transition-colors duration-200 ease-out ${
-              picked
-                ? 'border-text-primary bg-text-primary text-background-primary'
-                : 'border-border-primary text-text-secondary group-hover:border-text-primary group-hover:text-text-primary'
-            }`}
-          >
-            {picked ? 'Your pick' : 'I would ship this'}
-          </span>
+        <span aria-hidden className="relative flex flex-1 flex-col overflow-hidden rounded-card">
+          {screen}
+          {/* The details that decide it, pinned on once a pick is made. */}
+          {notes.map((n, k) => (
+            <span
+              key={n.text}
+              data-cursor-point={revealed ? '' : undefined}
+              className={`absolute flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-border-primary bg-surface-primary py-0.5 pl-1 pr-snug text-sm font-medium text-text-primary shadow-card transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+                revealed ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1 opacity-0'
+              }`}
+              style={{ left: n.x, top: n.y, transitionDelay: revealed ? `${150 + k * 200}ms` : '0ms' }}
+            >
+              <Mark good={isGood} small />
+              {n.text}
+            </span>
+          ))}
         </span>
-
-        {/* The reply, drawn as the made-up product would show it. */}
-        <span className="flex flex-1 flex-col gap-tight rounded-input border border-demo-border bg-demo-surface p-snug text-demo-text sm:p-default">
-          <span className="text-sm font-semibold text-demo-brand-strong">{product}</span>
-          <span className="rounded-card rounded-bl-md bg-demo-bubble px-snug py-tight text-base leading-normal">
-            {reply.text}
-          </span>
-          {reply.detail && <span className="text-sm text-demo-muted">{reply.detail}</span>}
-          {reply.actions && (
-            <span className="flex flex-wrap gap-tight">
-              {reply.actions.map((a, i) => (
-                <span
-                  key={a}
-                  className={`rounded-pill px-snug py-1 text-sm font-medium ${
-                    i === 0
-                      ? 'bg-demo-brand text-demo-on-brand'
-                      : 'border border-demo-brand-border text-demo-brand-strong'
-                  }`}
-                >
-                  {a}
-                </span>
-              ))}
+        {/* Sits in the window's title bar, top right. */}
+        <span className="absolute right-snug top-1.5 flex items-center gap-tight">
+          {revealed && (
+            <span
+              className={`rounded-pill px-snug py-0.5 text-sm font-medium text-text-primary ${
+                isGood ? 'bg-status-success/20' : 'bg-status-error/20'
+              }`}
+            >
+              {isGood ? 'Ships' : 'Doesn’t ship'}
+              {picked ? ' · your pick' : ''}
             </span>
           )}
+          <span className="flex h-6 w-6 items-center justify-center rounded-pill bg-text-primary text-sm font-bold text-background-primary">
+            {letter}
+          </span>
         </span>
       </button>
 
-      {/* Verdict. Always in the layout so revealing it moves nothing. */}
-      <p
-        aria-hidden={!revealed}
-        className={`flex min-h-[3rem] items-start gap-tight text-sm leading-snug text-text-secondary transition-opacity duration-200 ease-out motion-reduce:transition-none ${
-          revealed ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        <Mark good={isGood} />
-        <span>{reply.verdict}</span>
-      </p>
+      {/* Verdict, for screen readers: on screen the pinned notes say it. */}
+      {revealed && <p className="sr-only">{verdict}</p>}
     </div>
   );
 }
 
-export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: Round[] }) {
+export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }) {
   const [index, setIndex] = useState(0);
   const [pick, setPick] = useState<0 | 1 | null>(null);
-  const [score, setScore] = useState(0);
+  // Ids of the rounds answered well; the rest (wrong or skipped) are what
+  // the score screen suggests learning first.
+  const [right, setRight] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
   const [fading, setFading] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  // Hold the game at its round height on the score screen, so the page
+  // below does not jump up when it appears.
+  const body = useRef<HTMLDivElement>(null);
+  const [holdHeight, setHoldHeight] = useState<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  // The reply buttons disable once a pick is made, which would drop keyboard
+  // The option buttons disable once a pick is made, which would drop keyboard
   // focus to the page. Hand it to the next step instead.
   useEffect(() => {
     if (pick !== null) nextRef.current?.focus({ preventScroll: true });
@@ -142,6 +146,13 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: Round[] }) {
 
   const round = rounds[index];
   const revealed = pick !== null;
+
+  // Call the homepage cursors over to the notes once a pick is made, and let
+  // them go when the round moves on (CanvasCursors listens).
+  useEffect(() => {
+    window.dispatchEvent(new Event(revealed ? 'cursors:point' : 'cursors:release'));
+  }, [revealed, index]);
+  useEffect(() => () => void window.dispatchEvent(new Event('cursors:release')), []);
   const isLast = index === rounds.length - 1;
 
   // Fade out, swap the content, fade back in.
@@ -157,60 +168,90 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: Round[] }) {
   const choose = (i: 0 | 1) => {
     if (revealed) return;
     setPick(i);
-    if (i === round.good) setScore((s) => s + 1);
+    if (i === round.good) setRight((r) => [...r, round.id]);
   };
 
-  const next = () =>
+  const next = () => {
+    if (isLast) setHoldHeight(body.current?.offsetHeight);
     transition(() => {
       setPick(null);
       if (isLast) setFinished(true);
       else setIndex((n) => n + 1);
     });
+  };
 
   const restart = () =>
     transition(() => {
       setIndex(0);
       setPick(null);
-      setScore(0);
+      setRight([]);
       setFinished(false);
+      setHoldHeight(undefined);
     });
+
+  const score = right.length;
+  const missed = rounds.filter((r) => !right.includes(r.id));
 
   const result = !revealed ? '' : pick === round.good ? 'Good call.' : 'That one has a problem.';
 
   return (
-    <div className="rounded-modal border border-border-primary bg-surface-primary p-loose shadow-card sm:p-roomy lg:p-12">
-      <div className="mb-roomy text-center">
-        <h2 className="type-h2 text-balance" style={{ color: 'var(--text-hero)' }}>
-          Which reply would you ship?
-        </h2>
-        <p className="type-body mx-auto mt-snug max-w-xl text-text-secondary">
-          Two AI replies to the same question. One of them uses a pattern.
-        </p>
-      </div>
+    <div data-cursor-stop className="rounded-modal border border-border-primary bg-surface-primary p-loose shadow-card sm:p-roomy lg:px-roomy lg:py-12">
+      <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
+        Which screen would you ship?
+      </h2>
 
       <div
-        className={`transition-opacity ease-out motion-reduce:transition-none ${fading ? 'opacity-0' : 'opacity-100'}`}
-        style={{ transitionDuration: `${FADE_MS}ms` }}
+        ref={body}
+        className={`flex flex-col transition-opacity ease-out motion-reduce:transition-none ${fading ? 'opacity-0' : 'opacity-100'}`}
+        style={{ transitionDuration: `${FADE_MS}ms`, minHeight: holdHeight }}
       >
         {finished ? (
-          <div className="flex min-h-[18rem] flex-col items-center justify-center gap-default text-center" aria-live="polite">
-            <p className="type-h3 text-text-primary">
-              You picked the pattern {score} of {rounds.length} times.
+          <div
+            className="flex min-h-[20rem] flex-1 flex-col items-start justify-center gap-loose rounded-card bg-text-primary p-roomy text-background-primary sm:p-12"
+            aria-live="polite"
+          >
+            <p className="type-display font-black leading-none" data-testid="ship-score">
+              <span className="sr-only">You picked the pattern </span>
+              {score} of {rounds.length}
+              <span className="sr-only"> times.</span>
             </p>
-            <p className="type-body max-w-md text-text-secondary">
-              Each one is a skill your AI tool can use, so it makes the better reply on its own.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-snug">
+            {missed.length === 0 ? (
+              <p className="type-body max-w-xl text-background-primary/80">
+                You spot them already. Now add the patterns as skills to Claude Code, Cursor, Copilot or Codex, so your
+                tool picks the better screen without you checking. A free course for your tool walks you through it.
+              </p>
+            ) : (
+              <div className="flex max-w-xl flex-col gap-snug">
+                <p className="type-body text-background-primary/80">
+                  {score === 0 ? 'A good place to start.' : 'Nearly there.'} Start with the{' '}
+                  {missed.length === 1 ? 'pattern' : 'patterns'} you missed. Each one has a working demo.
+                </p>
+                <ul className="flex flex-wrap gap-tight">
+                  {missed.map((r) => (
+                    <li key={r.id}>
+                      <Link
+                        href={`/patterns/${r.pattern.slug}`}
+                        className="inline-flex rounded-pill border border-background-primary/30 px-snug py-1 text-sm font-medium text-background-primary transition-colors duration-200 hover:border-background-primary"
+                      >
+                        {r.pattern.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-loose">
               <Link
-                href="/patterns"
-                className="rounded-pill bg-text-primary px-loose py-snug text-base font-semibold text-background-primary transition-opacity duration-200 hover:opacity-90"
+                href={missed.length === 0 ? '/guides' : `/patterns/${missed[0].pattern.slug}`}
+                className="group inline-flex items-center gap-tight rounded-pill bg-background-primary px-loose py-snug text-base font-semibold text-text-primary transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                See all the patterns
+                {missed.length === 0 ? 'Pick a free course' : `Start with ${missed[0].pattern.name}`}
+                <span aria-hidden>→</span>
               </Link>
               <button
                 type="button"
                 onClick={restart}
-                className="rounded-pill border border-border-primary px-loose py-snug text-base font-semibold text-text-primary transition-colors duration-200 hover:border-text-primary"
+                className="text-base font-semibold text-background-primary underline decoration-background-primary/40 underline-offset-4 transition-colors duration-200 hover:decoration-background-primary"
               >
                 Play again
               </button>
@@ -218,20 +259,16 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: Round[] }) {
           </div>
         ) : (
           <>
-            {/* The question both replies answer. */}
-            <div className="mb-loose flex justify-center">
-              <p className="rounded-card rounded-br-md bg-text-primary px-default py-snug text-base text-background-primary">
-                {round.question}
-              </p>
-            </div>
-
-            <div className="grid gap-loose md:grid-cols-2">
-              {round.replies.map((reply, i) => (
-                <ReplyCard
+            <p className="type-body mb-roomy text-center text-balance text-text-secondary">{round.setup}</p>
+            <div className="grid gap-loose md:grid-cols-2 lg:gap-roomy">
+              {round.screens.map((screen, i) => (
+                <Option
                   key={`${round.id}-${i}`}
-                  label={i === 0 ? 'A' : 'B'}
-                  reply={reply}
-                  product={round.product}
+                  letter={i === 0 ? 'A' : 'B'}
+                  screen={screen}
+                  label={round.labels[i]}
+                  verdict={round.verdicts[i]}
+                  notes={round.notes[i]}
                   picked={pick === i}
                   revealed={revealed}
                   isGood={i === round.good}
@@ -240,7 +277,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: Round[] }) {
               ))}
             </div>
 
-            <div className="mt-default flex min-h-[2.75rem] flex-wrap items-center justify-between gap-snug">
+            <div className="mt-roomy flex min-h-[2.75rem] flex-wrap items-center justify-between gap-snug">
               <div className="flex items-center gap-snug text-sm text-text-secondary">
                 <span className="flex gap-1.5" aria-hidden>
                   {rounds.map((r, i) => (
@@ -253,17 +290,15 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: Round[] }) {
                   ))}
                 </span>
                 <span>
-                  Round {index + 1} of {rounds.length}
+                  Round {index + 1} of {rounds.length} · {round.topic}
                 </span>
               </div>
 
-              <div
-                aria-live="polite"
-                className={`flex flex-wrap items-center gap-snug transition-opacity duration-200 ease-out motion-reduce:transition-none ${
-                  revealed ? 'opacity-100' : 'pointer-events-none opacity-0'
-                }`}
-              >
-                {revealed && (
+              {/* The way on is always visible: before a pick it is a quiet
+                  Skip, so the row never looks empty and nobody is forced to
+                  answer; after a pick it becomes the solid Next button. */}
+              <div aria-live="polite" className="flex flex-wrap items-center gap-snug">
+                {revealed ? (
                   <>
                     <span className="text-sm font-semibold text-text-primary">{result}</span>
                     <Link
@@ -273,16 +308,20 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: Round[] }) {
                       The pattern: {round.pattern.name}
                     </Link>
                   </>
+                ) : (
+                  <span className="text-sm text-text-secondary">Pick A or B</span>
                 )}
                 <button
                   ref={nextRef}
                   type="button"
                   onClick={next}
-                  tabIndex={revealed ? 0 : -1}
-                  aria-hidden={!revealed}
-                  className="rounded-pill bg-text-primary px-default py-tight text-sm font-semibold text-background-primary transition-opacity duration-200 hover:opacity-90"
+                  className={`rounded-pill border px-default py-tight text-sm font-semibold transition-colors duration-200 ease-out motion-reduce:transition-none ${
+                    revealed
+                      ? 'border-text-primary bg-text-primary text-background-primary hover:opacity-90'
+                      : 'border-border-primary text-text-secondary hover:border-text-primary hover:text-text-primary'
+                  }`}
                 >
-                  {isLast ? 'See your score' : 'Next round'}
+                  {revealed ? (isLast ? 'See your score' : 'Next round') : 'Skip'}
                 </button>
               </div>
             </div>

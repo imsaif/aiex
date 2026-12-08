@@ -466,7 +466,9 @@ export default function AuditClient({
       )}
 
       {isResultsView && (
-        <section className={inConsole ? 'pt-loose' : 'bg-background-console bg-dot-pattern'}>
+        <section className={inConsole ? 'pt-loose' : 'bg-background-primary'}>
+          {/* The homepage hero is plain white (2026-12-08); the dotted ground
+              starts below the fold in HomeSections. */}
           {inConsole && (
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <AuditToolbar

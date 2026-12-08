@@ -1217,38 +1217,126 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   }
 }
 
-/* ── Homepage tool cursors ─────────────────────────────────────────────────
+/* ── Homepage audit console ──────────────────────────────────────────────────
  *
- * Decorative collaborator-style cursors over the lower homepage
- * (src/components/home/ToolCursors.tsx). Transform only, so the browser moves
- * them without layout work. Two paths, offset by negative delays, so the four
- * cursors never move in step. With motion turned off they stand still.
+ * The scan line that passes over the screenshot in the audit simulation
+ * (src/components/home/AuditConsole.tsx), top to bottom once per check. The
+ * component never shows it under reduced motion.
  */
-.tool-cursor {
+.audit-scan {
+  animation: auditScan 1400ms cubic-bezier(0.45, 0, 0.35, 1) both;
+}
+@keyframes auditScan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* ── Homepage "You" cursor ───────────────────────────────────────────────────
+ *
+ * On the homepage the visitor's own pointer becomes a collaborator cursor
+ * with a "You" tag, a little larger than Maya, Ravi, Lena and Kofi, so the
+ * reader is one of the people on the canvas (after uxuiopen.com).
+ * CanvasCursors adds .cursor-you to <html> while the homepage is open. Only
+ * for a mouse or trackpad; text fields keep the typing cursor. Colours are
+ * written out because a cursor image cannot read CSS variables: #162036 is
+ * --text-primary.
+ */
+@media (hover: hover) and (pointer: fine) {
+  html.cursor-you,
+  html.cursor-you * {
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='54' viewBox='0 0 64 54'><path d='M5 3.5l21.5 10-10.2 3.4-3.6 10.6z' fill='white' stroke='%23162036' stroke-width='2.6' stroke-linejoin='round'/><rect x='18' y='27' width='42' height='23' rx='11.5' fill='%23162036' stroke='white' stroke-width='1.5'/><text x='39' y='43' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='13' font-weight='700' fill='white'>You</text></svg>") 5 4, auto;
+  }
+  html.cursor-you a[href],
+  html.cursor-you button:not(:disabled),
+  html.cursor-you [role='button'],
+  html.cursor-you label,
+  html.cursor-you summary {
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='54' viewBox='0 0 64 54'><path d='M5 3.5l21.5 10-10.2 3.4-3.6 10.6z' fill='white' stroke='%23162036' stroke-width='2.6' stroke-linejoin='round'/><rect x='18' y='27' width='42' height='23' rx='11.5' fill='%23162036' stroke='white' stroke-width='1.5'/><text x='39' y='43' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='13' font-weight='700' fill='white'>You</text></svg>") 5 4, pointer;
+  }
+  html.cursor-you input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']),
+  html.cursor-you textarea,
+  html.cursor-you [contenteditable='true'] {
+    cursor: text;
+  }
+}
+
+/* ── Homepage canvas cursors ─────────────────────────────────────────────────
+ *
+ * Collaborator-style cursors that follow the reader between sections of the
+ * lower homepage (src/components/home/CanvasCursors.tsx). The outer
+ * .canvas-follow glides to each section; the inner .cursor-hop is moved by
+ * CanvasCursors in small hops while the cursor waits, one or two at a time.
+ * Transform and opacity only. With motion turned off they jump into place
+ * and stand still.
+ */
+.canvas-follow {
   z-index: 1;
   will-change: transform;
-  animation-duration: 16s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+  transition: transform 700ms cubic-bezier(0.22, 0.8, 0.24, 1), opacity 300ms ease-out;
 }
 
-.tool-cursor-a { animation-name: toolCursorA; }
-.tool-cursor-b { animation-name: toolCursorB; animation-duration: 19s; }
-
-@keyframes toolCursorA {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(40px, 30px); }
-  50% { transform: translate(20px, 90px); }
-  75% { transform: translate(-10px, 40px); }
+/* While pointing at the game's notes, a follower hides its name tag. */
+.cursor-hop > span:last-child {
+  transition: opacity 200ms ease-out;
 }
-
-@keyframes toolCursorB {
-  0%, 100% { transform: translate(0, 0); }
-  30% { transform: translate(-40px, 50px); }
-  60% { transform: translate(-20px, -30px); }
-  80% { transform: translate(10px, 30px); }
+.cursor-hop.is-pointing > span:last-child {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tool-cursor { animation: none; }
+  .canvas-follow { transition: none; }
+}
+
+/* ── Homepage hero sketches ──────────────────────────────────────────────────
+ *
+ * Four small AI pattern moments in the hero corners
+ * (src/components/home/HomeHero.tsx). Each stroke is drawn in turn by
+ * animating its dash offset (pathLength is not needed: the dash is longer than
+ * any stroke here), filled shapes fill once traced, and the words fade in
+ * after the outline. Each cursor travels from where its sketch starts, past
+ * the opposite corner, to its resting spot. Decoration only, never the H1.
+ * With motion turned off everything shows finished.
+ */
+.hero-sketch g > * {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: heroDraw var(--t) cubic-bezier(0.4, 0.1, 0.6, 1) var(--s) forwards;
+}
+
+.hero-sketch g > [data-fill] {
+  fill-opacity: 0;
+  animation:
+    heroDraw var(--t) ease-out var(--s) forwards,
+    heroFill 250ms ease-out calc(var(--s) + var(--t)) forwards;
+}
+
+.hero-sketch-text {
+  opacity: 0;
+  animation: heroFill 300ms ease-out var(--te) forwards;
+}
+
+.hero-pen {
+  opacity: 0;
+  animation: heroPen 2s cubic-bezier(0.45, 0.05, 0.55, 1) var(--d) forwards;
+}
+
+@keyframes heroDraw { to { stroke-dashoffset: 0; } }
+@keyframes heroFill { to { fill-opacity: 1; opacity: 1; } }
+@keyframes heroPen {
+  0% { opacity: 0; transform: translate(var(--fx), var(--fy)); }
+  8% { opacity: 1; transform: translate(var(--fx), var(--fy)); }
+  55% { transform: translate(var(--mx), var(--my)); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sketch g > *,
+  .hero-sketch g > [data-fill],
+  .hero-sketch-text,
+  .hero-pen {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    opacity: 1;
+  }
 }

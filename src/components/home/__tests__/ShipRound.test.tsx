@@ -2,7 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { ShipRound } from '../ShipRound';
-import { SHIP_ROUNDS } from '@/data/home/ship-rounds';
+import { SHIP_ROUNDS } from '../ship-rounds';
+
+const letter = (i: number) => (i === 0 ? 'A' : 'B');
+const option = (i: number) => screen.getByRole('button', { name: new RegExp(`^Option ${letter(i)}:`) });
 
 describe('ship rounds data', () => {
   it('links every round to a real pattern', () => {
@@ -12,12 +15,13 @@ describe('ship rounds data', () => {
     }
   });
 
-  it('does not always put the good reply on the same side', () => {
+  it('does not always put the good screen on the same side', () => {
     expect(new Set(SHIP_ROUNDS.map((r) => r.good)).size).toBe(2);
   });
 
   it('has no em-dashes in copy', () => {
-    expect(JSON.stringify(SHIP_ROUNDS)).not.toMatch(/—/);
+    const copy = SHIP_ROUNDS.flatMap((r) => [r.topic, r.setup, ...r.notes.flat().map((n) => n.text), ...r.labels, ...r.verdicts, r.pattern.name]).join(' ');
+    expect(copy).not.toMatch(/—/);
   });
 });
 
@@ -30,7 +34,7 @@ describe('ShipRound', () => {
   it('reveals verdicts and the pattern after a pick, and locks the round', () => {
     render(<ShipRound />);
     const first = SHIP_ROUNDS[0];
-    const good = screen.getByRole('button', { name: new RegExp(`^Reply ${first.good === 0 ? 'A' : 'B'}`) });
+    const good = option(first.good);
     fireEvent.click(good);
     expect(good).toHaveAttribute('aria-pressed', 'true');
     expect(good).toBeDisabled();
@@ -44,16 +48,32 @@ describe('ShipRound', () => {
 
   it('scores across all rounds and restarts', () => {
     render(<ShipRound />);
+    const n = SHIP_ROUNDS.length;
     SHIP_ROUNDS.forEach((r, i) => {
-      // Pick the good reply in every round except the last.
-      const want = i === SHIP_ROUNDS.length - 1 ? (1 - r.good) : r.good;
-      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^Reply ${want === 0 ? 'A' : 'B'}`) }));
-      fireEvent.click(screen.getByRole('button', { name: i === SHIP_ROUNDS.length - 1 ? 'See your score' : 'Next round' }));
+      // Pick the good screen in every round except the last.
+      fireEvent.click(option(i === n - 1 ? 1 - r.good : r.good));
+      fireEvent.click(screen.getByRole('button', { name: i === n - 1 ? 'See your score' : 'Next round' }));
       advance();
     });
-    expect(screen.getByText(`You picked the pattern ${SHIP_ROUNDS.length - 1} of ${SHIP_ROUNDS.length} times.`)).toBeInTheDocument();
+    expect(screen.getByTestId('ship-score')).toHaveTextContent(`You picked the pattern ${n - 1} of ${n} times.`);
+    // The one missed round is suggested as the place to start.
+    expect(screen.getByRole('link', { name: new RegExp(`Start with ${SHIP_ROUNDS[n - 1].pattern.name}`) })).toHaveAttribute(
+      'href',
+      `/patterns/${SHIP_ROUNDS[n - 1].pattern.slug}`,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
     advance();
-    expect(screen.getByText('Round 1 of 3')).toBeInTheDocument();
+    expect(screen.getByText(`Round 1 of ${n} · ${SHIP_ROUNDS[0].topic}`)).toBeInTheDocument();
+  });
+
+  it('points a perfect score at the courses', () => {
+    render(<ShipRound />);
+    const n = SHIP_ROUNDS.length;
+    SHIP_ROUNDS.forEach((r, i) => {
+      fireEvent.click(option(r.good));
+      fireEvent.click(screen.getByRole('button', { name: i === n - 1 ? 'See your score' : 'Next round' }));
+      advance();
+    });
+    expect(screen.getByRole('link', { name: /Pick a free course/ })).toHaveAttribute('href', '/guides');
   });
 });

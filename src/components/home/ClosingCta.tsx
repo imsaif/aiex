@@ -10,14 +10,19 @@
 import { trackAuditEvent } from '@/lib/audit/analytics';
 import { PATTERN_COUNT } from '@/data/pattern-count';
 
-const POINTS = ['Free, no signup', 'Claude, Cursor, Copilot and Codex', `${PATTERN_COUNT} patterns`];
+const POINTS = ['Free, no signup', 'Claude, Cursor, Copilot and Codex', `${PATTERN_COUNT} AI design patterns`];
 
 export function ClosingCta({ onStart }: { onStart: () => void }) {
   return (
-    <div className="flex flex-col items-center gap-loose text-center">
-      <h2 className="type-h1 text-balance" style={{ color: 'var(--text-hero)' }}>
-        Give your AI tool the patterns.
-      </h2>
+    <div data-cursor-stop className="flex flex-col items-center gap-loose text-center">
+      <div className="flex flex-col items-center gap-snug">
+        <h2 className="type-h1 text-balance" style={{ color: 'var(--text-hero)' }}>
+          Give your AI tool UX skills
+        </h2>
+        <p className="type-body max-w-xl text-balance text-text-secondary">
+          So it builds AI that people trust.
+        </p>
+      </div>
       <ul className="hidden flex-wrap justify-center gap-tight sm:flex" aria-label="What you get">
         {POINTS.map((p) => (
           <li key={p} className="rounded-pill border border-border-primary bg-surface-primary px-snug py-1 text-sm text-text-secondary">
