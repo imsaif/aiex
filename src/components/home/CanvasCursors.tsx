@@ -31,7 +31,7 @@
  * gliding and never hop.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const NAMES = ['Maya', 'Ravi', 'Lena', 'Kofi'];
 const GLIDE_MS = 700;
@@ -95,6 +95,16 @@ export function CanvasCursors() {
   const layer = useRef<HTMLDivElement>(null);
   const cursors = useRef<(HTMLSpanElement | null)[]>([]);
   const hops = useRef<(HTMLSpanElement | null)[]>([]);
+  // The cursors only show from 1280px, so below that none of the timers,
+  // scroll listeners or layout reads run at all (phones and tablets).
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1280px)');
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // The visitor's own "You" cursor, for as long as the homepage is open
   // (.cursor-you in globals.css).
@@ -106,7 +116,7 @@ export function CanvasCursors() {
   useEffect(() => {
     const root = layer.current?.parentElement;
     const box = layer.current;
-    if (!root || !box) return;
+    if (!wide || !root || !box) return;
     // Page-wide: the airline showcase above this layer is a stop too.
     const stops = Array.from(document.querySelectorAll<HTMLElement>('[data-cursor-stop]'));
     const hero = document.querySelector<HTMLElement>('[data-cursor-hero]');
@@ -390,7 +400,7 @@ export function CanvasCursors() {
       ro.disconnect();
       showHeroPens(true);
     };
-  }, []);
+  }, [wide]);
 
   return (
     <div ref={layer} aria-hidden className="pointer-events-none absolute inset-0 hidden min-[1280px]:block">
