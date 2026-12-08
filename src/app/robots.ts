@@ -45,6 +45,17 @@ export default function robots(): MetadataRoute.Robots {
         disallow,
         crawlDelay: 0.5,
       },
+      // Meta's training crawler. It collects pages for model training and
+      // sends no visitors back. Its sibling meta-webindexer (the index behind
+      // Meta AI answers) stays allowed under '*' and is slowed by a Vercel
+      // Firewall rate-limit rule instead: in Nov-Dec 2026 Meta's crawlers
+      // pushed the team over Hobby's Fast Origin Transfer limit and paused
+      // the sites (2026-12-08). facebookexternalhit, the link-preview fetcher
+      // WhatsApp and Facebook use, is a different token and is untouched.
+      {
+        userAgent: 'meta-externalagent',
+        disallow: '/',
+      },
     ],
     // Primary sitemap plus the image sitemap. The image sitemap was reachable
     // only because it had been submitted by hand in Search Console; declaring
