@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import type { UploadedImage } from '@/components/audit/CenterUpload';
 import { ScreenshotUpload } from '@/components/audit/ScreenshotUpload';
-import { SocialProof } from '@/components/audit/SocialProof';
+import { HomeSections } from '@/components/home/HomeSections';
 import { SkillPackGate } from '@/components/home/SkillPackGate';
 import { Dialog } from '@/components/ui/Dialog';
 import Footer from '@/components/layout/Footer';
@@ -43,7 +43,7 @@ interface AuditClientProps {
    * the homepage hero tool-mode.
    */
   initialStep?: AuditStep;
-  /** Render the SocialProof block under the demo. Default true. */
+  /** Render the homepage sections (HomeSections) under the demo. Default true. */
   showSocialProof?: boolean;
   /**
    * 'page' (default): the homepage look, sections on a dotted ground.
@@ -504,8 +504,9 @@ export default function AuditClient({
         </section>
       )}
 
-      {/* SEO content + community block — only on the demo landing */}
-      {step === 'demo' && showSocialProof && <SocialProof />}
+      {/* Homepage sections below the showcase. The closing button shares the
+          hero's handler, so both go through one paywall check and dialog. */}
+      {step === 'demo' && showSocialProof && <HomeSections onStart={handleStartRealAudit} />}
 
       {/* Footer — only on the demo landing, not the audit/results view */}
       {step === 'demo' && <Footer />}

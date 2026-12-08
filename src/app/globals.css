@@ -1216,3 +1216,39 @@ nav[aria-label='On this page']::-webkit-scrollbar,
     animation: none;
   }
 }
+
+/* ── Homepage tool cursors ─────────────────────────────────────────────────
+ *
+ * Decorative collaborator-style cursors over the lower homepage
+ * (src/components/home/ToolCursors.tsx). Transform only, so the browser moves
+ * them without layout work. Two paths, offset by negative delays, so the four
+ * cursors never move in step. With motion turned off they stand still.
+ */
+.tool-cursor {
+  z-index: 1;
+  will-change: transform;
+  animation-duration: 16s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.tool-cursor-a { animation-name: toolCursorA; }
+.tool-cursor-b { animation-name: toolCursorB; animation-duration: 19s; }
+
+@keyframes toolCursorA {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(40px, 30px); }
+  50% { transform: translate(20px, 90px); }
+  75% { transform: translate(-10px, 40px); }
+}
+
+@keyframes toolCursorB {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-40px, 50px); }
+  60% { transform: translate(-20px, -30px); }
+  80% { transform: translate(10px, 30px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-cursor { animation: none; }
+}
