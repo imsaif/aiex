@@ -20,7 +20,7 @@ export function ClosingCta({ onStart }: { onStart: () => void }) {
           Give your AI tool UX skills
         </h2>
         <p className="type-body max-w-xl text-balance text-text-secondary">
-          So it builds AI that people trust.
+          So it builds AI products people trust.
         </p>
       </div>
       <ul className="hidden flex-wrap justify-center gap-tight sm:flex" aria-label="What you get">
