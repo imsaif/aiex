@@ -19,8 +19,8 @@ export function ClosingCta({ onStart }: { onStart: () => void }) {
         <h2 className="type-h1 text-balance" style={{ color: 'var(--text-hero)' }}>
           Give your AI tool UX skills
         </h2>
-        <p className="type-body max-w-xl text-balance text-text-secondary">
-          So it builds products people trust.
+        <p className="type-h3 max-w-xl text-balance font-medium text-text-secondary">
+          Build products people trust.
         </p>
       </div>
       <ul className="hidden flex-wrap justify-center gap-tight sm:flex" aria-label="What you get">
