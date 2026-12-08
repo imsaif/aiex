@@ -28,19 +28,22 @@ export interface SignupAlertInput {
   channel: string;
   /** The post or campaign tag on the link, when there was one. */
   ref: string | null;
+  /** Who sent the link (utm_source or referring host), when known. */
+  from?: string | null;
   /** True when they had unsubscribed before and came back. */
   rejoined: boolean;
   /** Active subscribers including this one; null when it could not be counted. */
   activeCount: number | null;
 }
 
-export function renderSignupAlert({ email, surface, channel, ref, rejoined, activeCount }: SignupAlertInput): { subject: string; html: string } {
+export function renderSignupAlert({ email, surface, channel, ref, from, rejoined, activeCount }: SignupAlertInput): { subject: string; html: string } {
   const place = surface.replace(/-/g, ' ');
   const rows: [string, string][] = [
     ['Email', email],
     ['Signed up at', place],
     ['Came from', ref ? `${channel} (${ref})` : channel],
   ];
+  if (from) rows.push(['Link sent by', from]);
   if (activeCount !== null) rows.push(['Active subscribers', String(activeCount)]);
 
   const body = rows
@@ -63,7 +66,7 @@ export async function sendSignupAlert(request: NextRequest, email: string, surfa
     if (!to) return;
     if (isSyntheticUserAgent(request.headers.get('user-agent'))) return;
 
-    const visit = decodeVisit(request.cookies.get(VISIT_COOKIE)?.value) ?? { channel: 'direct' as const, ref: null };
+    const visit = decodeVisit(request.cookies.get(VISIT_COOKIE)?.value) ?? { channel: 'direct' as const, ref: null, from: null };
     let activeCount: number | null = null;
     try {
       activeCount = await prisma.subscriber.count({ where: { active: true } });
@@ -76,6 +79,7 @@ export async function sendSignupAlert(request: NextRequest, email: string, surfa
       surface,
       channel: CHANNEL_LABELS[visit.channel],
       ref: visit.ref,
+      from: visit.from,
       rejoined,
       activeCount,
     });

@@ -16,7 +16,7 @@ export const SIGNUP_EVENT = 'newsletter_subscribed';
 export async function logSignup(request: NextRequest, surface: string): Promise<void> {
   try {
     if (isSyntheticUserAgent(request.headers.get('user-agent'))) return;
-    const visit = decodeVisit(request.cookies.get(VISIT_COOKIE)?.value) ?? { channel: 'direct', ref: null };
+    const visit = decodeVisit(request.cookies.get(VISIT_COOKIE)?.value) ?? { channel: 'direct', ref: null, from: null };
     let role: string | null = null;
     try {
       if (await isAdminAuthenticated(request)) role = 'admin';
@@ -26,7 +26,7 @@ export async function logSignup(request: NextRequest, surface: string): Promise<
     await prisma.uiEvent.create({
       data: {
         name: SIGNUP_EVENT,
-        properties: { channel: visit.channel, ref: visit.ref, surface },
+        properties: { channel: visit.channel, ref: visit.ref, from: visit.from, surface },
         role,
       },
     });

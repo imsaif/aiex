@@ -33,6 +33,14 @@ export interface VisitSource {
   channel: Channel;
   /** The post or campaign tag (utm_campaign), when the link carried one. */
   ref: string | null;
+  /**
+   * Who sent the link: the raw utm_source, or the referring host when there was
+   * no tag. Kept because the channel alone loses it: on 2026-12-07 about nine
+   * visitors and a signup arrived tagged "Newsletter (the-next-step-in-ai-
+   * powered-design-is-exciting)" and there was no way to tell whose newsletter
+   * it was. Null for a direct arrival.
+   */
+  from: string | null;
 }
 
 // The session cookie the server reads to attribute a signup to its visit.
@@ -69,6 +77,12 @@ const SOURCE_PARAM_CHANNELS: Record<string, Channel> = {
 
 const REF_MAX = 60;
 
+// '|' separates the cookie's fields, so it can never appear inside one.
+function clean(value: string): string | null {
+  const v = value.replace(/\|/g, '').trim().slice(0, REF_MAX);
+  return v || null;
+}
+
 function hostChannel(host: string): Channel | null {
   for (const [re, channel] of HOST_CHANNELS) if (re.test(host)) return channel;
   return null;
@@ -104,14 +118,14 @@ export function classifyVisit(
 
   if (utm) {
     const channel = SOURCE_PARAM_CHANNELS[utm] ?? hostChannel(utm) ?? 'other';
-    return { channel, ref };
+    return { channel, ref, from: clean(utm) ?? clean(refHost) };
   }
-  if (!refHost) return { channel: 'direct', ref };
-  return { channel: hostChannel(refHost) ?? 'other', ref };
+  if (!refHost) return { channel: 'direct', ref, from: null };
+  return { channel: hostChannel(refHost) ?? 'other', ref, from: clean(refHost) };
 }
 
 export function encodeVisit(v: VisitSource): string {
-  return encodeURIComponent(`${v.channel}|${v.ref ?? ''}`);
+  return encodeURIComponent(`${v.channel}|${v.ref ?? ''}|${v.from ?? ''}`);
 }
 
 export function decodeVisit(raw: string | undefined | null): VisitSource | null {
@@ -122,7 +136,12 @@ export function decodeVisit(raw: string | undefined | null): VisitSource | null 
   } catch {
     return null;
   }
-  const [channel, ref] = decoded.split('|');
+  // Cookies set before `from` existed have two fields; read them as from: null.
+  const [channel, ref, from] = decoded.split('|');
   if (!(CHANNELS as readonly string[]).includes(channel)) return null;
-  return { channel: channel as Channel, ref: ref ? ref.slice(0, REF_MAX) : null };
+  return {
+    channel: channel as Channel,
+    ref: ref ? ref.slice(0, REF_MAX) : null,
+    from: from ? from.slice(0, REF_MAX) : null,
+  };
 }
