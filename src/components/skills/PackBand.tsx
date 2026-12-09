@@ -34,7 +34,7 @@ export function PackBand({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute hidden sm:block bg-[url('/images/newsletter/cta-grid.png')] bg-contain bg-no-repeat ${
-          large ? '-bottom-14 -right-24 h-72 w-[27rem] opacity-90' : '-right-24 top-12 h-48 w-72 opacity-70'
+          large ? '-bottom-14 -right-24 h-72 w-[27rem] opacity-30' : '-right-24 top-12 h-48 w-72 opacity-70'
         }`}
       />
       <div className="relative flex items-center justify-between gap-snug border-b border-band-border pb-snug">
