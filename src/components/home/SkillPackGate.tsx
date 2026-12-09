@@ -507,7 +507,7 @@ export function SkillPackGate({
     return (
       <div ref={rootRef as React.RefObject<HTMLDivElement>} className="relative">
         {onDismiss && <CloseButton onClick={onDismiss} />}
-        <div className="grid md:grid-cols-2">
+        <div className="grid md:min-h-[38rem] md:grid-cols-2">
         {band}
 
         <div className="flex flex-col">
