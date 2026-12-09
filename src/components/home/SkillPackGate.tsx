@@ -543,7 +543,7 @@ export function SkillPackGate({
 
         <form onSubmit={handleSubmit} className="mt-loose flex flex-col gap-snug border-t border-border-primary pt-default">
           <label htmlFor="skill-pack-email" className="w-0 min-w-full text-sm text-text-secondary">
-            Or get them by email, with the daily newsletter. Unsubscribe anytime.
+            Or get them by email, with the daily newsletter. Opt out anytime.
           </label>
           <div className="flex flex-col sm:flex-row gap-tight">
             <input
@@ -721,7 +721,7 @@ export function SkillPackGate({
           </div>
           <form onSubmit={handleSubmit} className="mt-loose border-t border-border-primary pt-loose">
             <label htmlFor="skill-pack-email" className="block text-sm text-text-secondary">
-              Or get them by email, with the daily newsletter. Unsubscribe anytime.
+              Or get them by email, with the daily newsletter. Opt out anytime.
             </label>
             <div className="mt-snug flex flex-col sm:flex-row gap-snug justify-center">
               <input
