@@ -204,7 +204,13 @@ export function PatternShowcase() {
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
       <div className="flex flex-col gap-loose text-text-primary">
-        <div className="flex flex-col h-[11rem] overflow-hidden" aria-live="polite">
+        {/* Phones and small tablets get the chat only: one fixed title, no
+            pattern list or outlines (those need the side-by-side layout). */}
+        <div className="flex flex-col lg:hidden">
+          <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
+          <div className="text-2xl font-bold leading-tight tracking-tight">A traveller asks to change a flight</div>
+        </div>
+        <div className="hidden h-[11rem] flex-col overflow-hidden lg:flex" aria-live="polite">
           <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
           <div className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
             {current ? current.title : 'A traveller asks to change a flight'}
@@ -217,7 +223,7 @@ export function PatternShowcase() {
         </div>
         <ul
           aria-label="Patterns in this chat"
-          className="grid grid-cols-2 lg:grid-cols-1 gap-tight lg:gap-0 lg:border-l lg:border-border-primary"
+          className="hidden lg:grid lg:grid-cols-1 lg:border-l lg:border-border-primary"
         >
           {PATTERNS.map((p, i) => (
             <li key={p.name}>

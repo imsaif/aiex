@@ -7,7 +7,8 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import type { UploadedImage } from '@/components/audit/CenterUpload';
 import { ScreenshotUpload } from '@/components/audit/ScreenshotUpload';
-import { SocialProof } from '@/components/audit/SocialProof';
+import { HomeSections } from '@/components/home/HomeSections';
+import type { NewsHeadline } from '@/lib/newsletter/headlines';
 import { SkillPackGate } from '@/components/home/SkillPackGate';
 import { Dialog } from '@/components/ui/Dialog';
 import Footer from '@/components/layout/Footer';
@@ -43,7 +44,7 @@ interface AuditClientProps {
    * the homepage hero tool-mode.
    */
   initialStep?: AuditStep;
-  /** Render the SocialProof block under the demo. Default true. */
+  /** Render the homepage sections (HomeSections) under the demo. Default true. */
   showSocialProof?: boolean;
   /**
    * 'page' (default): the homepage look, sections on a dotted ground.
@@ -51,12 +52,15 @@ interface AuditClientProps {
    * dotted ground (2026-10-28).
    */
   layout?: 'page' | 'console';
+  /** Latest newsletter story headlines for the homepage news ticker. */
+  headlines?: NewsHeadline[];
 }
 
 export default function AuditClient({
   initialStep = 'demo',
   showSocialProof = true,
   layout = 'page',
+  headlines = [],
 }: AuditClientProps = {}) {
   const inConsole = layout === 'console';
   // Multi-step flow state — landing on the demo result, then upload, then real results
@@ -466,7 +470,9 @@ export default function AuditClient({
       )}
 
       {isResultsView && (
-        <section className={inConsole ? 'pt-loose' : 'bg-background-console bg-dot-pattern'}>
+        <section className={inConsole ? 'pt-loose' : 'bg-background-primary'}>
+          {/* The homepage hero is plain white (2026-12-08); the dotted ground
+              starts below the fold in HomeSections. */}
           {inConsole && (
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <AuditToolbar
@@ -504,8 +510,9 @@ export default function AuditClient({
         </section>
       )}
 
-      {/* SEO content + community block — only on the demo landing */}
-      {step === 'demo' && showSocialProof && <SocialProof />}
+      {/* Homepage sections below the showcase. The closing button shares the
+          hero's handler, so both go through one paywall check and dialog. */}
+      {step === 'demo' && showSocialProof && <HomeSections onStart={handleStartRealAudit} headlines={headlines} />}
 
       {/* Footer — only on the demo landing, not the audit/results view */}
       {step === 'demo' && <Footer />}

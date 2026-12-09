@@ -35,8 +35,8 @@ import { PaywallInlineCapture } from './PaywallInlineCapture';
 import CompanyLogoCarousel from '@/components/ui/CompanyLogoCarousel';
 import { companyLogos } from '@/data/company-logos';
 import { PATTERN_COUNT } from '@/data/pattern-count';
-import { ClaudeMark } from '@/components/icons/ClaudeMark';
 import { CyclingToolMark } from '@/components/skills/CyclingToolMark';
+import { HomeHero } from '@/components/home/HomeHero';
 import { WorthChecking } from './WorthChecking';
 
 interface ExtendedResults extends AnalysisResults {
@@ -734,70 +734,51 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             lives INSIDE this section; SocialProof's white bg starts directly
             below. */}
         <section className="relative pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 md:pb-20 overflow-hidden">
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-6xl mx-auto">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent-primary mb-5 before:content-[''] before:w-8 before:h-px before:bg-accent-primary/40 after:content-[''] after:w-8 after:h-px after:bg-accent-primary/40">
-                Stop shipping slop
-              </p>
-              <h1
-                className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold mb-5 sm:mb-6 text-balance lg:whitespace-nowrap"
-                style={{ color: 'var(--text-hero)' }}
-              >
-                AIUX skills for your AI tool
-              </h1>
-              {/* One offer per line (2026-12-03). The old hero promised skills
-                  made from "your design", described the audit underneath, then
-                  sent the button back to the skills: three promises, so nobody
-                  could tell whether they were getting a download or an audit.
-                  The skills lead; the audit stays reachable from the menu and
-                  from the skills box. */}
-              <p className="text-sm sm:text-base md:text-lg text-text-secondary mb-8 sm:mb-10 text-balance max-w-2xl mx-auto">
-                {PATTERN_COUNT} free patterns that help <CyclingToolMark /> design AI features
-                people trust.
-              </p>
-
-              {/* CTA — moved into the hero text zone so the email form sits
-                  above the dashboard rather than below it. Paywalled state
-                  swaps in the inline waitlist capture. */}
-              <div className="flex flex-col items-center gap-3 max-w-xl mx-auto">
-                {isPaywalled ? (
-                  <PaywallInlineCapture auditCountAtTrigger={auditCount} />
-                ) : (
-                  <DemoStartForm
-                    onStart={() => {
-                      trackAuditEvent('audit_get_skills_clicked');
-                      onStartRealAudit!();
-                    }}
-                    auditsRemaining={auditsRemaining}
-                    isUnlocked={isUnlocked}
+          <HomeHero
+            toolMark={<CyclingToolMark />}
+            logos={
+              <>
+                <p className="text-[9px] font-bold text-text-secondary uppercase tracking-tight mb-4 text-center">
+                  Patterns observed in products from
+                </p>
+                <div className="overflow-hidden">
+                  <CompanyLogoCarousel
+                    companies={companyLogos}
+                    size="sm"
+                    duration={80}
+                    gap="lg"
+                    className="py-2"
                   />
-                )}
-              </div>
-            </div>
-
-            <div className="mt-10 sm:mt-12">
-              <p className="text-[9px] font-bold text-text-secondary uppercase tracking-tight mb-4 text-center">
-                Patterns observed in products from
-              </p>
-              <div className="overflow-hidden">
-                <CompanyLogoCarousel
-                  companies={companyLogos}
-                  size="sm"
-                  duration={80}
-                  gap="lg"
-                  className="py-2"
+                </div>
+              </>
+            }
+            cta={
+              isPaywalled ? (
+                <PaywallInlineCapture auditCountAtTrigger={auditCount} />
+              ) : (
+                <DemoStartForm
+                  onStart={() => {
+                    trackAuditEvent('audit_get_skills_clicked');
+                    onStartRealAudit!();
+                  }}
+                  auditsRemaining={auditsRemaining}
+                  isUnlocked={isUnlocked}
                 />
-              </div>
-            </div>
+              )
+            }
+          />
 
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
             {/* Pattern showcase (2026-12-03): an example chat that builds up
                 one reply at a time, each reply outlined while the left side
                 names its pattern. Replaced the laptop + phone audit mockup,
                 which showed what an audit finds rather than what the skills
                 make. */}
-            <div className="relative mt-12 sm:mt-16 md:mt-20">
+            <div data-cursor-stop className="relative mt-12 sm:mt-16 md:mt-20">
               <PatternShowcase />
             </div>
+
+
           </div>
         </section>
       </div>
@@ -1353,7 +1334,6 @@ function DemoStartForm({
         onClick={onStart}
         className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-accent-primary text-white dark:text-gray-900 text-base font-semibold hover:bg-accent-hover transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
       >
-        <ClaudeMark animated className="h-[18px] w-[18px] shrink-0" />
         Get your skills
         <span aria-hidden>→</span>
       </button>
