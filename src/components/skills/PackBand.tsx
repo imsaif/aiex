@@ -46,17 +46,17 @@ export function PackBand({
           {action}
         </div>
       </div>
-      <div className={large ? 'text-center md:my-auto md:py-roomy' : ''}>
+      <div className={large ? 'md:my-auto md:py-roomy' : ''}>
       <h2
         id={headingId}
         ref={headingRef}
         tabIndex={headingRef ? -1 : undefined}
-        className={`relative mt-loose max-w-lg ${large ? 'mx-auto' : ''} scroll-mt-8 text-balance font-extrabold leading-[1.1] tracking-tight text-text-on-band focus:outline-none ${large ? 'text-3xl md:text-[2.6rem]' : 'text-2xl sm:text-[1.75rem]'}`}
+        className={`relative mt-loose max-w-lg scroll-mt-8 text-balance font-extrabold leading-[1.1] tracking-tight text-text-on-band focus:outline-none ${large ? 'text-3xl md:text-[2.6rem]' : 'text-2xl sm:text-[1.75rem]'}`}
       >
         {title}
       </h2>
-      <p className={`relative mt-snug max-w-lg ${large ? 'mx-auto' : ''} text-text-on-band-muted ${large ? 'text-base md:text-lg' : 'text-sm sm:text-base'}`}>{intro}</p>
-      {children && <div className={`relative mt-roomy ${large ? 'flex justify-center' : ''}`}>{children}</div>}
+      <p className={`relative mt-snug max-w-lg text-text-on-band-muted ${large ? 'text-base md:text-lg' : 'text-sm sm:text-base'}`}>{intro}</p>
+      {children && <div className="relative mt-roomy">{children}</div>}
       </div>
     </div>
   );
