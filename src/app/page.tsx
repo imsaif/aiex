@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/Navbar';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 import AuditClient from '@/components/audit/AuditClient';
 import { PATTERN_COUNT } from '@/data/pattern-count';
+import { getLatestHeadlines } from '@/lib/newsletter/headlines';
 
 export const revalidate = 86400;
 
@@ -128,7 +129,9 @@ const webAppJsonLd = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  // Real story headlines for the news ticker; refreshed with the page (daily).
+  const headlines = await getLatestHeadlines();
   return (
     <>
       <script
@@ -140,7 +143,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
       />
       <Navbar />
-      <AuditClient />
+      <AuditClient headlines={headlines} />
       <ScrollToTop />
     </>
   );

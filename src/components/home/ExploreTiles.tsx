@@ -11,24 +11,31 @@
  * rule).
  */
 
+import Image from 'next/image';
 import Link from 'next/link';
+import { ClaudeMark } from '@/components/icons/ClaudeMark';
 import type { ReactNode } from 'react';
 import { PATTERN_COUNT } from '@/data/pattern-count';
+import type { NewsHeadline } from '@/lib/newsletter/headlines';
 
 type Tone = 'dark' | 'light';
 
-/** A small white card, the building block of every sketch. */
-function Card({ className, children }: { className: string; children: ReactNode }) {
-  return (
-    <span
-      className={`absolute flex flex-col gap-tight rounded-card border border-border-primary bg-surface-primary p-default text-left text-sm text-text-primary shadow-card ${className}`}
-    >
-      {children}
-    </span>
-  );
-}
+const EXAMPLE_PRODUCTS = [
+  { name: 'ChatGPT', file: 'openai.svg', tilt: '-rotate-3' },
+  { name: 'Notion', file: 'notion.svg', tilt: 'rotate-2' },
+  { name: 'Figma', file: 'figma.svg', tilt: '-rotate-2' },
+  { name: 'Perplexity', file: 'perplexity.svg', tilt: 'rotate-3' },
+];
 
-const Bar = ({ w }: { w: string }) => <span className={`block h-2 rounded-pill bg-border-primary ${w}`} />;
+const COURSE_TOOLS = [
+  // One per course at /guides.
+  { name: 'Claude Code', logo: null, tilt: '-rotate-6' },
+  { name: 'Claude Design', logo: '/images/logos/simple-icons/claude-design.svg', tilt: 'rotate-2' },
+  { name: 'Cursor', logo: '/images/logos/simple-icons/cursor.svg', tilt: '-rotate-3' },
+  { name: 'GitHub Copilot', logo: '/images/logos/simple-icons/githubcopilot.svg', tilt: 'rotate-3' },
+  { name: 'GitHub', logo: '/images/logos/simple-icons/github.svg', tilt: '-rotate-2' },
+];
+
 
 function Tile({
   href,
@@ -38,15 +45,21 @@ function Tile({
   body,
   action,
   sketch,
+  footer,
+  centered = false,
   wide = false,
 }: {
   href: string;
   tone: Tone;
-  tag: string;
+  tag?: string;
   title: string;
   body: string;
   action: string;
-  sketch: ReactNode;
+  sketch?: ReactNode;
+  /** In-flow content under the button, bleeding to the tile's edges. */
+  footer?: ReactNode;
+  /** Centred, display-size heading (the news tile). */
+  centered?: boolean;
   wide?: boolean;
 }) {
   const dark = tone === 'dark';
@@ -55,23 +68,29 @@ function Tile({
       <Link
         href={href}
         prefetch={false}
-        className={`group relative flex h-full min-h-[26rem] flex-col overflow-hidden rounded-modal border p-roomy transition-shadow duration-200 ease-out hover:shadow-card-hover motion-reduce:transition-none md:p-12 ${
+        className={`group relative flex h-full ${wide ? 'min-h-[30rem]' : 'min-h-[26rem]'} flex-col overflow-hidden rounded-modal border p-roomy transition-shadow duration-200 ease-out hover:shadow-card-hover motion-reduce:transition-none md:p-12 ${
           dark ? 'border-text-primary bg-text-primary' : 'border-border-primary bg-surface-primary'
         }`}
       >
-        <span className={`relative z-10 flex flex-col gap-snug ${wide ? 'md:max-w-md' : 'md:max-w-xs'}`}>
-          <span
-            className={`self-start rounded-pill border px-snug py-1 text-sm font-medium ${
-              dark ? 'border-background-primary/30 text-background-primary' : 'border-border-primary text-text-secondary'
-            }`}
-          >
-            {tag}
-          </span>
-          <span className={`type-h2 ${dark ? 'text-background-primary' : 'text-text-primary'}`}>{title}</span>
+        <span
+          className={`relative z-10 flex flex-col gap-snug pb-loose ${
+            centered ? 'mx-auto max-w-2xl items-center pt-loose text-center md:pt-roomy' : wide ? 'md:max-w-md' : 'md:max-w-xs'
+          }`}
+        >
+          {tag && (
+            <span
+              className={`self-start rounded-pill border px-snug py-1 text-sm font-medium ${
+                dark ? 'border-background-primary/30 text-background-primary' : 'border-border-primary text-text-secondary'
+              }`}
+            >
+              {tag}
+            </span>
+          )}
+          <span className={`${centered ? 'type-display text-balance' : 'type-h2'} ${dark ? 'text-background-primary' : 'text-text-primary'}`}>{title}</span>
           <span className={`type-body ${dark ? 'text-background-primary/80' : 'text-text-secondary'}`}>{body}</span>
         </span>
         <span
-          className={`relative z-10 mt-auto inline-flex items-center gap-tight self-start rounded-pill px-loose py-snug pt-snug text-base font-semibold transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 ${
+          className={`relative z-10 mt-auto inline-flex items-center gap-tight rounded-pill ${centered ? 'self-center' : 'self-start'} px-loose py-snug pt-snug text-base font-semibold transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 ${
             dark ? 'bg-background-primary text-text-primary' : 'bg-text-primary text-background-primary'
           }`}
         >
@@ -86,12 +105,85 @@ function Tile({
         >
           {sketch}
         </span>
+        {footer}
       </Link>
     </li>
   );
 }
 
-export function ExploreTiles() {
+/**
+ * Two crossed news tapes (2026-12-09, after newsroom27.framer.website): a
+ * navy tape scrolling real story headlines from the latest issues, crossed by
+ * a grey tape scrolling the other way. Each tape holds two copies of its
+ * list so the loop is seamless; hovering the card pauses both, reduced motion
+ * holds them still. Decorative: the whole tile is one link named by its title.
+ */
+function Tape({
+  items,
+  dark,
+  className,
+  reverse = false,
+  label,
+}: {
+  items: string[];
+  dark: boolean;
+  className: string;
+  reverse?: boolean;
+  /** A fixed label at the tape's left end, with a live dot (after the reference's "Breaking"). */
+  label?: string;
+}) {
+  const row = (
+    <span className="flex shrink-0 items-center">
+      {items.map((t, i) => (
+        <span key={i} className="inline-flex shrink-0 items-center gap-default pr-default">
+          <span>{t}</span>
+          {/* The aiux heart as the separator, the site's own mark. */}
+          <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className={`h-3.5 w-3.5 shrink-0 ${dark ? 'text-background-primary/50' : 'text-text-primary/40'}`}>
+            <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+          </svg>
+        </span>
+      ))}
+    </span>
+  );
+  return (
+    <span
+      className={`absolute -left-8 -right-8 flex overflow-hidden py-snug text-lg font-bold tracking-tight shadow-card ${
+        dark ? 'bg-text-primary text-background-primary' : 'border-y-2 border-text-primary bg-background-tertiary text-text-primary'
+      } ${className}`}
+    >
+      {label && (
+        <span
+          className={`absolute inset-y-0 left-0 z-dropdown flex items-center gap-tight border-r pl-14 pr-default md:pl-20 ${
+            dark ? 'border-background-primary/20 bg-text-primary' : 'border-text-primary/20 bg-background-tertiary'
+          }`}
+        >
+          <span className="news-live-dot h-2 w-2 shrink-0 rounded-pill bg-status-error" />
+          {label}
+        </span>
+      )}
+      <span
+        className={`news-ticker-track flex w-max whitespace-nowrap ${reverse ? 'news-ticker-reverse' : ''}`}
+        style={{ animationDuration: `${Math.max(36, items.length * 8)}s` }}
+      >
+        {row}
+        {row}
+      </span>
+    </span>
+  );
+}
+
+function NewsTapes({ headlines }: { headlines: NewsHeadline[] }) {
+  const stories = headlines.map((h) => h.title);
+  const labels = ['AI product design news', 'Daily', 'Free', 'What shipped this week', 'aiux'];
+  return (
+    <span aria-hidden className="relative -mx-roomy -mb-roomy mt-12 block h-48 md:-mx-12 md:-mb-12 md:h-60">
+      <Tape items={labels} dark={false} reverse className="top-1/2 -translate-y-1/2 rotate-[4deg]" />
+      <Tape items={stories} dark label="Latest" className="top-1/2 -translate-y-1/2 rotate-[-4deg]" />
+    </span>
+  );
+}
+
+export function ExploreTiles({ headlines = [] }: { headlines?: NewsHeadline[] }) {
   return (
     <nav data-cursor-stop aria-labelledby="explore-heading" className="flex flex-col gap-loose">
       <h2 id="explore-heading" className="type-h2" style={{ color: 'var(--text-hero)' }}>
@@ -107,21 +199,21 @@ export function ExploreTiles() {
           action="Explore patterns"
           sketch={
             <>
-              <Card className="-bottom-8 right-24 w-44 rotate-[-5deg]">
-                <span className="font-semibold">87% sure</span>
-                <span className="block h-2 rounded-pill bg-border-primary">
-                  <span className="block h-2 w-4/5 rounded-pill bg-text-primary" />
+              {/* Products the pattern examples come from (exampleProducts counts 40+ names). */}
+              <span className="absolute bottom-12 right-10 flex flex-col items-end gap-tight">
+                <span className="text-sm text-background-primary/70">Examples from 30+ AI products</span>
+                <span className="flex items-center">
+                  {EXAMPLE_PRODUCTS.map((t, i) => (
+                    <span
+                      key={t.name}
+                      className={`tool-shake pointer-events-auto -ml-tight flex h-14 w-14 items-center justify-center rounded-input border border-border-primary bg-background-secondary ${t.tilt}`}
+                      style={{ zIndex: i, animationDelay: `${i * 60}ms` }}
+                    >
+                      <Image src={`/images/logos/simple-icons/${t.file}`} alt="" width={28} height={28} className="h-7 w-7 opacity-70 brightness-0 dark:invert" />
+                    </span>
+                  ))}
                 </span>
-                <span className="text-text-secondary">Confidence Visualization</span>
-              </Card>
-              <Card className="-bottom-12 -right-6 w-48 rotate-[4deg]">
-                <span className="font-semibold">Archive 214 emails?</span>
-                <span className="flex gap-tight">
-                  <span className="rounded-pill bg-text-primary px-snug py-0.5 text-background-primary">Archive</span>
-                  <span className="rounded-pill border border-border-primary px-snug py-0.5">See list</span>
-                </span>
-                <span className="text-text-secondary">Intent Preview</span>
-              </Card>
+              </span>
             </>
           }
         />
@@ -130,17 +222,25 @@ export function ExploreTiles() {
           tone="light"
           tag="Free · no signup"
           title="Free courses for designers."
-          body="Hands-on paths for Claude Code, Cursor and GitHub Copilot."
+          body="Hands-on paths for Claude Code, Claude Design, Cursor, GitHub Copilot and GitHub."
           action="Browse courses"
           sketch={
             <>
-              <Card className="-bottom-8 right-8 w-56 rotate-[3deg]">
-                <span className="text-text-secondary">Step 2 of 8</span>
-                <span className="font-semibold">Add a Stop button</span>
-                <span className="font-medium text-text-primary">✓ Nice, that works</span>
-              </Card>
-              <span className="absolute bottom-36 right-8 rotate-[-6deg] rounded-pill border border-text-primary bg-background-primary px-default py-1 text-sm font-semibold text-text-primary shadow-card">
-                Claude Code
+              {/* The tools the courses cover, as app icons. */}
+              <span className="absolute bottom-12 right-10 flex items-center">
+                {COURSE_TOOLS.map((t, i) => (
+                  <span
+                    key={t.name}
+                    className={`tool-shake pointer-events-auto -ml-tight flex h-14 w-14 items-center justify-center rounded-input border border-border-primary bg-background-secondary ${t.tilt}`}
+                    style={{ zIndex: i, animationDelay: `${i * 60}ms` }}
+                  >
+                    {t.logo ? (
+                      <Image src={t.logo} alt="" width={28} height={28} className="h-7 w-7 opacity-70 brightness-0 dark:invert" />
+                    ) : (
+                      <ClaudeMark className="h-7 w-7 text-text-secondary" />
+                    )}
+                  </span>
+                ))}
               </span>
             </>
           }
@@ -149,25 +249,11 @@ export function ExploreTiles() {
           wide
           href="/news"
           tone="light"
-          tag="Newsletter"
           title="AI product design news."
-          body="What shipped in AI products this week, and the newsletter that sends it to you."
+          body="What shipped in AI products, what matters to designers, and why. Every day, free."
           action="Read the latest"
-          sketch={
-            <>
-              <Card className="-bottom-6 right-72 w-72 rotate-[-3deg]">
-                <span className="text-text-secondary">This week</span>
-                <span className="font-semibold">A new way to show sources</span>
-                <Bar w="w-full" />
-                <Bar w="w-3/4" />
-              </Card>
-              <Card className="bottom-10 right-10 w-64 rotate-[4deg]">
-                <span className="text-text-secondary">Pattern of the week</span>
-                <span className="font-semibold">Graceful Handoff</span>
-                <Bar w="w-2/3" />
-              </Card>
-            </>
-          }
+          centered
+          footer={headlines.length > 0 ? <NewsTapes headlines={headlines} /> : undefined}
         />
       </ul>
     </nav>

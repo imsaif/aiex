@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import type { UploadedImage } from '@/components/audit/CenterUpload';
 import { ScreenshotUpload } from '@/components/audit/ScreenshotUpload';
 import { HomeSections } from '@/components/home/HomeSections';
+import type { NewsHeadline } from '@/lib/newsletter/headlines';
 import { SkillPackGate } from '@/components/home/SkillPackGate';
 import { Dialog } from '@/components/ui/Dialog';
 import Footer from '@/components/layout/Footer';
@@ -51,12 +52,15 @@ interface AuditClientProps {
    * dotted ground (2026-10-28).
    */
   layout?: 'page' | 'console';
+  /** Latest newsletter story headlines for the homepage news ticker. */
+  headlines?: NewsHeadline[];
 }
 
 export default function AuditClient({
   initialStep = 'demo',
   showSocialProof = true,
   layout = 'page',
+  headlines = [],
 }: AuditClientProps = {}) {
   const inConsole = layout === 'console';
   // Multi-step flow state — landing on the demo result, then upload, then real results
@@ -508,7 +512,7 @@ export default function AuditClient({
 
       {/* Homepage sections below the showcase. The closing button shares the
           hero's handler, so both go through one paywall check and dialog. */}
-      {step === 'demo' && showSocialProof && <HomeSections onStart={handleStartRealAudit} />}
+      {step === 'demo' && showSocialProof && <HomeSections onStart={handleStartRealAudit} headlines={headlines} />}
 
       {/* Footer — only on the demo landing, not the audit/results view */}
       {step === 'demo' && <Footer />}

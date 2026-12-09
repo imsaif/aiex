@@ -15,10 +15,10 @@
 
 import Link from 'next/link';
 import { ShipRound } from './ShipRound';
-import { PatternDemos } from './PatternDemos';
 import { ClosingCta } from './ClosingCta';
 import { CanvasCursors } from './CanvasCursors';
 import { ExploreTiles } from './ExploreTiles';
+import type { NewsHeadline } from '@/lib/newsletter/headlines';
 import { AuditConsole } from './AuditConsole';
 import { PATTERN_COUNT } from '@/data/pattern-count';
 
@@ -43,7 +43,7 @@ function Arrow() {
   );
 }
 
-export function HomeSections({ onStart }: { onStart: () => void }) {
+export function HomeSections({ onStart, headlines = [] }: { onStart: () => void; headlines?: NewsHeadline[] }) {
   return (
     <div className="relative overflow-x-clip border-t border-border-primary bg-background-console bg-dot-pattern">
       <CanvasCursors />
@@ -51,12 +51,10 @@ export function HomeSections({ onStart }: { onStart: () => void }) {
       <div className="relative mx-auto flex max-w-6xl flex-col gap-16 px-4 py-16 sm:px-6 md:gap-32 md:py-24">
         <ShipRound />
 
-        <PatternDemos />
-
         <section
           data-cursor-stop
           aria-labelledby="audit-heading"
-          className="relative grid items-center gap-roomy py-16 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12 lg:py-24"
+          className="relative grid items-center gap-roomy py-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12 lg:py-16"
         >
           {/* Its own full-width white band, so the audit reads as a separate
               offer from the learning sections around it. */}
@@ -66,13 +64,14 @@ export function HomeSections({ onStart }: { onStart: () => void }) {
           />
           <div className="relative flex flex-col gap-snug">
             <h2 id="audit-heading" className="type-h2" style={{ color: 'var(--text-hero)' }}>
-              What is an AI UX audit?
+              What is an AI<span style={{ marginLeft: '-0.04em' }}>UX</span> audit?
             </h2>
             <p className="type-body text-text-secondary">
               A check of your AI interface against {PATTERN_COUNT} patterns. Free, no signup, and screenshots are never stored.
             </p>
             <Link
               href="/audit"
+              data-cursor-gather
               className="group mt-tight inline-flex items-center gap-tight self-start text-base font-semibold text-text-primary"
             >
               Audit a screenshot
@@ -84,7 +83,7 @@ export function HomeSections({ onStart }: { onStart: () => void }) {
           </div>
         </section>
 
-        <ExploreTiles />
+        <ExploreTiles headlines={headlines} />
 
         <ClosingCta onStart={onStart} />
       </div>

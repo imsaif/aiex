@@ -1217,24 +1217,68 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   }
 }
 
-/* ── Homepage audit console ──────────────────────────────────────────────────
+/* ── Homepage news ticker ─────────────────────────────────────────────────────
  *
- * The scan line that passes over the screenshot in the audit simulation
- * (src/components/home/AuditConsole.tsx), top to bottom once per check. The
- * component never shows it under reduced motion.
+ * The crossed tapes on the news tile (ExploreTiles): each tape holds two
+ * copies of its list and scrolls one copy's width for a seamless loop; the
+ * second tape runs the other way. Hovering the tile pauses both. Reduced
+ * motion: no scroll.
  */
-.audit-scan {
-  animation: auditScan 1400ms cubic-bezier(0.45, 0, 0.35, 1) both;
+@keyframes newsTicker {
+  to { transform: translateX(-50%); }
 }
-@keyframes auditScan {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(0); }
+@keyframes newsLive {
+  50% { opacity: 0.3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .news-ticker-track {
+    animation: newsTicker 40s linear infinite;
+  }
+  .group:hover .news-ticker-track {
+    animation-play-state: paused;
+  }
+  .news-ticker-reverse {
+    animation-direction: reverse;
+  }
+  .news-live-dot {
+    animation: newsLive 1.4s ease-in-out infinite;
+  }
+}
+
+/* ── Homepage course logos ───────────────────────────────────────────────────
+ *
+ * The tool logos on the "Free courses" tile (ExploreTiles) give a quick,
+ * staggered wiggle when the tile is hovered, so it feels like something to
+ * pick up. Rotation only; nothing under reduced motion.
+ */
+@keyframes toolShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg) translateY(-2px); }
+  50% { transform: rotate(6deg) translateY(-2px); }
+  75% { transform: rotate(-3deg); }
+}
+@keyframes toolShakeAgain {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg) translateY(-2px); }
+  50% { transform: rotate(6deg) translateY(-2px); }
+  75% { transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .tool-shake {
+    animation: toolShake 480ms ease-in-out both;
+  }
+  /* A second, identical keyframe so pointing at one logo replays it every
+     time, even while the card is already hovered. */
+  .group:hover .tool-shake:hover {
+    animation: toolShakeAgain 480ms ease-in-out both;
+    animation-delay: 0ms !important;
+  }
 }
 
 /* ── Homepage "You" cursor ───────────────────────────────────────────────────
  *
  * On the homepage the visitor's own pointer becomes a collaborator cursor
- * with a "You" tag, a little larger than Maya, Ravi, Lena and Kofi, so the
+ * with a "You" tag, a little larger than Claude, Cursor, Copilot and Codex, so the
  * reader is one of the people on the canvas (after uxuiopen.com).
  * CanvasCursors adds .cursor-you to <html> while the homepage is open. Only
  * for a mouse or trackpad; text fields keep the typing cursor. Colours are
