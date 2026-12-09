@@ -10,7 +10,6 @@ import {
   CheckCircleIcon,
   QuestionMarkCircleIcon,
   XMarkIcon,
-  ExclamationTriangleIcon,
 } from '@heroicons/react/24/outline';
 import { trackAuditEvent } from '@/lib/audit/analytics';
 import { PATTERN_COUNT } from '@/data/pattern-count';
@@ -78,7 +77,7 @@ function TargetChooser({
 }) {
   return (
     <fieldset aria-describedby={invalid ? 'skill-pack-error' : undefined}>
-      <legend className="mb-2.5 text-sm text-text-secondary">Where will you use them?</legend>
+      <legend className="mb-snug text-sm text-text-secondary">Where will you use them?</legend>
       <div className="inline-flex flex-wrap lg:flex-nowrap max-w-full p-1 rounded-card lg:rounded-pill border border-border-primary bg-surface-secondary">
         {PACK_GUIDE_LIST.map(({ target, label }) => {
           const Icon = TARGET_ICONS[target];
@@ -107,71 +106,12 @@ function TargetChooser({
           );
         })}
       </div>
-      <p className="mt-2.5 min-h-5 text-sm text-text-secondary" aria-live="polite">
+      <p className="mt-snug min-h-5 text-sm text-text-secondary" aria-live="polite">
         {value && PACK_GUIDES[value].hint}
       </p>
     </fieldset>
   );
 }
-
-/**
- * What the skills teach, as three examples. These describe the skills, not a
- * promised result: in the November 2026 tests Claude often asked first without
- * them, and no result offered undo, which an earlier card promised.
- *
- * Each card carries its pattern's icon from the daily email's band art, and the
- * email's PATTERN pill, so the dialog reads like the newsletter it signs people
- * up to.
- */
-// Outlined on white so each reads as a button against the grey panel, while the
-// form's own button stays the only solid one.
-const mini = 'inline-block rounded-input border border-border-secondary bg-tint-card px-2.5 py-1 text-sm font-medium text-text-primary';
-
-// Drawn buttons stay grey so the form's own button is the only solid one.
-const SKILL_CARDS = [
-  {
-    title: 'Show the source',
-    body: 'So people can check the answer.',
-    pattern: 'Explainable AI',
-    picture: (
-      <>
-        <span className="h-2 w-full rounded-pill bg-border-primary" />
-        <span className="h-2 w-2/3 rounded-pill bg-border-primary" />
-        <span className="text-sm font-medium text-text-primary underline underline-offset-4">From Priya, Tuesday</span>
-      </>
-    ),
-  },
-  {
-    title: 'Ask first',
-    body: 'Before it sends or deletes.',
-    pattern: 'Human-in-the-Loop',
-    picture: (
-      <>
-        <span className="w-full truncate rounded-input border border-border-secondary bg-tint-card px-2.5 py-1 text-sm text-text-primary">
-          Hi Priya, thanks for your time
-        </span>
-        <span className="flex gap-tight">
-          <span className={mini}>Cancel</span>
-          <span className={`${mini} font-semibold`}>Send</span>
-        </span>
-      </>
-    ),
-  },
-  {
-    title: 'Help when it fails',
-    body: 'Say what failed and what to do next.',
-    pattern: 'Error Recovery',
-    picture: (
-      <>
-        <span className="flex items-start gap-1.5 text-sm font-medium text-text-primary">
-          <ExclamationTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-status-error" aria-hidden="true" />
-          Not sent: address not found
-        </span>
-        <span className={`${mini} font-semibold`}>Edit address</span>
-      </>
-    ),
-  },
-];
 
 function CloseButton({ onClick }: { onClick: () => void }) {
   return (
@@ -527,7 +467,7 @@ export function SkillPackGate({
         <PackBand
         large
         title="Help your AI tool design better AI products"
-        intro={`Add ${PATTERN_COUNT} skills to the AI tool you already use. It learns the patterns behind AI features people can trust, and checks your designs against them.`}
+        intro={`${PATTERN_COUNT} skills that teach your AI tool what makes AI features people trust.`}
       >
         <SkillFormatMarks />
       </PackBand>
@@ -567,35 +507,13 @@ export function SkillPackGate({
     return (
       <div ref={rootRef as React.RefObject<HTMLDivElement>} className="relative">
         {onDismiss && <CloseButton onClick={onDismiss} />}
-        <div className="grid md:grid-cols-2">
+        <div className="grid md:min-h-[38rem] md:grid-cols-2">
         {band}
 
         <div className="flex flex-col">
-        <div className="bg-tint-surface p-loose md:px-roomy md:pt-roomy">
-          <p className="mb-snug type-eyebrow font-semibold uppercase text-text-secondary">Like these</p>
-          <ul className="space-y-tight" aria-label="What the skills teach">
-            {SKILL_CARDS.map(({ title, body, pattern, picture }) => (
-              <li key={title} className="flex overflow-hidden rounded-card border border-border-primary bg-tint-card shadow-card">
-                {/* Dropped on phones, where three pictures push the form away. */}
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:flex w-40 shrink-0 flex-col items-start justify-center gap-1.5 border-r border-border-primary bg-tint-panel p-snug [&_*]:text-xs"
-                >
-                  {picture}
-                </div>
-                <div className="min-w-0 flex-1 p-default">
-                  <h3 className="text-sm font-semibold text-text-primary leading-snug">{title}</h3>
-                  <p className="text-sm text-text-secondary leading-snug">{body}</p>
-                  <p className="mt-1 text-sm text-text-secondary">
-                    Pattern: <span className="font-semibold text-text-primary">{pattern}</span>
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="flex flex-1 flex-col p-loose md:px-roomy">
+        {/* 2026-12-09: the three example cards were cut to keep the choice up
+            front; the form is centred in the column they left. */}
+        <div className="flex flex-1 flex-col justify-center p-loose md:p-roomy">
         {/* Sized to the three choices, so the email field and button line up
             with them. The small print wraps inside that width instead. */}
         <div className="inline-flex max-w-full flex-col self-start">
@@ -616,16 +534,16 @@ export function SkillPackGate({
           type="button"
           onClick={handleDownload}
           disabled={isLoading}
-          className="mt-default self-start inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill bg-accent-primary text-text-on-accent text-sm font-semibold hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
+          className="mt-loose self-start inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill bg-accent-primary text-text-on-accent text-sm font-semibold hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
         >
           <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
           {busy === 'download' ? 'Building\u2026' : `Download the ${PATTERN_COUNT} skills`}
         </button>
-        <p className="mt-tight w-0 min-w-full text-sm text-text-secondary">Free and MIT licensed. No email needed.</p>
+        <p className="mt-snug w-0 min-w-full text-sm text-text-secondary">Free and MIT licensed. No email needed.</p>
 
-        <form onSubmit={handleSubmit} className="mt-loose flex flex-col gap-snug border-t border-border-primary pt-default">
+        <form onSubmit={handleSubmit} className="mt-roomy flex flex-col gap-default border-t border-border-primary pt-roomy">
           <label htmlFor="skill-pack-email" className="w-0 min-w-full text-sm text-text-secondary">
-            Optional: get a copy by email and the daily AI UX newsletter. Unsubscribe anytime.
+            Or get them by email, with the daily newsletter. Opt out anytime.
           </label>
           <div className="flex flex-col sm:flex-row gap-tight">
             <input
@@ -661,7 +579,7 @@ export function SkillPackGate({
             want to hand over an address should be able to see that they do not
             have to, without having to guess that the dialog is dismissible. */}
         </div>
-        <div className="px-loose pb-loose text-center md:px-roomy">
+        <div className="px-loose pb-loose pt-default text-center md:px-roomy md:pb-roomy">
           <button
             type="button"
             onClick={() => {
@@ -803,7 +721,7 @@ export function SkillPackGate({
           </div>
           <form onSubmit={handleSubmit} className="mt-loose border-t border-border-primary pt-loose">
             <label htmlFor="skill-pack-email" className="block text-sm text-text-secondary">
-              Optional: get a copy by email and the daily AI UX newsletter. Unsubscribe anytime.
+              Or get them by email, with the daily newsletter. Opt out anytime.
             </label>
             <div className="mt-snug flex flex-col sm:flex-row gap-snug justify-center">
               <input
