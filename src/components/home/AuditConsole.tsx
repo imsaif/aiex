@@ -1,101 +1,152 @@
 'use client';
 
 /**
- * A small simulation of the audit (2026-12-08), beside "What is an AI UX
- * audit?" on the homepage. One screenshot at a time: it arrives, a scan line
- * passes over it, pattern tags pin onto the parts of the screen they are
- * about (found or missing), and a single status line says what is
- * happening. Then the next screenshot, on a loop.
+ * The audit, shown the way a designer marks up a screen (2026-12-09), beside
+ * "What is an AI UX audit?" on the homepage. Same hand as the hero sketches:
+ * a slightly tilted screen, loose hand-drawn rings round the parts the audit
+ * is about (solid when the pattern is there, dashed when it is missing), and
+ * a note for each on the left with an arrow pointing in. Then the next screenshot, on a loop.
  *
  * An illustration, not the tool: aria-hidden, the section's text carries the
- * meaning. The screenshots are made-up products, drawn with the `demo-*`
- * tokens; the window around them is ours.
+ * meaning. The screenshots are made-up products drawn with the `demo-*`
+ * tokens.
  *
- * Runs only while on screen. Transform and opacity only, plus the scan line's
- * keyframes (`.audit-scan` in globals.css). Under reduced motion it shows the
- * first screenshot, finished, and stays still.
+ * Runs only while on screen. Transform and opacity only. Under reduced motion
+ * it shows the first screenshot, marked, and stays still. Phones get the
+ * screen and its rings without the notes column.
  */
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PATTERN_COUNT } from '@/data/pattern-count';
 
-type Tag = { name: string; found: boolean; x: string; y: string };
-type Shot = { file: string; screen: ReactNode; tags: Tag[] };
+type Mark = { name: string; found: boolean; note: string };
+type Part = { node: ReactNode; mark?: Mark; className?: string };
+type Shot = { title: string; parts: Part[] };
 
 const Line = ({ w }: { w: string }) => <span className={`block h-1.5 rounded-pill bg-demo-border ${w}`} />;
 
 const SHOTS: Shot[] = [
   {
-    file: 'trip-help.png',
-    screen: (
-      <>
-        <span className="self-end rounded-card rounded-br-md bg-demo-brand px-snug py-1.5 text-demo-on-brand">
-          Move my flight to Friday?
-        </span>
-        <span className="flex flex-col gap-1.5 self-start rounded-card rounded-bl-md bg-demo-bubble px-snug py-tight">
-          Yes, for a $40 fee.
-          <span className="font-medium text-demo-brand-strong">Fare rules ↗</span>
-        </span>
-        <span className="mt-auto self-start rounded-pill bg-demo-brand px-snug py-1 font-medium text-demo-on-brand">
-          Rebook now
-        </span>
-      </>
-    ),
-    tags: [
-      { name: 'Explainable AI', found: true, x: '46%', y: '44%' },
-      { name: 'Intent Preview', found: false, x: '38%', y: '80%' },
+    title: 'Trip help',
+    parts: [
+      {
+        className: 'self-end',
+        node: (
+          <span className="block rounded-card rounded-br-md bg-demo-brand px-snug py-1.5 text-demo-on-brand">
+            Move my flight to Friday?
+          </span>
+        ),
+      },
+      {
+        className: 'self-start',
+        mark: { name: 'Explainable AI', found: true, note: 'Links the fare rule' },
+        node: (
+          <span className="flex flex-col gap-1 rounded-card rounded-bl-md bg-demo-bubble px-snug py-tight">
+            Yes, for a $40 fee.
+            <span className="font-medium text-demo-brand-strong underline underline-offset-4">Fare rules, section 4</span>
+          </span>
+        ),
+      },
+      {
+        className: 'self-start',
+        mark: { name: 'Intent Preview', found: false, note: 'Books before showing the change' },
+        node: (
+          <span className="block rounded-pill bg-demo-brand px-default py-1.5 font-medium text-demo-on-brand">
+            Rebook now
+          </span>
+        ),
+      },
     ],
   },
   {
-    file: 'mail-draft.png',
-    screen: (
-      <>
-        <span className="font-medium">Re: the deposit</span>
-        <span className="flex flex-col gap-1.5">
-          <Line w="w-full" />
-          <Line w="w-5/6" />
-          <span className="text-demo-muted">I think the fairest way to…</span>
-        </span>
-        <span className="mt-auto flex gap-tight">
-          <span className="rounded-input border border-demo-border px-tight py-0.5 text-demo-muted">Tab to accept</span>
-        </span>
-      </>
-    ),
-    tags: [
-      { name: 'Contextual Assistance', found: true, x: '40%', y: '82%' },
-      { name: 'Mixed-Initiative Control', found: false, x: '30%', y: '50%' },
+    title: 'Mail',
+    parts: [
+      { className: 'self-stretch', node: <span className="block font-medium">Re: the deposit</span> },
+      {
+        className: 'self-stretch',
+        node: (
+          <span className="flex flex-col gap-1.5">
+            <Line w="w-full" />
+            <Line w="w-5/6" />
+          </span>
+        ),
+      },
+      {
+        className: 'self-start',
+        mark: { name: 'Mixed-Initiative Control', found: false, note: 'No way to say no to it' },
+        node: <span className="block text-demo-muted">I think the fairest way to…</span>,
+      },
+      {
+        className: 'self-start',
+        mark: { name: 'Contextual Assistance', found: true, note: 'Help right where you type' },
+        node: (
+          <span className="block rounded-input border border-demo-border px-tight py-0.5 text-demo-muted">
+            Tab to accept
+          </span>
+        ),
+      },
     ],
   },
   {
-    file: 'health-answer.png',
-    screen: (
-      <>
-        <span className="self-end rounded-card rounded-br-md bg-demo-brand px-snug py-1.5 text-demo-on-brand">
-          How much sleep do I need?
-        </span>
-        <span className="self-start rounded-card rounded-bl-md bg-demo-bubble px-snug py-tight">
-          Most adults need 7 or more hours.
-        </span>
-        <span className="mt-auto self-start font-medium text-demo-brand-strong">Talk to a nurse</span>
-      </>
-    ),
-    tags: [
-      { name: 'Explainable AI', found: false, x: '44%', y: '50%' },
-      { name: 'Graceful Handoff', found: true, x: '40%', y: '84%' },
+    title: 'Health answers',
+    parts: [
+      {
+        className: 'self-end',
+        node: (
+          <span className="block rounded-card rounded-br-md bg-demo-brand px-snug py-1.5 text-demo-on-brand">
+            How much sleep do I need?
+          </span>
+        ),
+      },
+      {
+        className: 'self-start',
+        mark: { name: 'Explainable AI', found: false, note: 'No source to check' },
+        node: (
+          <span className="block rounded-card rounded-bl-md bg-demo-bubble px-snug py-tight">
+            Most adults need 7 or more hours.
+          </span>
+        ),
+      },
+      {
+        className: 'self-start',
+        mark: { name: 'Graceful Handoff', found: true, note: 'A person is one tap away' },
+        node: <span className="block font-medium text-demo-brand-strong">Talk to a nurse</span>,
+      },
     ],
   },
 ];
 
-type Phase = 'in' | 'scan' | 'tags' | 'out';
-const STEPS = ['Upload a screenshot', `Check ${PATTERN_COUNT} patterns`, 'Get the missing skills'];
-const STEP_OF: Record<Phase, number> = { in: 0, scan: 1, tags: 2, out: 2 };
-const STEP_MS: Record<Phase, number> = { in: 700, scan: 1500, tags: 3400, out: 400 };
-const NEXT: Record<Phase, Phase> = { in: 'scan', scan: 'tags', tags: 'out', out: 'in' };
+// Loose, uneven rings and boxes, so the marks read as drawn by hand.
+const RING = { borderRadius: '48% 52% 46% 54% / 56% 44% 58% 42%' };
+const BOX = { borderRadius: '10px 13px 9px 12px' };
+
+type Phase = 'in' | 'mark' | 'out';
+const STEP_MS: Record<Phase, number> = { in: 600, mark: 4200, out: 450 };
+const NEXT: Record<Phase, Phase> = { in: 'mark', mark: 'out', out: 'in' };
+
+function Arrow({ found }: { found: boolean }) {
+  return (
+    <svg
+      width="72"
+      height="24"
+      viewBox="0 0 72 24"
+      fill="none"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={found ? 'text-text-primary' : 'text-status-error'}
+      stroke="currentColor"
+    >
+      <path d="M2 14 C 22 6, 44 6, 66 12" />
+      <path d="M57 6 L 67 12 L 58 18" />
+    </svg>
+  );
+}
 
 export function AuditConsole() {
   const root = useRef<HTMLDivElement>(null);
   const [shot, setShot] = useState(0);
-  const [phase, setPhase] = useState<Phase>('tags');
+  const [phase, setPhase] = useState<Phase>('mark');
   const [running, setRunning] = useState(false);
 
   // Play only while on screen, and never under reduced motion.
@@ -117,103 +168,94 @@ export function AuditConsole() {
   }, [running, phase]);
 
   const s = SHOTS[shot];
-  const missing = s.tags.filter((t) => !t.found).length;
-  const visible = phase !== 'out';
-  const status =
-    phase === 'in'
-      ? `Uploading ${s.file}`
-      : phase === 'scan'
-        ? `Checking against ${PATTERN_COUNT} patterns`
-        : `${missing} missing pattern${missing === 1 ? '' : 's'}, ready as ${missing === 1 ? 'a skill' : 'skills'}`;
+  const marks = s.parts.filter((p) => p.mark).map((p) => p.mark as Mark);
+  const missingMarks = marks.filter((m) => !m.found);
+  const missing = missingMarks.length;
+  const missingNames = missingMarks.map((m) => m.name).join(' and ');
+  const shown = phase === 'mark';
+  const fade = 'transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none';
+  // Each mark lands a beat after the one before.
+  const delay = (k: number) => ({ transitionDelay: shown ? `${250 + k * 500}ms` : '0ms' });
 
   return (
     <div
       ref={root}
       aria-hidden
-      className="w-full overflow-hidden rounded-card border border-border-primary bg-surface-primary text-sm text-text-primary shadow-elevated"
+      className="flex flex-col gap-default rounded-modal border border-border-primary bg-background-tertiary bg-dot-pattern p-loose lg:p-roomy"
     >
-      <div className="flex items-center gap-snug border-b border-border-primary px-default py-tight">
-        <span className="flex gap-1">
-          <span className="h-2.5 w-2.5 rounded-pill bg-border-primary" />
-          <span className="h-2.5 w-2.5 rounded-pill bg-border-primary" />
-          <span className="h-2.5 w-2.5 rounded-pill bg-border-primary" />
-        </span>
-        <span className="font-semibold">AI UX audit</span>
-      </div>
-
-      {/* The three steps, lit as the simulation reaches each one. */}
-      <ol className="grid grid-cols-3 border-b border-border-primary">
-        {STEPS.map((label, k) => {
-          const at = STEP_OF[phase];
-          return (
+      <div className="grid items-center gap-loose md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
+        {/* The notes, one per mark, pointing in at the screen. */}
+        <ul className="hidden flex-col gap-roomy md:flex">
+          {marks.map((m, k) => (
             <li
-              key={label}
-              className={`flex items-center gap-tight px-default py-snug transition-colors duration-300 ease-out motion-reduce:transition-none ${
-                k === at ? 'font-semibold text-text-primary' : k < at ? 'text-text-primary' : 'text-text-secondary'
+              key={`${shot}-${m.name}`}
+              className={`flex flex-col items-end gap-1 text-right ${fade} ${k % 2 ? 'rotate-2' : '-rotate-2'} ${
+                shown ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'
               }`}
+              style={delay(k)}
             >
               <span
-                className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-pill text-sm font-semibold transition-colors duration-300 ease-out motion-reduce:transition-none ${
-                  k <= at ? 'bg-text-primary text-background-primary' : 'border border-border-primary text-text-secondary'
+                className={`border-2 bg-surface-primary px-snug py-1 text-base font-bold text-text-primary ${
+                  m.found ? 'border-text-primary' : 'border-dashed border-status-error'
                 }`}
+                style={BOX}
               >
-                {k + 1}
+                {m.name}
               </span>
-              {label}
+              <span className="text-sm text-text-secondary">
+                {m.found ? 'Found: ' : 'Missing: '}
+                {m.note.charAt(0).toLowerCase() + m.note.slice(1)}
+              </span>
+              <span className="-mr-default">
+                <Arrow found={m.found} />
+              </span>
             </li>
-          );
-        })}
-      </ol>
-
-      <div className="p-default">
-        <div className="relative overflow-hidden rounded-input border border-border-primary bg-background-secondary p-loose">
-          {/* The screenshot. */}
-          <div
-            className={`mx-auto flex h-64 max-w-md flex-col gap-snug rounded-input border border-demo-border bg-demo-surface p-default text-base text-demo-text shadow-card transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
-              visible ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0'
-            } ${phase === 'in' ? 'scale-[0.97]' : 'scale-100'}`}
-          >
-            {s.screen}
-          </div>
-
-          {/* The scan line, only while checking. */}
-          {phase === 'scan' && (
-            <span className="audit-scan pointer-events-none absolute inset-0">
-              <span className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-text-primary/10" />
-              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-text-primary" />
-            </span>
-          )}
-
-          {/* Tags pinned to the parts of the screen they are about. */}
-          {s.tags.map((t, i) => (
-            <span
-              key={`${shot}-${t.name}`}
-              className={`absolute flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-border-primary bg-surface-primary py-0.5 pl-1 pr-snug font-medium shadow-card transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
-                phase === 'tags' ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'
-              }`}
-              style={{ left: t.x, top: t.y, transitionDelay: phase === 'tags' ? `${i * 450}ms` : '0ms' }}
-            >
-              <span
-                className={`flex h-4 w-4 items-center justify-center rounded-pill ${
-                  t.found ? 'bg-status-success/20' : 'bg-status-error/20'
-                }`}
-              >
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                  {t.found ? <path d="M20 6 9 17l-5-5" /> : <path d="M18 6 6 18M6 6l12 12" />}
-                </svg>
-              </span>
-              {t.name}
-            </span>
           ))}
-        </div>
+        </ul>
 
-        <p className="mt-snug flex items-center gap-tight text-base text-text-secondary">
-          <span
-            className={`h-2 w-2 flex-shrink-0 rounded-pill ${phase === 'tags' ? 'bg-status-success' : 'animate-pulse bg-text-tertiary motion-reduce:animate-none'}`}
-          />
-          {status}
-        </p>
+        {/* The screenshot, a little tilted, with its parts ringed. */}
+        <div
+          className={`relative mx-auto w-full max-w-sm -rotate-1 border-2 border-text-primary bg-demo-surface p-loose text-base text-demo-text ${fade} ${
+            phase === 'out' ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={{ borderRadius: '14px 18px 12px 16px' }}
+        >
+          <div className="flex min-h-[15rem] flex-col gap-snug">
+            <p className="mb-tight flex items-center gap-tight font-bold text-demo-brand-strong">
+              <span className="h-5 w-5 rounded-md bg-demo-brand" />
+              {s.title}
+            </p>
+            {s.parts.map((p, i) => {
+              const k = p.mark ? marks.indexOf(p.mark) : -1;
+              return (
+                <div key={`${shot}-${i}`} className={`relative ${p.className ?? ''} ${p.mark ? 'mt-tight' : ''}`}>
+                  {p.node}
+                  {p.mark && (
+                    <span
+                      className={`pointer-events-none absolute -inset-x-snug -inset-y-tight border-2 ${fade} ${
+                        p.mark.found ? 'border-text-primary' : 'border-dashed border-status-error'
+                      } ${shown ? 'scale-100 opacity-100' : 'scale-90 opacity-0'} ${k % 2 ? 'rotate-2' : '-rotate-2'}`}
+                      style={{ ...RING, ...delay(k) }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
+
+      <p className="text-center text-base text-text-secondary">
+        Checked against {PATTERN_COUNT} patterns ·{' '}
+        <span
+          key={shot}
+          className={`font-semibold text-text-primary transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+            phase === 'out' ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          {missingNames} {missing === 1 ? 'is' : 'are'} missing, ready as {missing === 1 ? 'a skill' : 'skills'}
+        </span>
+      </p>
     </div>
   );
 }

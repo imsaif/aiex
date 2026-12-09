@@ -14,6 +14,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { PATTERN_COUNT } from "@/data/pattern-count";
+import { CursorTag } from "./CursorTag";
 
 type Stroke = { el: ReactNode; t: number };
 
@@ -42,7 +43,7 @@ const outline = (w: number, h: number) =>
 const SKETCHES: Sketch[] = [
   {
     pattern: "Explainable AI",
-    person: "Maya",
+    person: "Claude",
     box: { left: "3%", top: "4%" },
     tilt: -3.5,
     start: 0.3,
@@ -79,7 +80,7 @@ const SKETCHES: Sketch[] = [
   },
   {
     pattern: "Confidence Visualization",
-    person: "Ravi",
+    person: "Cursor",
     box: { right: "3%", top: "10%" },
     tilt: 2.5,
     start: 0.7,
@@ -112,7 +113,7 @@ const SKETCHES: Sketch[] = [
   },
   {
     pattern: "Mixed-Initiative Control",
-    person: "Lena",
+    person: "Copilot",
     box: { left: "6%", bottom: "30%" },
     tilt: 2,
     start: 1.1,
@@ -155,7 +156,7 @@ const SKETCHES: Sketch[] = [
   },
   {
     pattern: "Intent Preview",
-    person: "Kofi",
+    person: "Codex",
     box: { right: "5%", bottom: "26%" },
     tilt: -2.5,
     start: 1.5,
@@ -295,9 +296,7 @@ function HeroSketches() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="mt-4 -ml-1 rounded-pill border border-border-primary bg-background-secondary px-tight py-0.5 text-sm font-medium text-text-secondary">
-                  {s.person}
-                </span>
+                <CursorTag name={s.person} />
               </span>
             </span>
           </div>
@@ -327,7 +326,8 @@ export function HomeHero({
           className="text-5xl font-black leading-[0.98] tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
           style={{ color: "var(--text-hero)" }}
         >
-          AIUX skills <br className="hidden sm:block" />
+          {/* The face leaves a wide gap between I and U at this weight; close it. */}
+          AI<span style={{ marginLeft: "-0.06em" }}>UX</span> skills <br className="hidden sm:block" />
           for your AI tool
         </h1>
         <p className="mt-loose max-w-2xl text-lg text-text-secondary text-balance md:mt-roomy md:text-xl xl:mt-10">

@@ -32,6 +32,7 @@ export function ClosingCta({ onStart }: { onStart: () => void }) {
       </ul>
       <button
         type="button"
+        data-cursor-gather
         onClick={() => {
           trackAuditEvent('audit_get_skills_clicked', { placement: 'closing' });
           onStart();

@@ -32,8 +32,9 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { CURSOR_TOOLS, CursorTag } from './CursorTag';
 
-const NAMES = ['Maya', 'Ravi', 'Lena', 'Kofi'];
+const NAMES: readonly string[] = CURSOR_TOOLS;
 const GLIDE_MS = 700;
 const STAGGER_MS = 70;
 /** Hero cursors finish drawing by about this time after load. */
@@ -262,6 +263,52 @@ export function CanvasCursors() {
       });
     };
 
+    // Gather round the section's main button, the way people crowd a call to
+    // action on a shared canvas: one cursor each side, tags showing, and they
+    // stay there (no review rounds) until the reader moves on.
+    const gather = () => {
+      if (active === 'hero') return;
+      const cta = active.querySelector<HTMLElement>('[data-cursor-gather]');
+      if (!cta) return;
+      const r = cta.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const base = box.getBoundingClientRect();
+      // Treat a short link like a full-height button, so the cursors above and
+      // below it do not stack on each other.
+      const pad = Math.max(0, (56 - r.height) / 2);
+      const L = r.left - base.left;
+      const T = r.top - base.top - pad;
+      const H = r.height + pad * 2;
+      const spotsAround: Point[] = [
+        // Tip positions; each tag hangs below-right of its tip, so the left
+        // pair stands well off the button and nothing covers its label.
+        { x: L - 112, y: T - 10 },
+        { x: L + r.width + 20, y: Math.max(T - 22, r.top - base.top - 12) },
+        { x: L + r.width - 4, y: T + H + 6 },
+        { x: L - 96, y: T + H + 2 },
+      ];
+      stopPointing();
+      pointing = true;
+      const free = NAMES.map((_, i) => i);
+      spotsAround.forEach((tip, k) => {
+        // Nearest free cursor takes each spot, so nobody crosses the button.
+        let best = 0;
+        free.forEach((i, j) => {
+          const a = restPts[i];
+          const b = restPts[free[best]];
+          if (a && b && Math.hypot(a.x - tip.x, a.y - tip.y) < Math.hypot(b.x - tip.x, b.y - tip.y)) best = j;
+        });
+        const i = free.splice(best, 1)[0];
+        const hop = hops.current[i];
+        const home = restPts[i];
+        if (!hop || !home) return;
+        rounds.delete(hop);
+        pointTimers.push(
+          window.setTimeout(() => setHop(hop, { x: tip.x - home.x, y: tip.y - home.y }, true), 120 + k * 160),
+        );
+      });
+    };
+
     const release = () => {
       if (!pointing) return;
       stopPointing();
@@ -290,6 +337,13 @@ export function CanvasCursors() {
       }
       active = s;
       moveTo(spots(s.getBoundingClientRect(), box.getBoundingClientRect()));
+      // A section with a main button: once they land, they crowd round it.
+      if (s.querySelector('[data-cursor-gather]')) {
+        timer = window.setTimeout(() => {
+          timer = undefined;
+          if (active === s) gather();
+        }, GLIDE_MS + STAGGER_MS * NAMES.length);
+      }
     };
 
     const goHero = () => {
@@ -428,9 +482,7 @@ export function CanvasCursors() {
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="mt-4 -ml-1 rounded-pill border border-border-primary bg-background-secondary px-tight py-0.5 text-sm font-medium text-text-secondary">
-              {name}
-            </span>
+            <CursorTag name={name} />
           </span>
         </span>
       ))}
