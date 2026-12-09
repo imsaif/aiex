@@ -467,7 +467,7 @@ export function SkillPackGate({
         <PackBand
         large
         title="Help your AI tool design better AI products"
-        intro={`Add ${PATTERN_COUNT} skills to the AI tool you already use. It learns the patterns behind AI features people can trust, and checks your designs against them.`}
+        intro={`${PATTERN_COUNT} skills that teach your AI tool what makes AI features people trust.`}
       >
         <SkillFormatMarks />
       </PackBand>
