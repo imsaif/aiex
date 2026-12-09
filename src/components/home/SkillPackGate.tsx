@@ -77,7 +77,7 @@ function TargetChooser({
 }) {
   return (
     <fieldset aria-describedby={invalid ? 'skill-pack-error' : undefined}>
-      <legend className="mb-2.5 text-sm text-text-secondary">Where will you use them?</legend>
+      <legend className="mb-snug text-sm text-text-secondary">Where will you use them?</legend>
       <div className="inline-flex flex-wrap lg:flex-nowrap max-w-full p-1 rounded-card lg:rounded-pill border border-border-primary bg-surface-secondary">
         {PACK_GUIDE_LIST.map(({ target, label }) => {
           const Icon = TARGET_ICONS[target];
@@ -106,7 +106,7 @@ function TargetChooser({
           );
         })}
       </div>
-      <p className="mt-2.5 min-h-5 text-sm text-text-secondary" aria-live="polite">
+      <p className="mt-snug min-h-5 text-sm text-text-secondary" aria-live="polite">
         {value && PACK_GUIDES[value].hint}
       </p>
     </fieldset>
@@ -534,14 +534,14 @@ export function SkillPackGate({
           type="button"
           onClick={handleDownload}
           disabled={isLoading}
-          className="mt-default self-start inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill bg-accent-primary text-text-on-accent text-sm font-semibold hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
+          className="mt-loose self-start inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill bg-accent-primary text-text-on-accent text-sm font-semibold hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
         >
           <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
           {busy === 'download' ? 'Building\u2026' : `Download the ${PATTERN_COUNT} skills`}
         </button>
-        <p className="mt-tight w-0 min-w-full text-sm text-text-secondary">Free and MIT licensed. No email needed.</p>
+        <p className="mt-snug w-0 min-w-full text-sm text-text-secondary">Free and MIT licensed. No email needed.</p>
 
-        <form onSubmit={handleSubmit} className="mt-loose flex flex-col gap-snug border-t border-border-primary pt-default">
+        <form onSubmit={handleSubmit} className="mt-roomy flex flex-col gap-default border-t border-border-primary pt-roomy">
           <label htmlFor="skill-pack-email" className="w-0 min-w-full text-sm text-text-secondary">
             Or get them by email, with the daily newsletter. Opt out anytime.
           </label>
@@ -579,7 +579,7 @@ export function SkillPackGate({
             want to hand over an address should be able to see that they do not
             have to, without having to guess that the dialog is dismissible. */}
         </div>
-        <div className="px-loose pb-loose text-center md:px-roomy">
+        <div className="px-loose pb-loose pt-default text-center md:px-roomy md:pb-roomy">
           <button
             type="button"
             onClick={() => {
