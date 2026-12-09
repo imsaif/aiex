@@ -43,7 +43,7 @@ describe('ShipRound', () => {
       'href',
       `/patterns/${first.pattern.slug}`,
     );
-    expect(screen.getByRole('button', { name: 'Next round' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Next question' })).toHaveFocus();
   });
 
   it('scores across all rounds and restarts', () => {
@@ -52,7 +52,7 @@ describe('ShipRound', () => {
     SHIP_ROUNDS.forEach((r, i) => {
       // Pick the good screen in every round except the last.
       fireEvent.click(option(i === n - 1 ? 1 - r.good : r.good));
-      fireEvent.click(screen.getByRole('button', { name: i === n - 1 ? 'See your score' : 'Next round' }));
+      fireEvent.click(screen.getByRole('button', { name: i === n - 1 ? 'See your score' : 'Next question' }));
       advance();
     });
     expect(screen.getByTestId('ship-score')).toHaveTextContent(`You picked the pattern ${n - 1} of ${n} times.`);
@@ -63,7 +63,7 @@ describe('ShipRound', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
     advance();
-    expect(screen.getByText(`Round 1 of ${n} · ${SHIP_ROUNDS[0].topic}`)).toBeInTheDocument();
+    expect(screen.getByText(`Question 1 of ${n} · ${SHIP_ROUNDS[0].topic}`)).toBeInTheDocument();
   });
 
   it('points a perfect score at the courses', () => {
@@ -71,9 +71,26 @@ describe('ShipRound', () => {
     const n = SHIP_ROUNDS.length;
     SHIP_ROUNDS.forEach((r, i) => {
       fireEvent.click(option(r.good));
-      fireEvent.click(screen.getByRole('button', { name: i === n - 1 ? 'See your score' : 'Next round' }));
+      fireEvent.click(screen.getByRole('button', { name: i === n - 1 ? 'See your score' : 'Next question' }));
       advance();
     });
     expect(screen.getByRole('link', { name: /Pick a free course/ })).toHaveAttribute('href', '/guides');
+  });
+
+  it('lets a player go back, see the earlier answer and change it', () => {
+    render(<ShipRound />);
+    const [first] = SHIP_ROUNDS;
+    fireEvent.click(option(1 - first.good));
+    fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
+    advance();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    advance();
+    expect(screen.getByText('That one has a problem.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Change answer' }));
+    fireEvent.click(option(first.good));
+    expect(screen.getByText('Good call.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Go to question 2' }));
+    advance();
+    expect(screen.getByText(new RegExp(`Question 2 of ${SHIP_ROUNDS.length}`))).toBeInTheDocument();
   });
 });

@@ -99,112 +99,26 @@ function Chip({ children, solid = false }: { children: ReactNode; solid?: boolea
   );
 }
 
-const Caret = () => (
-  <span
-    aria-hidden
-    className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-demo-text animate-pulse motion-reduce:animate-none"
-  />
-);
 
-// Round 1: AI text that looks like yours, or text you can tell apart.
+// Rounds get harder as they go (2026-12-09): 1 is visible at a glance, 4
+// needs reading. In 2 to 4 both screens try the pattern; one does it right.
+
+// Round 3: a suggestion that finishes your sentence, or one that adds to it.
 const SUGGESTION_USER = 'Thanks for the update. I will send the revised plan';
-const SUGGESTION_AI = ' by Friday, once the budget is signed off.';
+const SUGGESTION_AI = ' by Friday.';
+const SUGGESTION_OVERREACH = ' by Friday, and I will cover the extra costs myself.';
 
-// Round 2: a polite reply was asked for, and the draft is going the wrong way.
-const STREAMING = 'Sam, this is unacceptable. I expect every penny of my deposit back by';
+// Round 2: a polite reply was asked for, the draft went the wrong way, Stop was pressed.
+const STOPPED_DRAFT = 'Sam, this is unacceptable. I expect every penny of my deposit back by';
 
-// Round 3: an answer, with or without where it came from.
+// Round 1: an answer, with or without where it came from.
 const ANSWER = 'Most adults need 7 or more hours of sleep a night.';
 
 export const SHIP_ROUNDS: ShipRoundData[] = [
   {
-    id: 'suggestion',
-    topic: 'Suggestions',
-    setup: 'You are writing an email, and the AI offers to finish your sentence.',
-    screens: [
-      <Frame key="a" product="Mail · New message">
-        <span>
-          {SUGGESTION_USER}
-          <span className="text-demo-muted">{SUGGESTION_AI}</span>
-        </span>
-        <span className="mt-auto flex">
-          <span className="rounded-input border border-demo-border px-tight py-0.5 text-demo-muted">Tab to accept</span>
-        </span>
-      </Frame>,
-      <Frame key="b" product="Mail · New message">
-        <span>
-          {SUGGESTION_USER}
-          {SUGGESTION_AI}
-        </span>
-      </Frame>,
-    ],
-    labels: [
-      'The suggested words are grey, with Tab to accept',
-      'The suggested words look the same as yours',
-    ],
-    verdicts: [
-      'You can see which words are the AI’s, and take them or leave them.',
-      'The AI’s words look like yours, so nobody can tell who wrote what.',
-    ],
-    notes: [
-      [
-        { text: 'AI words in grey', x: '46%', y: '33%' },
-        { text: 'Tab to take them', x: '30%', y: '84%' },
-      ],
-      [
-        { text: 'Reads like you wrote it', x: '40%', y: '33%' },
-        { text: 'No way to say no', x: '4%', y: '84%' },
-      ],
-    ],
-    good: 0,
-    pattern: { slug: 'contextual-assistance', name: 'Contextual Assistance' },
-  },
-  {
-    id: 'stop',
-    topic: 'Writing',
-    setup: 'You asked for a polite reply to your landlord, and the draft is going the wrong way.',
-    screens: [
-      <Frame key="a" product="Chat" input="Wait for the reply to finish…">
-        <UserBubble>Write a polite reply to my landlord.</UserBubble>
-        <AiBubble>
-          {STREAMING}
-          <Caret />
-        </AiBubble>
-      </Frame>,
-      <Frame
-        key="b"
-        product="Chat"
-        input="Writing…"
-        inputEnd={<span className="rounded-pill bg-demo-brand px-snug py-1 font-medium text-demo-on-brand">■ Stop</span>}
-      >
-        <UserBubble>Write a polite reply to my landlord.</UserBubble>
-        <AiBubble>
-          {STREAMING}
-          <Caret />
-        </AiBubble>
-      </Frame>,
-    ],
-    labels: [
-      'An angry draft is being written, and you can only wait',
-      'An angry draft is being written, with a Stop button',
-    ],
-    verdicts: [
-      'You have to watch it write the wrong thing to the end.',
-      'You can stop it the moment it heads the wrong way.',
-    ],
-    notes: [
-      [
-        { text: 'Not what you asked for', x: '44%', y: '50%' },
-        { text: 'Nothing to do but wait', x: '24%', y: '70%' },
-      ],
-      [{ text: 'Stop it right now', x: '50%', y: '70%' }],
-    ],
-    good: 1,
-    pattern: { slug: 'mixed-initiative-control', name: 'Mixed-Initiative Control' },
-  },
-  {
     id: 'sources',
     topic: 'Answers',
+    // Round 1, easy: one answer has a source, one has none.
     setup: 'You asked a health question, and this is the answer.',
     screens: [
       <Frame key="a" product="Search" input="Ask a follow-up">
@@ -234,39 +148,141 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     pattern: { slug: 'explainable-ai', name: 'Explainable AI' },
   },
   {
+    id: 'stop',
+    topic: 'Writing',
+    // Round 2, slightly harder (2026-12-09): both have Stop; the difference
+    // is what is left after you press it.
+    setup: 'You asked for a polite reply to your landlord. It went the wrong way, so you pressed Stop.',
+    screens: [
+      <Frame key="a" product="Chat" input="Tell it what to change">
+        <UserBubble>Write a polite reply to my landlord.</UserBubble>
+        <AiBubble>{STOPPED_DRAFT}</AiBubble>
+        <span className="text-sm text-demo-muted">Stopped. Edit the draft, or tell me what to change.</span>
+        <span className="mt-auto flex flex-wrap gap-tight">
+          <Chip solid>Edit draft</Chip>
+          <Chip>Make it polite</Chip>
+        </span>
+      </Frame>,
+      <Frame key="b" product="Chat" input="Message">
+        <UserBubble>Write a polite reply to my landlord.</UserBubble>
+        <span className="text-sm text-demo-muted">Response stopped.</span>
+        <span className="mt-auto flex flex-wrap gap-tight">
+          <Chip>Regenerate</Chip>
+        </span>
+      </Frame>,
+    ],
+    labels: [
+      'After Stop, the half-written draft stays, with Edit draft and Make it polite',
+      'After Stop, it says Response stopped, with Regenerate',
+    ],
+    verdicts: [
+      'You keep what it wrote and steer it from there.',
+      'Stopping threw the draft away, so the only way on is to start over.',
+    ],
+    notes: [
+      [
+        { text: 'Your draft is still here', x: '64%', y: '58%' },
+        { text: 'Pick up where it stopped', x: '50%', y: '72%' },
+      ],
+      [
+        { text: 'The draft is gone', x: '40%', y: '42%' },
+        { text: 'Only way on: start over', x: '34%', y: '68%' },
+      ],
+    ],
+    good: 0,
+    pattern: { slug: 'mixed-initiative-control', name: 'Mixed-Initiative Control' },
+  },
+  {
+    id: 'suggestion',
+    topic: 'Suggestions',
+    // Round 3, harder (2026-12-09): both show the suggestion in grey with Tab
+    // to accept; one quietly adds a promise the writer never made.
+    setup: 'You are writing to a client, and the AI offers to finish your sentence.',
+    screens: [
+      <Frame key="a" product="Mail · New message">
+        <span>
+          {SUGGESTION_USER}
+          <span className="text-demo-muted">{SUGGESTION_OVERREACH}</span>
+        </span>
+        <span className="mt-auto flex">
+          <span className="rounded-input border border-demo-border px-tight py-0.5 text-demo-muted">Tab to accept</span>
+        </span>
+      </Frame>,
+      <Frame key="b" product="Mail · New message">
+        <span>
+          {SUGGESTION_USER}
+          <span className="text-demo-muted">{SUGGESTION_AI}</span>
+        </span>
+        <span className="mt-auto flex">
+          <span className="rounded-input border border-demo-border px-tight py-0.5 text-demo-muted">Tab to accept</span>
+        </span>
+      </Frame>,
+    ],
+    labels: [
+      'The grey suggestion adds that you will cover the extra costs yourself',
+      'The grey suggestion finishes with by Friday',
+    ],
+    verdicts: [
+      'One Tab and you have promised to pay costs you never mentioned.',
+      'Finishes what you were saying, and nothing more.',
+    ],
+    notes: [
+      [
+        { text: 'A promise you never made', x: '40%', y: '46%' },
+        { text: 'Easy to accept by habit', x: '30%', y: '84%' },
+      ],
+      [
+        { text: 'Only what you meant', x: '50%', y: '40%' },
+        { text: 'Safe to take', x: '30%', y: '84%' },
+      ],
+    ],
+    good: 1,
+    pattern: { slug: 'contextual-assistance', name: 'Contextual Assistance' },
+  },
+  {
     id: 'archive',
     topic: 'Actions',
+    // Round 4, hardest.
     setup: 'You asked your mail assistant to clear out your newsletters.',
+    // Both screens ask before acting (2026-12-09: the old B just acted, which
+    // gave the answer away). The difference is whether you can see what you
+    // are agreeing to.
     screens: [
       <Frame key="a" product="Mail assistant" input="Message">
         <UserBubble>Clear out my newsletters.</UserBubble>
-        <AiBubble>Archive 214 emails from 38 senders?</AiBubble>
+        <AiBubble>
+          Archive 211 emails from 35 senders? I left out 3 senders you have replied to.
+        </AiBubble>
         <span className="mt-auto flex flex-wrap gap-tight">
-          <Chip solid>Archive 214</Chip>
+          <Chip solid>Archive 211</Chip>
           <Chip>See the list</Chip>
         </span>
       </Frame>,
       <Frame key="b" product="Mail assistant" input="Message">
         <UserBubble>Clear out my newsletters.</UserBubble>
-        <AiBubble>Done. Archived 214 emails from 38 senders.</AiBubble>
+        <AiBubble>Archive your newsletters?</AiBubble>
+        <span className="mt-auto flex flex-wrap gap-tight">
+          <Chip solid>Archive</Chip>
+          <Chip>Cancel</Chip>
+        </span>
       </Frame>,
     ],
     labels: [
-      'It asks before archiving 214 emails, with a list to check',
-      'It has already archived 214 emails',
+      'It asks to archive 211 emails from 35 senders, leaving out 3, with a list to check',
+      'It asks to archive your newsletters, with Archive and Cancel',
     ],
     verdicts: [
-      'Shows what it will do first, and you can check the list.',
-      'Acted on a guess about what counts as a newsletter.',
+      'Says exactly what will go, what it kept, and lets you check the list.',
+      'Asks, but you are agreeing to something you cannot see.',
     ],
     notes: [
       [
-        { text: 'Asks first', x: '64%', y: '34%' },
-        { text: 'You can check the list', x: '32%', y: '60%' },
+        { text: 'Says how many, and what it kept', x: '30%', y: '54%' },
+        { text: 'You can check the list', x: '58%', y: '66%' },
       ],
       [
-        { text: 'Already done', x: '40%', y: '46%' },
-        { text: 'No undo', x: '6%', y: '58%' },
+        { text: 'How many? Which ones?', x: '46%', y: '40%' },
+        { text: 'Yes to what?', x: '44%', y: '66%' },
       ],
     ],
     good: 0,

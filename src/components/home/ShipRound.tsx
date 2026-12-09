@@ -123,10 +123,12 @@ function Option({
 
 export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }) {
   const [index, setIndex] = useState(0);
-  const [pick, setPick] = useState<0 | 1 | null>(null);
-  // Ids of the rounds answered well; the rest (wrong or skipped) are what
-  // the score screen suggests learning first.
-  const [right, setRight] = useState<string[]>([]);
+  // Each round's pick, kept so a player can step back and recheck an answer
+  // (2026-12-09). Rounds answered badly or skipped are what the score screen
+  // suggests learning first.
+  const [answers, setAnswers] = useState<Record<string, 0 | 1>>({});
+  // The furthest round reached: the progress dots up to here are clickable.
+  const [furthest, setFurthest] = useState(0);
   const [finished, setFinished] = useState(false);
   const [fading, setFading] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -138,14 +140,16 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  const round = rounds[index];
+  const pick: 0 | 1 | null = round ? (answers[round.id] ?? null) : null;
+  const revealed = pick !== null;
+
   // The option buttons disable once a pick is made, which would drop keyboard
   // focus to the page. Hand it to the next step instead.
   useEffect(() => {
     if (pick !== null) nextRef.current?.focus({ preventScroll: true });
   }, [pick]);
 
-  const round = rounds[index];
-  const revealed = pick !== null;
 
   // Call the homepage cursors over to the notes once a pick is made, and let
   // them go when the round moves on (CanvasCursors listens).
@@ -167,30 +171,43 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
 
   const choose = (i: 0 | 1) => {
     if (revealed) return;
-    setPick(i);
-    if (i === round.good) setRight((r) => [...r, round.id]);
+    setAnswers((a) => ({ ...a, [round.id]: i }));
   };
+
+  const goTo = (i: number) => {
+    if (i === index || i < 0 || i > furthest) return;
+    transition(() => setIndex(i));
+  };
+
+  const changeAnswer = () =>
+    setAnswers((a) => {
+      const rest = { ...a };
+      delete rest[round.id];
+      return rest;
+    });
 
   const next = () => {
     if (isLast) setHoldHeight(body.current?.offsetHeight);
     transition(() => {
-      setPick(null);
       if (isLast) setFinished(true);
-      else setIndex((n) => n + 1);
+      else {
+        setIndex(index + 1);
+        setFurthest((f) => Math.max(f, index + 1));
+      }
     });
   };
 
   const restart = () =>
     transition(() => {
       setIndex(0);
-      setPick(null);
-      setRight([]);
+      setAnswers({});
+      setFurthest(0);
       setFinished(false);
       setHoldHeight(undefined);
     });
 
-  const score = right.length;
-  const missed = rounds.filter((r) => !right.includes(r.id));
+  const missed = rounds.filter((r) => answers[r.id] !== r.good);
+  const score = rounds.length - missed.length;
 
   const result = !revealed ? '' : pick === round.good ? 'Good call.' : 'That one has a problem.';
 
@@ -279,18 +296,32 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
 
             <div className="mt-roomy flex min-h-[2.75rem] flex-wrap items-center justify-between gap-snug">
               <div className="flex items-center gap-snug text-sm text-text-secondary">
-                <span className="flex gap-1.5" aria-hidden>
-                  {rounds.map((r, i) => (
-                    <span
-                      key={r.id}
-                      className={`h-1.5 rounded-pill transition-all duration-200 ease-out motion-reduce:transition-none ${
-                        i === index ? 'w-6 bg-text-primary' : i < index ? 'w-1.5 bg-text-primary' : 'w-1.5 bg-border-primary'
-                      }`}
-                    />
-                  ))}
+                {/* Rounds already reached are buttons, so any answer can be
+                    rechecked; the hit area is padded beyond the small dot. */}
+                <span className="flex items-center">
+                  {rounds.map((r, i) => {
+                    const dot = `block h-1.5 rounded-pill transition-all duration-200 ease-out motion-reduce:transition-none ${
+                      i === index ? 'w-6 bg-text-primary' : i <= furthest ? 'w-1.5 bg-text-primary' : 'w-1.5 bg-border-primary'
+                    }`;
+                    return i <= furthest && i !== index ? (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => goTo(i)}
+                        aria-label={`Go to question ${i + 1}`}
+                        className="group/dot rounded-pill px-1 py-tight"
+                      >
+                        <span className={`${dot} group-hover/dot:w-3`} />
+                      </button>
+                    ) : (
+                      <span key={r.id} aria-hidden className="px-1 py-tight">
+                        <span className={dot} />
+                      </span>
+                    );
+                  })}
                 </span>
                 <span>
-                  Round {index + 1} of {rounds.length} · {round.topic}
+                  Question {index + 1} of {rounds.length} · {round.topic}
                 </span>
               </div>
 
@@ -307,9 +338,25 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
                     >
                       The pattern: {round.pattern.name}
                     </Link>
+                    <button
+                      type="button"
+                      onClick={changeAnswer}
+                      className="text-sm text-text-secondary underline decoration-border-primary underline-offset-4 transition-colors hover:text-text-primary"
+                    >
+                      Change answer
+                    </button>
                   </>
                 ) : (
                   <span className="text-sm text-text-secondary">Pick A or B</span>
+                )}
+                {index > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => goTo(index - 1)}
+                    className="rounded-pill border border-border-primary px-default py-tight text-sm font-semibold text-text-secondary transition-colors duration-200 ease-out hover:border-text-primary hover:text-text-primary motion-reduce:transition-none"
+                  >
+                    Back
+                  </button>
                 )}
                 <button
                   ref={nextRef}
@@ -321,7 +368,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
                       : 'border-border-primary text-text-secondary hover:border-text-primary hover:text-text-primary'
                   }`}
                 >
-                  {revealed ? (isLast ? 'See your score' : 'Next round') : 'Skip'}
+                  {revealed ? (isLast ? 'See your score' : 'Next question') : 'Skip'}
                 </button>
               </div>
             </div>
