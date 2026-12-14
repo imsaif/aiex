@@ -10933,7 +10933,7 @@ Audience: Early-stage VCs in the design-tools space.`,
     "nextCourseSlug": "ai-evals-for-designers",
     "title": "Designing AI Agents",
     "description": "An agent does not just answer. It acts for people: it files the receipt, edits the file, sends the email. That turns every screen around it into a question of permission, visibility and repair. This course follows one agent through its working life: how much it may do, the plan it shows, the work, the record it leaves, and the moment it gets stuck.",
-    "excerpt": "A 6-lesson course for designers and founders whose products take actions. Built on 13 AIUX patterns, with examples from Claude Code, Cursor, Gemini and ChatGPT deep research, Devin, Figma, Notion and Zapier.",
+    "excerpt": "A 6-lesson course for designers and founders whose products take actions. Built on 13 AIUX patterns, with examples from Claude Code, Cursor, Gemini and ChatGPT deep research, Figma, Notion and Zapier.",
     "tool": "AI Agents",
     "useCase": "Learning Path",
     "skillLevel": "Intermediate",
@@ -11189,12 +11189,6 @@ Audience: Early-stage VCs in the design-tools space.`,
           },
           {
             "type": "image",
-            "src": "/images/examples/devindelegatingandchecking.mp4",
-            "alt": "Devin's workspace with the agent's list of steps on the left, each one ticked as it finishes, and its live browser and terminal on the right.",
-            "label": "Devin shows its steps as it works, with its screen beside them. People can look in. They do not have to."
-          },
-          {
-            "type": "image",
             "src": "/images/examples/openairesearchprogress.mp4",
             "alt": "ChatGPT deep research showing a quiet feed of what it is searching for and what it has found so far, with Searching at the bottom.",
             "label": "ChatGPT deep research: a calm feed of what it is checking, then the finished report."
@@ -11271,9 +11265,9 @@ Audience: Early-stage VCs in the design-tools space.`,
           },
           {
             "type": "image",
-            "src": "/images/examples/figma-ai-design.mp4",
-            "alt": "Figma Make building a music player on a shared canvas, with the chat on the left and the cursors of three teammates, Robin, Amina and Maria, visible on the design.",
-            "label": "Figma Make works on the canvas the team is already using. Everyone's cursors stay visible while it builds."
+            "src": "/images/guides/designing-ai-agents/lesson-4/figma-make-shared-edit.mp4",
+            "alt": "Figma Make builds a Launch week checklist card from a short request. The person then edits the title directly on the design to Acme 2.0 launch, and the chat records the change. Asked to add a fifth task, the AI adds Update the help centre marked Unassigned and keeps the person's new title.",
+            "label": "Figma Make (December 2026): the person edits the design directly, the AI notes the edit, then builds on it without undoing it."
           },
           {
             "type": "heading",
@@ -11282,13 +11276,13 @@ Audience: Early-stage VCs in the design-tools space.`,
           },
           {
             "type": "text",
-            "content": "An agent in a chat panel next to the work makes people copy and paste between two places. An agent inside the work can act on what the person has selected, and show the change where it happened."
+            "content": "An agent in a chat panel next to the work makes people copy and paste between two places. An agent inside the work can act on what the person has selected, and show the change where it happened. Notice the AI did not invent an owner it was not told about: it wrote Unassigned."
           },
           {
             "type": "image",
-            "src": "/images/examples/notion-collaborative-ai.mp4",
-            "alt": "A Notion document with a list of tasks selected and the block menu open, showing Ask AI at the top alongside Delete, Duplicate and Turn into.",
-            "label": "Notion: select the text, and Ask AI sits in the same menu as Delete and Duplicate. The AI works on what you selected, in place."
+            "src": "/images/guides/designing-ai-agents/lesson-4/notion-edit-in-place.mp4",
+            "alt": "In Notion, a paragraph of meeting notes is selected and Edit with AI is chosen from the selection menu. Asked for a to-do list with owners first, Notion AI shows its edit in place: the old text struck through, the new checklist in blue, one task marked Unassigned, and undo and accept buttons. Accepting leaves a clean four-item checklist.",
+            "label": "Notion (December 2026): the AI edits the selected text in place, shows the change as tracked edits, and waits for undo or accept."
           },
           {
             "type": "callout",
@@ -11381,9 +11375,9 @@ Audience: Early-stage VCs in the design-tools space.`,
           },
           {
             "type": "image",
-            "src": "/images/examples/chatgpt-memory.mp4",
-            "alt": "A ChatGPT project page with a box for project files and a box for instructions reading Use this voice: informal and conversational.",
-            "label": "ChatGPT projects keep standing instructions in view on the project page, where the person can read and change them."
+            "src": "/images/guides/designing-ai-agents/lesson-5/chatgpt-memory-updated.mp4",
+            "alt": "A person asks ChatGPT to always put the owner's name first when summarising meeting notes. ChatGPT replies with a small Memory updated note above its answer and an example list in the new format.",
+            "label": "ChatGPT (December 2026): a small Memory updated note says a lesson was saved, at the moment it happens. One click opens what it remembers."
           },
           {
             "type": "callout",
