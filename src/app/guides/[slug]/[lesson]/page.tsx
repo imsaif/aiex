@@ -213,6 +213,10 @@ export default async function LessonPage({ params }: LessonPageProps) {
   );
 
   const headings = extractHeadings(sections);
+  // Further reading renders after the lesson navigation and patterns, so the
+  // next lesson is the first thing a reader meets when the lesson text ends.
+  const bodySections = sections.filter((s) => s.type !== 'further-reading');
+  const readingSections = sections.filter((s) => s.type === 'further-reading');
 
   // Upward cross-link: lesson → pattern. The reverse direction (pattern →
   // guide) already renders via getGuidesForPattern on the pattern detail page,
@@ -341,8 +345,72 @@ export default async function LessonPage({ params }: LessonPageProps) {
                   everything else. That is exactly the bug it was written to
                   fix. */}
               <div className="mb-12">
-                <LessonRenderer sections={sections} />
+                <LessonRenderer sections={bodySections} />
               </div>
+
+              {/* End of the lesson text: reaching it marks the lesson finished
+                  (reader's browser only). Sits before the navigation so a reader
+                  who goes straight on still counts as having finished. */}
+              <LessonDoneMarker course={courseSlug} lesson={lessonSlug} total={guide.lessons?.length ?? 0} />
+
+              {/* Lesson navigation, straight after the lesson text so the next
+                  step sits where reading ends, above the patterns and further
+                  reading (most readers left after one lesson when it sat at the
+                  very bottom). Two panels rather than two bordered cards: Previous is where you came
+                  from, Up next is the one you are meant to take — so it carries
+                  the tint and the filled arrow. */}
+              <nav
+                className="mb-12 grid grid-cols-1 border-y border-border-primary sm:grid-cols-2"
+                aria-label="Lesson navigation"
+              >
+                {previous ? (
+                  <Link prefetch={false}
+                    href={previous.url}
+                    className="group flex items-center gap-4 border-b border-border-primary py-8 pr-8 sm:border-b-0 sm:border-r"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="type-lead text-text-secondary transition-colors group-hover:text-accent-primary"
+                    >
+                      ←
+                    </span>
+                    <span className="min-w-0">
+                      <span className="type-caption block text-text-secondary">
+                        Previous
+                      </span>
+                      <span className="type-lead block font-semibold text-text-primary transition-colors group-hover:text-accent-primary">
+                        {previous.title}
+                      </span>
+                    </span>
+                  </Link>
+                ) : (
+                  <div className="hidden sm:block" />
+                )}
+
+                {upNext ? (
+                  <Link prefetch={false}
+                    href={upNext.url}
+                    className="group flex items-center justify-between gap-4 bg-background-rail py-8 pl-8 pr-6"
+                  >
+                    <span className="min-w-0">
+                      <span className="type-caption block text-text-secondary">
+                        {upNext.label}
+                      </span>
+                      <span className="type-lead block font-semibold text-text-primary transition-colors group-hover:text-accent-primary">
+                        {upNext.title}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent-primary text-text-on-accent"
+                    >
+                      →
+                    </span>
+                  </Link>
+                ) : (
+                  <div className="hidden sm:block" />
+                )}
+              </nav>
 
               {/* Inline PDF email-capture CTA. Component self-gates: only renders
                   on configured guide+lesson pairs and hides post-submit via
@@ -413,8 +481,13 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 </section>
               )}
 
-                  {/* End of the lesson: reaching it marks the lesson finished (reader's browser only). */}
-                  <LessonDoneMarker course={courseSlug} lesson={lessonSlug} total={guide.lessons?.length ?? 0} />
+              {/* Further reading last: optional depth, after the next step and
+                  the patterns. */}
+              {readingSections.length > 0 && (
+                <div className="mb-12">
+                  <LessonRenderer sections={readingSections} />
+                </div>
+              )}
                 </article>
 
                 <aside className="hidden xl:block">
@@ -427,62 +500,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 </aside>
               </div>
 
-              {/* Lesson footer, full width under both columns. Two panels
-                  rather than two bordered cards: Previous is where you came
-                  from, Up next is the one you are meant to take — so it carries
-                  the tint and the filled arrow. */}
-              <nav
-                className="mt-16 grid grid-cols-1 border-t border-border-primary sm:grid-cols-2"
-                aria-label="Lesson navigation"
-              >
-                {previous ? (
-                  <Link prefetch={false}
-                    href={previous.url}
-                    className="group flex items-center gap-4 border-b border-border-primary py-8 pr-8 sm:border-b-0 sm:border-r"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="type-lead text-text-secondary transition-colors group-hover:text-accent-primary"
-                    >
-                      ←
-                    </span>
-                    <span className="min-w-0">
-                      <span className="type-caption block text-text-secondary">
-                        Previous
-                      </span>
-                      <span className="type-lead block font-semibold text-text-primary transition-colors group-hover:text-accent-primary">
-                        {previous.title}
-                      </span>
-                    </span>
-                  </Link>
-                ) : (
-                  <div className="hidden sm:block" />
-                )}
-
-                {upNext ? (
-                  <Link prefetch={false}
-                    href={upNext.url}
-                    className="group flex items-center justify-between gap-4 bg-background-rail py-8 pl-8 pr-6"
-                  >
-                    <span className="min-w-0">
-                      <span className="type-caption block text-text-secondary">
-                        {upNext.label}
-                      </span>
-                      <span className="type-lead block font-semibold text-text-primary transition-colors group-hover:text-accent-primary">
-                        {upNext.title}
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent-primary text-text-on-accent"
-                    >
-                      →
-                    </span>
-                  </Link>
-                ) : (
-                  <div className="hidden sm:block" />
-                )}
-              </nav>
 
               <div className="border-t border-border-primary py-8 text-center">
                 <Link prefetch={false}
