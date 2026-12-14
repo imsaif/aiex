@@ -22,6 +22,7 @@ import {
   EyeIcon,
 } from '@heroicons/react/24/outline';
 import {
+  ArrowPathIcon,
   ChatBubbleLeftRightIcon,
   CursorArrowRaysIcon,
   NumberedListIcon,
@@ -34,6 +35,9 @@ const TABLE_ICONS: Record<TableIcon, React.ComponentType<React.SVGProps<SVGSVGEl
   command: CommandLineIcon,
   steps: NumberedListIcon,
   chat: ChatBubbleLeftRightIcon,
+  see: EyeIcon,
+  repeat: ArrowPathIcon,
+  risk: ExclamationTriangleIcon,
 };
 import Link from 'next/link';
 import {
@@ -715,7 +719,7 @@ const renderSection = (
               <dt className="flex items-start gap-tight bg-background-secondary px-5 py-4 font-semibold text-text-primary text-base border-b md:border-b-0 md:border-r border-border-primary">
                 {row.icon && (() => {
                   const Icon = TABLE_ICONS[row.icon];
-                  return <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none text-text-secondary" />;
+                  return <Icon aria-hidden="true" className="h-6 w-6 flex-none text-text-secondary" />;
                 })()}
                 <span>{row.label}</span>
               </dt>

@@ -6070,14 +6070,17 @@ export const guides: Guide[] = [
             rows: [
               {
                 label: 'Can we tell what they want without asking?',
+                icon: 'see',
                 content: 'If the page already tells you, asking is wasted effort. Read the context instead of making them type it.',
               },
               {
                 label: 'Will they do this again and again?',
+                icon: 'repeat',
                 content: 'Repeated jobs deserve a shortcut. One-offs can bear a short conversation.',
               },
               {
                 label: 'Is it costly if it goes wrong?',
+                icon: 'risk',
                 content: 'Then show what will happen and let them confirm, rather than acting on a guess.',
               },
             ],

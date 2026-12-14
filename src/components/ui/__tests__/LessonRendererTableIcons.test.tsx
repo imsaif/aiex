@@ -24,4 +24,22 @@ describe('LessonRenderer table row icons', () => {
     expect(rows[1].querySelector('svg')).toBeNull();
     expect(screen.getByText('One click')).toBeInTheDocument();
   });
+
+  it('has icons for the question rows too', () => {
+    const { container } = render(
+      <LessonRenderer
+        sections={[
+          {
+            type: 'table',
+            rows: [
+              { label: 'Q1', content: 'A.', icon: 'see' },
+              { label: 'Q2', content: 'B.', icon: 'repeat' },
+              { label: 'Q3', content: 'C.', icon: 'risk' },
+            ],
+          } as LessonSection,
+        ]}
+      />,
+    );
+    container.querySelectorAll('dt').forEach((dt) => expect(dt.querySelector('svg')).not.toBeNull());
+  });
 });

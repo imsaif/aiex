@@ -81,7 +81,7 @@ export interface StepsSection {
 }
 
 /** Small decorative icons a table row can show beside its label (2026-12-14). */
-export type TableIcon = 'click' | 'command' | 'steps' | 'chat';
+export type TableIcon = 'click' | 'command' | 'steps' | 'chat' | 'see' | 'repeat' | 'risk';
 
 export interface TableRow {
   label: string;
