@@ -59,6 +59,12 @@ export const CONVERSATIONAL_UI_YOUR_TURNS: Record<string, YourTurnData> = {
         pattern: P.cui,
       },
       {
+        id: 'guided-confirm',
+        title: about('Use guided steps, with a check'),
+        body: 'Walk them through a few choices, and because a mistake costs them, show what will happen and let them confirm before it goes through.',
+        pattern: P.preview,
+      },
+      {
         id: 'chat',
         title: about('Chat earns its place'),
         body: 'They can’t name what they want in one tap, so the back-and-forth is the point. Start with suggested prompts so the box isn’t empty.',
@@ -73,7 +79,7 @@ export const CONVERSATIONAL_UI_YOUR_TURNS: Record<string, YourTurnData> = {
     ],
     decide: ([clear, repeated, costly]) => {
       if (!clear) return costly ? 'chat-confirm' : 'chat';
-      if (!repeated) return 'guided';
+      if (!repeated) return costly ? 'guided-confirm' : 'guided';
       return costly ? 'button-confirm' : 'button';
     },
   },

@@ -24,7 +24,8 @@ describe('ShipPair', () => {
 
   it('labels the tabs with the outcome after a pick', () => {
     render(<ShipPair round={round} pick={round.good} onPick={() => {}} />);
-    const tabs = screen.getAllByRole('tab');
+    expect(screen.queryAllByRole('tab')).toHaveLength(0);
+    const tabs = screen.getAllByRole('button', { name: /^[AB]: / });
     expect(tabs[round.good]).toHaveAccessibleName(/ships$/);
     expect(tabs[1 - round.good]).toHaveAccessibleName(/doesn.t ship$/);
   });
@@ -52,5 +53,14 @@ describe('ShipPair', () => {
     expect(container.querySelector('[data-cursor-point]')).toBeNull();
     const note = screen.getByText(new RegExp(round.notes[round.good][0].text));
     expect(note.closest('button')).toBeNull();
+  });
+});
+
+describe('ShipPair phone screen buttons', () => {
+  it('marks the screen in view with aria-current, not a fake tab', () => {
+    render(<ShipPair round={round} pick={null} onPick={() => {}} />);
+    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Show screen A' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('button', { name: 'Show screen B' })).not.toHaveAttribute('aria-current');
   });
 });

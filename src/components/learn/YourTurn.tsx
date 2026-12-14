@@ -39,6 +39,8 @@ export function YourTurn({ course, lesson }: { course: string; lesson: string })
   const reset = () => {
     setMoment('');
     setAnswers(data.questions.map(() => null));
+    // The outcome (and this button) unmounts; keep focus in the check.
+    document.getElementById(`${id}-m`)?.focus();
   };
 
   return (
@@ -91,7 +93,12 @@ export function YourTurn({ course, lesson }: { course: string; lesson: string })
         ))}
       </ul>
 
-      <div aria-live="polite" className="mt-loose">
+      {/* Screen readers hear the advice once, without the typed moment, so
+          typing after the outcome shows doesn't re-announce it each keystroke. */}
+      <p aria-live="polite" className="sr-only">
+        {outcome ? `${outcome.title('')} ${outcome.body}` : ''}
+      </p>
+      <div className="mt-loose">
         {outcome && (
           <div className="rounded-card border border-border-primary bg-background-primary p-default">
             <p className="font-semibold text-text-primary">{outcome.title(moment.trim())}</p>

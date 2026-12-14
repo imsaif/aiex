@@ -211,13 +211,13 @@ export function ShipPair({
 
   return (
     <div>
-      <div role="tablist" aria-label="Screens" className="mb-snug flex justify-center gap-tight md:hidden">
+      <div role="group" aria-label="Screens" className="mb-snug flex justify-center gap-tight md:hidden">
         {LETTERS.map((letter, i) => (
           <button
             key={letter}
             type="button"
-            role="tab"
-            aria-selected={inView === i}
+            aria-current={inView === i ? 'true' : undefined}
+            aria-label={revealed ? undefined : `Show screen ${letter}`}
             onClick={() => show(i as 0 | 1)}
             className={`rounded-pill border px-default py-tight text-sm font-semibold transition-colors duration-150 ease-out motion-reduce:transition-none ${
               inView === i

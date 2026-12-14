@@ -65,3 +65,11 @@ describe('LessonShipRound', () => {
     expect(screen.queryByRole('button', { name: /skip/i })).toBeNull();
   });
 });
+
+describe('LessonShipRound focus', () => {
+  it('moves focus to Try again after a pick', () => {
+    render(<LessonShipRound course="c" lesson="l" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Ship option A' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Try again' }));
+  });
+});

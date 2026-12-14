@@ -85,4 +85,23 @@ describe('YourTurn', () => {
     expect(screen.getAllByRole('button', { name: /^Yes/ })[0]).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getAllByRole('button', { name: /^No/ })[0]).toHaveAttribute('aria-pressed', 'false');
   });
+
+  it('puts focus back in the moment field after Check another', () => {
+    render(<YourTurn course="c" lesson="l" />);
+    answer(0, true);
+    answer(1, true);
+    fireEvent.click(screen.getByRole('button', { name: 'Check another' }));
+    expect(document.activeElement).toBe(screen.getByLabelText('What’s the moment?'));
+  });
+
+  it('keeps the typed moment out of what screen readers re-announce', () => {
+    const { container } = render(<YourTurn course="c" lesson="l" />);
+    answer(0, true);
+    answer(1, true);
+    fireEvent.change(screen.getByLabelText('What’s the moment?'), { target: { value: 'typing now' } });
+    const live = container.querySelector('[aria-live]') as HTMLElement;
+    expect(live.textContent).not.toContain('typing now');
+    expect(live.textContent).toContain('Use a button.');
+    expect(screen.getByText('Use a button for “typing now”.')).toBeInTheDocument();
+  });
 });

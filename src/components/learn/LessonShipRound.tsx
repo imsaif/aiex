@@ -15,7 +15,7 @@
  */
 
 import Link from 'next/link';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ShipPair } from '@/components/ship/ShipPair';
 import { trackAuditEvent } from '@/lib/audit/analytics';
 import { getLessonRound } from './lesson-rounds';
@@ -26,6 +26,13 @@ export function LessonShipRound({ course, lesson }: { course: string; lesson: st
   const [pick, setPick] = useState<0 | 1 | null>(null);
   const attempts = useRef(0);
   const section = useRef<HTMLElement>(null);
+  const tryRef = useRef<HTMLButtonElement>(null);
+
+  // The picked card becomes disabled, which would drop keyboard focus to the
+  // page; move it to Try again so the reader keeps their place.
+  useEffect(() => {
+    if (pick !== null) tryRef.current?.focus({ preventScroll: true });
+  }, [pick]);
 
   if (!round) return null;
 
@@ -80,6 +87,7 @@ export function LessonShipRound({ course, lesson }: { course: string; lesson: st
               The pattern: {round.pattern.name}
             </Link>
             <button
+              ref={tryRef}
               type="button"
               onClick={tryAgain}
               className="rounded-pill border border-border-primary px-default py-tight text-sm font-semibold text-text-secondary transition-colors duration-200 ease-out hover:border-text-primary hover:text-text-primary motion-reduce:transition-none"
