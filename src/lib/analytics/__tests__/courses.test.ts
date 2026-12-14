@@ -1,4 +1,4 @@
-import { buildCourseTable } from '../courses';
+import { buildCourseTable, countHomeRounds } from '../courses';
 
 const course = {
   slug: 'demo-course',
@@ -32,5 +32,45 @@ describe('buildCourseTable', () => {
   it('treats rows without an IP hash as separate readers', () => {
     const [t] = buildCourseTable([row(null, 'one'), row(null, 'one')], [course]);
     expect(t.readers).toBe(2);
+  });
+});
+
+const pickRow = (ipHash: string, correct: boolean, attempt: number, surface = 'lesson') => ({
+  ipHash,
+  properties: { surface, round: 'demo-course/one', course: 'demo-course', lesson: 'one', correct, attempt },
+});
+
+describe('lesson rounds in the course table', () => {
+  it('counts players and readers right first time', () => {
+    const [t] = buildCourseTable(
+      [row('a', 'one'), row('b', 'one')],
+      [course],
+      [pickRow('a', true, 1), pickRow('b', false, 1), pickRow('b', true, 2)],
+    );
+    expect(t).toMatchObject({ roundPlayers: 2, roundRightFirst: 1 });
+  });
+
+  it('ignores homepage picks', () => {
+    const [t] = buildCourseTable([row('a', 'one')], [course], [pickRow('a', true, 1, 'home')]);
+    expect(t).toMatchObject({ roundPlayers: 0, roundRightFirst: 0 });
+  });
+
+  it('defaults to no players without picks', () => {
+    const [t] = buildCourseTable([row('a', 'one')], [course]);
+    expect(t.roundPlayers).toBe(0);
+  });
+});
+
+describe('countHomeRounds', () => {
+  it('counts homepage picks, skips and players', () => {
+    const r = (name: string, ipHash: string, surface = 'home') => ({ name, ipHash, properties: { surface } });
+    expect(
+      countHomeRounds([
+        r('ship_round_picked', 'a'),
+        r('ship_round_picked', 'a'),
+        r('ship_round_skipped', 'b'),
+        r('ship_round_picked', 'c', 'lesson'),
+      ]),
+    ).toEqual({ picks: 2, skips: 1, players: 2 });
   });
 });

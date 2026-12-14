@@ -20,7 +20,7 @@ import {
   withoutScannerEventsWhere,
 } from './growth';
 import { sendTimesSince } from './send-times';
-import { LESSON_DONE_EVENT, buildCourseTable, type CourseRow } from './courses';
+import { LESSON_DONE_EVENT, SHIP_PICK_EVENT, SHIP_SKIP_EVENT, buildCourseTable, countHomeRounds, type CourseRow } from './courses';
 import { guides } from '@/data/guides';
 import { getLessonLinks } from '@/lib/guides/lesson-urls';
 
@@ -60,6 +60,8 @@ export interface GrowthData {
   emailDevices: DeviceRow[];
   /** Lessons read to the end, per course, last 4 weeks. */
   courses: CourseRow[];
+  /** The homepage "which would you ship?" game, last 4 weeks. */
+  homeRounds: { picks: number; skips: number; players: number };
 }
 
 export async function getGrowthData(now = new Date()): Promise<GrowthData> {
@@ -67,7 +69,7 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
   const weekAgo = new Date(now.getTime() - 7 * DAY);
   const sentAt = await sendTimesSince(since);
 
-  const [joined, left, active, conversions, pageViews, firstView, lastDelivery, forms, formsActive, emailClicks, lessonsDone] = await Promise.all([
+  const [joined, left, active, conversions, pageViews, firstView, lastDelivery, forms, formsActive, emailClicks, lessonsDone, shipRounds] = await Promise.all([
     prisma.subscriber.count({ where: { subscribedAt: { gte: weekAgo } } }),
     prisma.subscriber.count({ where: { unsubscribedAt: { gte: weekAgo } } }),
     prisma.subscriber.count({ where: { active: true } }),
@@ -93,6 +95,10 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
     prisma.uiEvent.findMany({
       where: { ...realPeople, ...withoutScannerEventsWhere(sentAt), createdAt: { gte: since }, name: LESSON_DONE_EVENT },
       select: { properties: true, ipHash: true },
+    }),
+    prisma.uiEvent.findMany({
+      where: { ...realPeople, ...withoutScannerEventsWhere(sentAt), createdAt: { gte: since }, name: { in: [SHIP_PICK_EVENT, SHIP_SKIP_EVENT] } },
+      select: { name: true, properties: true, ipHash: true },
     }),
   ]);
 
@@ -136,7 +142,9 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
         title: g.title,
         lessons: getLessonLinks(g).map((l) => ({ slug: l.url.split('/').pop() ?? '', title: l.title })),
       })),
+      shipRounds.filter((r) => r.name === SHIP_PICK_EVENT),
     ),
+    homeRounds: countHomeRounds(shipRounds),
     byForm: buildFormTable(
       forms.map((f) => ({ source: f.source, count: f._count })),
       formsActive.map((f) => ({ source: f.source, count: f._count })),
