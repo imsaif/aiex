@@ -99,7 +99,7 @@ const Navbar = ({
         }
       >
         <div className="flex items-center justify-between">
-          <Link prefetch={false} href="/" className="flex items-center gap-2 text-text-primary">
+          <Link prefetch={false} href="/" aria-label="aiux home" title="Home" className="group flex items-center gap-2 rounded-pill text-text-primary transition-opacity duration-150 ease-out hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-2 motion-reduce:transition-none">
             <span className="flex items-center justify-center w-8 h-8 bg-accent-subtle rounded-full">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

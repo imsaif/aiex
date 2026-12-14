@@ -49,7 +49,9 @@ export function HomeSections({ onStart, headlines = [] }: { onStart: () => void;
       <CanvasCursors />
 
       <div className="relative mx-auto flex max-w-6xl flex-col gap-16 px-4 py-16 sm:px-6 md:gap-32 md:py-24">
-        <ShipRound />
+        <div id="which-would-you-ship" className="scroll-mt-24">
+          <ShipRound />
+        </div>
 
         <section
           data-cursor-stop

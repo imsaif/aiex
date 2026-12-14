@@ -2,6 +2,12 @@
 @import "../styles/guide-content.css";
 @config "../../tailwind.config.mjs";
 
+/* Large screens with a short window (a 1366x768 or 1440x900 laptop once the
+   browser bar is counted). The homepage hero tightens here so the section
+   below peeks into view instead of the hero filling the window exactly
+   (2026-12-14: a recorded visitor never scrolled past it). */
+@custom-variant short (@media (min-width: 80rem) and (max-height: 860px));
+
 html {
   scroll-behavior: smooth;
   /* Smooth scrolling for Safari */
@@ -19,6 +25,15 @@ body {
   padding: 0;
   margin: 0;
   scroll-behavior: smooth;
+}
+
+/* In-page links (the homepage "try a round" link) jump instead of gliding
+   for readers who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
 }
 
 :root {

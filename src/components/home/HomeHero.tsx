@@ -318,25 +318,34 @@ export function HomeHero({
   return (
     <div className="relative" data-cursor-hero>
       <HeroSketches />
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-roomy pt-default text-center sm:px-6 md:pt-12 xl:pb-24 xl:pt-12">
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-roomy pt-default text-center sm:px-6 md:pt-12 xl:pb-24 xl:pt-12 short:pb-roomy short:pt-loose">
         <p className="mb-loose inline-flex items-center gap-snug text-base font-medium text-text-secondary before:h-px before:w-8 before:bg-border-primary before:content-[''] after:h-px after:w-8 after:bg-border-primary after:content-['']">
           Stop shipping slop
         </p>
         <h1
-          className="text-5xl font-black leading-[0.98] tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+          className="text-5xl font-black leading-[0.98] tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.25rem] short:text-7xl"
           style={{ color: "var(--text-hero)" }}
         >
           {/* The face leaves a wide gap between I and U at this weight; close it. */}
           AI<span style={{ marginLeft: "-0.06em" }}>UX</span> skills <br className="hidden sm:block" />
           for your AI tool
         </h1>
-        <p className="mt-loose max-w-2xl text-lg text-text-secondary text-balance md:mt-roomy md:text-xl xl:mt-10">
+        <p className="mt-loose max-w-2xl text-lg text-text-secondary text-balance md:mt-roomy md:text-xl xl:mt-10 short:mt-loose">
           {PATTERN_COUNT} AI design patterns that help {toolMark} build features
           people trust.
         </p>
-        <div className="mt-roomy flex w-full max-w-xl flex-col items-center xl:mt-12">
+        <div className="mt-roomy flex w-full max-w-xl flex-col items-center xl:mt-12 short:mt-roomy">
           {cta}
         </div>
+        {/* A reason to scroll, on every screen size: on a short laptop window
+            the hero can fill the view with nothing below it showing. */}
+        <a
+          href="#which-would-you-ship"
+          className="group mt-default inline-flex items-center gap-tight rounded-pill px-snug py-tight text-base text-text-secondary transition-colors duration-150 ease-out hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary motion-reduce:transition-none"
+        >
+          Or try a 30-second round first
+          <span aria-hidden="true" className="transition-transform duration-150 ease-out group-hover:translate-y-0.5 motion-reduce:transition-none">↓</span>
+        </a>
       </div>
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {logos}
