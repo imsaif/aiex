@@ -249,6 +249,47 @@ export default async function GrowthPage() {
         )}
       </Card>
 
+      <Card className="mb-default">
+        <div className="flex flex-wrap items-baseline justify-between gap-tight">
+          <h2 className="text-lg font-bold text-text-primary">Course completions</h2>
+          <p className="text-sm text-text-secondary">Lessons read to the end · last 4 weeks · one reader per network</p>
+        </div>
+        {d.courses.length === 0 ? (
+          <p className="mt-default text-text-secondary">Nobody has finished a lesson in the last 4 weeks.</p>
+        ) : (
+          <div className="mt-default overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border-primary text-left text-xs uppercase tracking-wide text-text-secondary">
+                  <th className="py-tight font-semibold">Course</th>
+                  <th className="py-tight text-right font-semibold">Readers</th>
+                  <th className="py-tight text-right font-semibold">Lessons finished</th>
+                  <th className="py-tight text-right font-semibold">Finished the course</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.courses.map((c) => (
+                  <tr key={c.slug} className="border-b border-border-primary align-top last:border-0">
+                    <td className="py-snug">
+                      <span className="font-semibold text-text-primary">{c.title}</span>
+                      <span className="text-text-secondary"> · {c.lessonCount} lessons</span>
+                      <span className="mt-1 block text-text-secondary">
+                        Readers per lesson: {c.byLesson.map((l) => l.readers).join(' → ')}
+                      </span>
+                    </td>
+                    <td className="py-snug text-right text-text-primary">{fmt(c.readers)}</td>
+                    <td className="py-snug text-right text-text-primary">
+                      {fmt(c.lessonsFinished)}
+                    </td>
+                    <td className="py-snug text-right font-bold text-text-primary">{fmt(c.finishedCourse)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
+
       <div className="grid grid-cols-1 gap-default lg:grid-cols-2">
         <Card>
           <h2 className="text-lg font-bold text-text-primary">Page views per week</h2>

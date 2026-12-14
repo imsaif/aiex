@@ -20,6 +20,9 @@ import {
   withoutScannerEventsWhere,
 } from './growth';
 import { sendTimesSince } from './send-times';
+import { LESSON_DONE_EVENT, buildCourseTable, type CourseRow } from './courses';
+import { guides } from '@/data/guides';
+import { getLessonLinks } from '@/lib/guides/lesson-urls';
 
 const DAY = 86_400_000;
 const WINDOW_DAYS = 28;
@@ -55,6 +58,8 @@ export interface GrowthData {
   byForm: FormRow[];
   /** Newsletter readers by device, from clicks in the last 4 weeks. */
   emailDevices: DeviceRow[];
+  /** Lessons read to the end, per course, last 4 weeks. */
+  courses: CourseRow[];
 }
 
 export async function getGrowthData(now = new Date()): Promise<GrowthData> {
@@ -62,7 +67,7 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
   const weekAgo = new Date(now.getTime() - 7 * DAY);
   const sentAt = await sendTimesSince(since);
 
-  const [joined, left, active, conversions, pageViews, firstView, lastDelivery, forms, formsActive, emailClicks] = await Promise.all([
+  const [joined, left, active, conversions, pageViews, firstView, lastDelivery, forms, formsActive, emailClicks, lessonsDone] = await Promise.all([
     prisma.subscriber.count({ where: { subscribedAt: { gte: weekAgo } } }),
     prisma.subscriber.count({ where: { unsubscribedAt: { gte: weekAgo } } }),
     prisma.subscriber.count({ where: { active: true } }),
@@ -85,6 +90,10 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
     prisma.subscriber.groupBy({ by: ['source'], where: { subscribedAt: { gte: since } }, _count: true }),
     prisma.subscriber.groupBy({ by: ['source'], where: { subscribedAt: { gte: since }, active: true }, _count: true }),
     prisma.uiEvent.findMany({ where: { name: 'email_clicked', createdAt: { gte: since } }, select: { name: true, properties: true } }),
+    prisma.uiEvent.findMany({
+      where: { ...realPeople, ...withoutScannerEventsWhere(sentAt), createdAt: { gte: since }, name: LESSON_DONE_EVENT },
+      select: { properties: true, ipHash: true },
+    }),
   ]);
 
   // Counted from page_viewed events, not speed readings: these carry a user
@@ -120,6 +129,14 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
     posts: buildPostTable(pageViews, signups).slice(0, 8),
     trackingSince: firstView?.createdAt ?? null,
     emailDevices: emailDeviceStats(emailClicks),
+    courses: buildCourseTable(
+      lessonsDone,
+      guides.map((g) => ({
+        slug: g.slug,
+        title: g.title,
+        lessons: getLessonLinks(g).map((l) => ({ slug: l.url.split('/').pop() ?? '', title: l.title })),
+      })),
+    ),
     byForm: buildFormTable(
       forms.map((f) => ({ source: f.source, count: f._count })),
       formsActive.map((f) => ({ source: f.source, count: f._count })),
