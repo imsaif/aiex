@@ -127,7 +127,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
       'You can see at a glance which line is the clinic’s advice.',
       'You cannot tell your question from its answer without reading every line.',
     ],
-    notes: [[{ text: 'The clinic’s answer', x: '30%', y: '68%' }], [{ text: 'Who said this?', x: '50%', y: '44%' }]],
+    notes: [[{ text: 'The clinic’s answer', x: '6%', y: '45%' }], [{ text: 'Who said this?', x: '50%', y: '44%' }]],
     good: 0,
     pattern: { slug: 'trust-calibration', name: 'Trust Calibration' },
   },
@@ -170,7 +170,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     topic: 'Getting started',
     setup: 'You open a new meal planner for the first time.',
     screens: [
-      <Frame key="a" product="Meal planner" input="Ask about meals">
+      <Frame key="a" product="Meals" input="Ask about meals">
         <AiBubble>I plan meals around what you have and what you like.</AiBubble>
         <span className="mt-auto flex flex-wrap gap-tight text-sm">
           <Chip>Plan 5 dinners</Chip>
@@ -178,7 +178,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
           <Chip>Quick lunches</Chip>
         </span>
       </Frame>,
-      <Frame key="b" product="Meal planner" input="Ask about meals">
+      <Frame key="b" product="Meals" input="Ask about meals">
         <AiBubble>I plan meals around what you have and what you like. Try:</AiBubble>
         <span className="flex flex-col gap-0.5 text-sm text-demo-muted">
           <span>Plan 5 dinners for a family of four on a budget</span>
@@ -200,7 +200,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
       'Three easy ways in, one tap each.',
       'A wall of examples to read before you can start.',
     ],
-    notes: [[{ text: 'Tap to start', x: '20%', y: '70%' }], [{ text: 'Too much to read', x: '34%', y: '50%' }]],
+    notes: [[{ text: 'Tap to start', x: '20%', y: '44%' }], [{ text: 'Too much to read', x: '34%', y: '50%' }]],
     good: 0,
     pattern: { slug: 'guided-learning', name: 'Guided Learning' },
   },
@@ -230,7 +230,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
       'It uses something you said last week without telling you.',
       'You can see what it remembered and change it.',
     ],
-    notes: [[{ text: 'Why euros?', x: '40%', y: '62%' }], [{ text: 'You can see it', x: '24%', y: '26%' }]],
+    notes: [[{ text: 'Why euros?', x: '40%', y: '62%' }], [{ text: 'It shows what it remembers', x: '18%', y: '72%' }]],
     good: 1,
     pattern: { slug: 'selective-memory', name: 'Selective Memory' },
   },
@@ -240,13 +240,13 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     topic: 'When it fails',
     setup: 'You typed a message to the shop’s assistant, and the connection dropped.',
     screens: [
-      <Frame key="a" product="Shop · Help" input={DELIVERY} inputEnd={<Chip solid>Send</Chip>}>
+      <Frame key="a" product="Shop" input={DELIVERY} inputEnd={<Chip solid>Send</Chip>}>
         <AiBubble>Hi, I can help with orders and deliveries.</AiBubble>
         <span className="self-end rounded-input border border-demo-border px-snug py-tight text-sm">
           Couldn’t send. <span className="font-semibold text-demo-brand-strong underline">Try again</span>
         </span>
       </Frame>,
-      <Frame key="b" product="Shop · Help" input="Message">
+      <Frame key="b" product="Shop" input="Message">
         <AiBubble>Hi, I can help with orders and deliveries.</AiBubble>
         <span className="mt-auto self-center rounded-pill bg-demo-text px-snug py-1 text-sm text-demo-surface">
           Something went wrong
@@ -261,7 +261,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
       'One tap sends it again, nothing lost.',
       'Your message is gone, so you type it all again.',
     ],
-    notes: [[{ text: 'Still in the box', x: '30%', y: '74%' }], [{ text: 'Your message is gone', x: '24%', y: '86%' }]],
+    notes: [[{ text: 'Still in the box', x: '30%', y: '52%' }], [{ text: 'Your message is gone', x: '24%', y: '86%' }]],
     good: 0,
     pattern: { slug: 'error-recovery', name: 'Error Recovery' },
   },
@@ -297,7 +297,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
       'Seven names read aloud, and you remember none of them.',
       'A short answer out loud, and the list where you can see it.',
     ],
-    notes: [[{ text: 'Seven names, nothing to see', x: '14%', y: '84%' }], [{ text: 'The list is on screen', x: '30%', y: '58%' }]],
+    notes: [[{ text: 'Seven names, nothing to see', x: '14%', y: '84%' }], [{ text: 'The list is on screen', x: '52%', y: '88%' }]],
     good: 1,
     pattern: { slug: 'multimodal-interaction', name: 'Multimodal Interaction' },
   },
@@ -330,7 +330,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
       'Anyone can tell who said what, whatever they can see.',
       'Without colour there is no telling who said what, and one line is hard to read at all.',
     ],
-    notes: [[{ text: 'Says who is speaking', x: '8%', y: '44%' }], [{ text: 'Colour only, hard to read', x: '24%', y: '30%' }]],
+    notes: [[{ text: 'Says who is speaking', x: '8%', y: '12%' }], [{ text: 'Colour only, hard to read', x: '10%', y: '62%' }]],
     good: 0,
     pattern: { slug: 'universal-access-patterns', name: 'Universal Access Patterns' },
   },
@@ -368,7 +368,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     topic: 'Before it acts',
     setup: 'You asked the assistant to send the March figures to Sarah.',
     screens: [
-      <Frame key="a" product="Mail assistant" input="Message">
+      <Frame key="a" product="Mail" input="Message">
         <UserBubble>Send the March figures to Sarah.</UserBubble>
         <span className="flex flex-col gap-tight rounded-input border border-demo-border p-snug text-sm">
           <span>
@@ -381,7 +381,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
           </span>
         </span>
       </Frame>,
-      <Frame key="b" product="Mail assistant" input="Message">
+      <Frame key="b" product="Mail" input="Message">
         <UserBubble>Send the March figures to Sarah.</UserBubble>
         <AiBubble>Done! Email sent to Sarah.</AiBubble>
       </Frame>,

@@ -190,7 +190,7 @@ export function ShipPair({
       <div
         ref={slider}
         data-testid="ship-slider"
-        className="-mx-4 flex snap-x snap-mandatory gap-default overflow-x-auto scroll-smooth px-4 pb-tight motion-reduce:scroll-auto sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-loose md:overflow-visible md:px-0 md:pb-0 lg:gap-roomy"
+        className="flex snap-x snap-mandatory gap-snug overflow-x-auto scroll-smooth pb-tight motion-reduce:scroll-auto md:grid md:grid-cols-2 md:gap-loose md:overflow-visible md:pb-0 lg:gap-roomy"
       >
         {round.screens.map((screen, i) => (
           <div
@@ -198,7 +198,7 @@ export function ShipPair({
             ref={(el) => {
               slides.current[i] = el;
             }}
-            className="w-full flex-none snap-start md:w-auto"
+            className="w-11/12 flex-none snap-start md:w-auto"
           >
             <Option
               letter={LETTERS[i]}
