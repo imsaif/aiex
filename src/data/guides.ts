@@ -11104,6 +11104,16 @@ Audience: Early-stage VCs in the design-tools space.`,
             ]
           },
           {
+            "type": "text",
+            "content": "Money deserves a limit of its own, set before anything runs, because an agent that works for an hour can spend for an hour. Devin puts the cap on every message the person sends, and says in advance what happens when the money runs out."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/designing-ai-agents/lesson-2/devin-usage-limit.webp",
+            "alt": "Devin's usage settings. A Message usage limit field reads 20 dollars, described as the maximum Devin can use per message you send. Beside it, On-demand usage shows 0 dollars used and 0 remaining, with the note: Sessions will pause when your included quota is exceeded.",
+            "label": "Devin (December 2026): a spending cap per message, and a plain promise of what happens at the limit. The run pauses; it does not quietly keep going."
+          },
+          {
             "type": "image",
             "src": "/images/examples/geminiresearchplan.mp4",
             "alt": "Gemini Deep Research showing a research plan, split into phases with goals and research tasks under each, before any research has started.",
