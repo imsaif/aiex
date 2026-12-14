@@ -5988,9 +5988,9 @@ export const guides: Guide[] = [
     excerpt:
       'A practical guide to building conversational UIs: 11 lessons covering chat interfaces, voice assistants, streaming responses, conversation context, error recovery, agentic AI patterns, and accessibility. Includes code examples in React and design patterns used by ChatGPT, Claude, Slack, and Siri.',
     tool: 'Conversational UI' as const,
-    // After building the interface, check its answers: the evals course is the
-    // follow-on. Added 2026-10-28 as a link only; nothing SEO-facing changed.
-    nextCourseSlug: 'ai-evals-for-designers',
+    // After the interface, the agents course; it then hands on to evals
+    // (2026-12-14). Links only; nothing SEO-facing changed.
+    nextCourseSlug: 'designing-ai-agents',
     useCase: 'Learning Path',
     skillLevel: 'Intermediate' as const,
     designDomain: 'UX Design',
@@ -10922,6 +10922,608 @@ Audience: Early-stage VCs in the design-tools space.`,
                 "source": "Claude changelog"
               }
             ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "designing-ai-agents-course",
+    "slug": "designing-ai-agents",
+    "nextCourseSlug": "ai-evals-for-designers",
+    "title": "Designing AI Agents",
+    "description": "An agent does not just answer. It acts for people: it files the receipt, edits the file, sends the email. That turns every screen around it into a question of permission, visibility and repair. This course follows one agent through its working life: how much it may do, the plan it shows, the work, the record it leaves, and the moment it gets stuck.",
+    "excerpt": "A 6-lesson course for designers and founders whose products take actions. Built on 13 AIUX patterns, with examples from Claude Code, Cursor, Gemini and ChatGPT deep research, Devin, Figma, Notion and Zapier.",
+    "tool": "AI Agents",
+    "useCase": "Learning Path",
+    "skillLevel": "Intermediate",
+    "designDomain": "Product Design",
+    "readTime": 28,
+    "author": "Design Team",
+    "publishedDate": "2026-12-14",
+    "lastUpdatedDate": "2026-12-14",
+    "status": "ready",
+    "thumbnail": "/images/og/og-pattern-default.png",
+    "tags": [
+      "ai-agents",
+      "agentic-ux",
+      "autonomy",
+      "human-in-the-loop",
+      "audit-trail",
+      "error-recovery",
+      "learning-path"
+    ],
+    "relatedPatterns": [
+      "autonomy-spectrum",
+      "intent-preview",
+      "agent-status-monitoring",
+      "action-audit-trail",
+      "escalation-pathways"
+    ],
+    "lessonCount": 6,
+    "content": "",
+    "lessons": [
+      {
+        "id": "lesson-1",
+        "title": "Decide How Much It May Do",
+        "duration": 5,
+        "order": 1,
+        "module": "agents-before",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "An agent is AI that does things, not just says things. The first design decision is how much it may do without asking."
+          },
+          {
+            "type": "text",
+            "content": "When an assistant answers a question badly, the person reads the answer and ignores it. When an agent files a receipt in the wrong folder, books the wrong room or emails the wrong client, the mistake has already happened by the time anyone reads about it.\n\nThat is the whole difference, and it moves the design work. With a chat assistant you design what the AI says. With an agent you design what it is allowed to do, what it shows before and after, and how people get out when it goes wrong. This course follows one agent through that life: before it acts, while it works, after it acts, and when it gets stuck."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Autonomy is a dial, set per action"
+          },
+          {
+            "type": "text",
+            "content": "\"Do you trust it?\" is the wrong question, because nobody trusts anything that broadly. People happily let an agent rename files and would never let it email their biggest client unread. So the setting belongs on each kind of action, not on the agent as a whole."
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/autonomy-spectrum/claude-code-autonomy.webp",
+            "alt": "Claude Code's permissions screen with four tabs, Allow, Ask, Deny and Workspace, and a list of rules under Allow such as running tests and committing code.",
+            "label": "Claude Code: permission is set per action, not per agent. Each rule sits under Allow, Ask or Deny."
+          },
+          {
+            "type": "text",
+            "content": "Cursor splits it by mode instead: in Ask mode the AI only answers, and in Agent mode it edits files. Both work, because in both the person can see which setting they are in before anything happens."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Four settings, and each must behave differently"
+          },
+          {
+            "type": "table",
+            "rows": [
+              {
+                "label": "Suggest",
+                "content": "The agent drafts, the person does it. A reply written for you to send yourself."
+              },
+              {
+                "label": "Propose and confirm",
+                "content": "The agent prepares the action and waits for a yes. The meeting is filled in, the invite is not sent."
+              },
+              {
+                "label": "Act and tell",
+                "content": "The agent does it, then says what it did, with undo right there. Twelve receipts filed, with a link to put them back."
+              },
+              {
+                "label": "Act alone",
+                "content": "The agent does it and writes it down, and nobody is told at the time. Only for actions that are cheap and easy to reverse."
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "A simple test for your own product: if two settings lead to the same screens, it is a fake choice. People notice, and stop believing any of the settings mean anything."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "How to pick the setting for an action"
+          },
+          {
+            "type": "list",
+            "items": [
+              "What a mistake costs. A mislabelled receipt is cheap. A wrong payment is not.",
+              "Whether it can be undone, and by whom. A renamed file comes back in one click. A sent email never does.",
+              "Who else sees it. Anything another person will receive in the user's name starts at Propose and confirm, whatever the other two answers are."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Start low, and let it earn the rest"
+          },
+          {
+            "type": "text",
+            "content": "New actions start at a low setting and move up on evidence. The evidence is how often the agent was right, not how often it was used. \"You approved 48 of its last 50 filings without changes\" is a reason to offer Act and tell. \"Used 300 times\" is not: a person can approve 300 things they never read."
+          },
+          {
+            "type": "callout",
+            "calloutType": "warning",
+            "title": "Autonomy creep",
+            "content": "Agents drift above what people agreed to. A new kind of action quietly inherits an old setting, or \"Always allow\" is the only button that makes the prompts stop. Every new kind of action starts at the lowest setting, and turning a setting down must be as easy to find as turning it up.",
+            "icon": "warning"
+          },
+          {
+            "type": "text",
+            "content": "Patterns behind this lesson: [Autonomy Spectrum](/patterns/autonomy-spectrum) and [Trust Calibration](/patterns/trust-calibration)."
+          },
+          {
+            "type": "completion",
+            "title": "You can set the dial",
+            "items": [
+              "Know why the setting belongs on each action",
+              "Know the four settings and what makes each one real",
+              "Know what earns an agent more freedom"
+            ],
+            "message": "Next: what to show before it runs."
+          }
+        ]
+      },
+      {
+        "id": "lesson-2",
+        "title": "Show the Plan Before It Runs",
+        "duration": 5,
+        "order": 2,
+        "module": "agents-before",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "A plan preview is only worth having if it is the plan that will run, and the person can change it."
+          },
+          {
+            "type": "text",
+            "content": "Before an agent does anything that matters, it should show what it understood and what it is about to do. Most products have something like this. Most of them are a confirmation dialog with a summary on top, and people learn to click straight through it within a week."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "What a useful plan shows"
+          },
+          {
+            "type": "list",
+            "items": [
+              "How it read the goal, in one sentence the person can disagree with",
+              "The assumptions it made. This is the part people correct most, so put it near the top",
+              "The steps, and what each one changes",
+              "The result in numbers: \"archives 40 threads\", not \"tidies your inbox\"",
+              "For long or paid runs, roughly how long it will take and what it will cost",
+              "The last step where stopping costs nothing"
+            ]
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/geminiresearchplan.mp4",
+            "alt": "Gemini Deep Research showing a research plan, split into phases with goals and research tasks under each, before any research has started.",
+            "label": "Gemini Deep Research writes its plan first. The person can change it before anything runs."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Let people edit the plan, not only approve it"
+          },
+          {
+            "type": "text",
+            "content": "If the only buttons are Approve and Cancel, everyone approves. Editing is what turns a preview into a conversation. Let people reword a step, delete one or add one, and run only what is left. Gemini's plan above works this way: the person changes the plan in plain words before any research starts."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Make saying no a real option"
+          },
+          {
+            "type": "text",
+            "content": "Approval only means something if refusing is easy. If cancelling throws the work away, people approve things they have doubts about rather than start again. Let them reject one step and keep the rest, and keep their edits if they come back later."
+          },
+          {
+            "type": "callout",
+            "calloutType": "warning",
+            "title": "The cosmetic preview",
+            "content": "A reassuring summary that does not match what actually runs is worse than no preview, because it teaches people to trust the wrong thing. The preview has to come from the same plan the agent carries out. If the agent changes course halfway, it says so and asks again.",
+            "icon": "warning"
+          },
+          {
+            "type": "text",
+            "content": "Patterns behind this lesson: [Intent Preview](/patterns/intent-preview), [Plan Summary](/patterns/plan-summary) and [Human-in-the-Loop](/patterns/human-in-the-loop)."
+          },
+          {
+            "type": "completion",
+            "title": "You can design the plan",
+            "items": [
+              "Know the six things a plan should show",
+              "Know why editing beats approving",
+              "Know how to spot a cosmetic preview"
+            ],
+            "message": "Next: what people see while it works."
+          }
+        ]
+      },
+      {
+        "id": "lesson-3",
+        "title": "Let People Watch Without Babysitting",
+        "duration": 4,
+        "order": 3,
+        "module": "agents-during",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "Good status lets people walk away and come back. Bad status keeps them watching."
+          },
+          {
+            "type": "text",
+            "content": "Once a person hands over a long task, they have a new worry: is it going well? There are two easy ways to get this wrong. Silence, so people keep checking. Or a stream of updates about every step, so people stop reading them."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Three levels of attention"
+          },
+          {
+            "type": "table",
+            "rows": [
+              {
+                "label": "Ambient",
+                "content": "Always there, never asks for anything. A badge or a quiet line: running, 3 of 8 done."
+              },
+              {
+                "label": "Glanceable",
+                "content": "A panel people open when they want to. The current step, what is finished, what comes next."
+              },
+              {
+                "label": "Interrupting",
+                "content": "A notification. Only when the agent needs a decision, or something has gone wrong."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/devindelegatingandchecking.mp4",
+            "alt": "Devin's workspace with the agent's list of steps on the left, each one ticked as it finishes, and its live browser and terminal on the right.",
+            "label": "Devin shows its steps as it works, with its screen beside them. People can look in. They do not have to."
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/openairesearchprogress.mp4",
+            "alt": "ChatGPT deep research showing a quiet feed of what it is searching for and what it has found so far, with Searching at the bottom.",
+            "label": "ChatGPT deep research: a calm feed of what it is checking, then the finished report."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Interruptions are a budget"
+          },
+          {
+            "type": "text",
+            "content": "Every interruption that turns out not to matter teaches people to ignore the next one, including the one that did matter. Interrupt for decisions and for failures. Progress belongs in the ambient and glanceable levels."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Design for coming back"
+          },
+          {
+            "type": "text",
+            "content": "Most people will not watch. They come back an hour later. Give them a short summary in this order: what needs them, what went wrong, what got done. Lead with what is waiting for them, not with a list of everything that went well."
+          },
+          {
+            "type": "callout",
+            "calloutType": "tip",
+            "title": "Always show a stop button",
+            "content": "A long run needs a visible way to stop it, at every moment. And when someone presses it, say what stopping leaves behind: which steps finished, which did not, and whether anything is half done.",
+            "icon": "lightbulb"
+          },
+          {
+            "type": "text",
+            "content": "Pattern behind this lesson: [Agent Status & Monitoring](/patterns/agent-status-monitoring)."
+          },
+          {
+            "type": "completion",
+            "title": "You can design the waiting",
+            "items": [
+              "Know the three levels of attention",
+              "Know what is worth an interruption",
+              "Know what to show someone coming back"
+            ],
+            "message": "Next: working on the same thing at the same time."
+          }
+        ]
+      },
+      {
+        "id": "lesson-4",
+        "title": "Share the Work Without Fighting Over It",
+        "duration": 4,
+        "order": 4,
+        "module": "agents-during",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "When a person and an agent work on the same thing, each part has one owner at a time, and the person always wins."
+          },
+          {
+            "type": "text",
+            "content": "More and more agents work inside the thing people are already working on: the document, the canvas, the spreadsheet. That is better than a separate chat window. It also means two editors on one piece of work, and people need to know who is doing what."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Rules for working side by side"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Show which part the agent is working on, while it works",
+              "A person's edit in that part wins at once. The agent never types over it",
+              "Hand control back clearly, in both directions: your turn, my turn",
+              "If both changed the same thing, show both versions. Never merge them quietly"
+            ]
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/figma-ai-design.mp4",
+            "alt": "Figma Make building a music player on a shared canvas, with the chat on the left and the cursors of three teammates, Robin, Amina and Maria, visible on the design.",
+            "label": "Figma Make works on the canvas the team is already using. Everyone's cursors stay visible while it builds."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Put the agent where the work is"
+          },
+          {
+            "type": "text",
+            "content": "An agent in a chat panel next to the work makes people copy and paste between two places. An agent inside the work can act on what the person has selected, and show the change where it happened."
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/notion-collaborative-ai.mp4",
+            "alt": "A Notion document with a list of tasks selected and the block menu open, showing Ask AI at the top alongside Delete, Duplicate and Turn into.",
+            "label": "Notion: select the text, and Ask AI sits in the same menu as Delete and Duplicate. The AI works on what you selected, in place."
+          },
+          {
+            "type": "callout",
+            "calloutType": "warning",
+            "title": "A chat panel is not the same thing",
+            "content": "Docking a chat window to the side of your product does not put the agent in the work. Two tests: can it act on what the person has selected, and can they see the change where it happened, not only in the chat?",
+            "icon": "warning"
+          },
+          {
+            "type": "text",
+            "content": "Patterns behind this lesson: [Mixed-Initiative Control](/patterns/mixed-initiative-control), [Workspace-Native Agents](/patterns/workspace-native-agents) and [Collaborative AI](/patterns/collaborative-ai)."
+          },
+          {
+            "type": "completion",
+            "title": "You can share the work",
+            "items": [
+              "Know the four rules for working side by side",
+              "Know why the person's edit always wins",
+              "Know the difference between in the work and next to it"
+            ],
+            "message": "Next: the record it leaves behind."
+          }
+        ]
+      },
+      {
+        "id": "lesson-5",
+        "title": "Leave a Record People Can Read and Undo",
+        "duration": 4,
+        "order": 5,
+        "module": "agents-after",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "A record of what the agent did only counts if a person can answer \"what did it change, and why?\" in seconds, and undo it from there."
+          },
+          {
+            "type": "text",
+            "content": "When an agent acts on its own, the record is the only place anyone can check its work. Most activity logs are written for the people who built the product. The person who owns the inbox needs something else."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "What each entry needs"
+          },
+          {
+            "type": "list",
+            "items": [
+              "What changed, in the person's words: \"Moved 12 receipts to Travel\"",
+              "Why: the request or rule that caused it",
+              "Which task it belonged to, and when",
+              "Whether it can be undone, with the undo right there"
+            ]
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/zaptrial2.mp4",
+            "alt": "Zapier's run history for a two-step automation, a new Gmail email creating a Google Sheets row, with each step marked successful and a panel showing the data that went in and came out.",
+            "label": "Zapier keeps every run, and for each step shows what went in and what came out."
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/githubactions.webp",
+            "alt": "A GitHub Actions run with every step listed, a status icon and a duration for each.",
+            "label": "GitHub Actions lists every step with its status and timing. Thorough, but it takes reading to answer \"what changed?\""
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Group by task, not by time"
+          },
+          {
+            "type": "text",
+            "content": "A plain timeline mixes five tasks together. Group entries under the goal they served, so \"undo everything from this morning's inbox clean-up\" is one action, not forty."
+          },
+          {
+            "type": "callout",
+            "calloutType": "warning",
+            "title": "The write-only log",
+            "content": "A log nobody can search or filter is there for show. If a person cannot find what the agent did to one client's file in under a minute, it is not doing the job.",
+            "icon": "warning"
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Show what it learned"
+          },
+          {
+            "type": "text",
+            "content": "If an agent changes how it behaves after a correction, people should be able to see what it took away, and change it. Keep one-time fixes separate from standing rules, so a correction for one client does not quietly become the rule for every client."
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/chatgpt-memory.mp4",
+            "alt": "A ChatGPT project page with a box for project files and a box for instructions reading Use this voice: informal and conversational.",
+            "label": "ChatGPT projects keep standing instructions in view on the project page, where the person can read and change them."
+          },
+          {
+            "type": "callout",
+            "calloutType": "warning",
+            "title": "Saying it remembers when it does not",
+            "content": "\"I'll remember that\" is a promise. Only say it when it is saved somewhere the person can find, read and delete.",
+            "icon": "warning"
+          },
+          {
+            "type": "text",
+            "content": "Patterns behind this lesson: [Action Audit Trail](/patterns/action-audit-trail), [Agent Reflection & Learning](/patterns/agent-reflection-learning) and [Selective Memory](/patterns/selective-memory)."
+          },
+          {
+            "type": "completion",
+            "title": "You can design the record",
+            "items": [
+              "Know the four things every entry needs",
+              "Know why entries group by task",
+              "Know how to show what the agent learned"
+            ],
+            "message": "Next: what happens when it gets stuck."
+          }
+        ]
+      },
+      {
+        "id": "lesson-6",
+        "title": "Stop and Ask Before the Point of No Return",
+        "duration": 6,
+        "order": 6,
+        "module": "agents-fail",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "An agent that knows when to stop is doing its job. It stops before the step that cannot be undone, and hands over everything it knows."
+          },
+          {
+            "type": "text",
+            "content": "Agents get stuck in three ways. The request is unclear. The next step is risky. Or something broke. Each needs a different way out, and all three need to be designed, not left to an error message."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Unclear: ask, with a suggestion"
+          },
+          {
+            "type": "text",
+            "content": "When the request could mean two things, the agent asks one question and offers its best guess. \"I'd archive these 40 threads older than a year. Go ahead?\" is easy to answer. \"What would you like me to do with these?\" hands the work back."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Risky: pause before the step, not after"
+          },
+          {
+            "type": "text",
+            "content": "Every task has a point after which it cannot be taken back: the send, the payment, the overwrite. That is where the agent stops, and says how much is about to change."
+          },
+          {
+            "type": "image",
+            "src": "/images/examples/notionaiscope.mp4",
+            "alt": "Notion's AI autofill for a Description column, with a Try on this view button, and a confirmation reading Fill Description for all pages in Tasks? This will replace all existing values, including manual edits.",
+            "label": "Notion offers to try on one view first, and warns before filling every page: this will replace existing values, including manual edits."
+          },
+          {
+            "type": "text",
+            "content": "Notice the two things Notion does. It offers a small version first, and its warning names the worst part, the manual edits, in plain words. That is the whole pattern in one screen."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Broken: give a way out"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Say what failed in the person's words, not the system's",
+              "Say what got done and what did not, so nothing is left half finished in secret",
+              "Offer a next step: try a different way, finish the part that worked, or pass it to a person",
+              "Make \"Try again\" try something different. Repeating the same failure is not a retry"
+            ]
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Handing over to a person"
+          },
+          {
+            "type": "text",
+            "content": "Sometimes the right exit is a human: a colleague, a manager, support. Pass on the state, not just the task: what was asked, what the agent tried, and where it stopped. A handoff that makes someone start from the beginning is not a handoff. And warn early. Handing someone the controls a second before it goes wrong is not help."
+          },
+          {
+            "type": "callout",
+            "calloutType": "tip",
+            "title": "Ask on stakes, not only on doubt",
+            "content": "Agents usually ask when they are unsure. They should also ask when they are sure but the stakes are high. A confident agent about to email 2,000 customers should still stop.",
+            "icon": "lightbulb"
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "The whole course on one page"
+          },
+          {
+            "type": "table",
+            "rows": [
+              {
+                "label": "Before it acts",
+                "content": "A setting per action. A plan the person can edit, with the result in numbers and the point of no return marked."
+              },
+              {
+                "label": "While it works",
+                "content": "Quiet status people can look into, interruptions only for decisions and failures, and a stop button at every moment."
+              },
+              {
+                "label": "Side by side",
+                "content": "One owner per part at a time. The person's edit always wins. The agent works inside the thing, not next to it."
+              },
+              {
+                "label": "After it acts",
+                "content": "A record grouped by task, in plain words, with undo. What it learned is visible and editable."
+              },
+              {
+                "label": "When it is stuck",
+                "content": "Ask with a suggestion. Stop before the point of no return. Fail with a way out, and hand over everything it knows."
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "Patterns behind this lesson: [Escalation Pathways](/patterns/escalation-pathways), [Graceful Handoff](/patterns/graceful-handoff) and [Error Recovery](/patterns/error-recovery)."
+          },
+          {
+            "type": "completion",
+            "title": "Course complete",
+            "items": [
+              "Know the three ways an agent gets stuck",
+              "Know where the point of no return goes",
+              "Know what a good handoff passes on"
+            ],
+            "message": "Course complete. Use the table above as a checklist on your next agent design."
           }
         ]
       }

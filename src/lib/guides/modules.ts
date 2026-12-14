@@ -25,6 +25,11 @@ export const MODULE_TITLES: Record<string, string> = {
   'evals-look': 'Look at Real Answers',
   'evals-sort': 'Sort and Set the Standard',
   'evals-automate': 'Automate and Fix',
+  // Designing AI Agents course, one module per stage of an agent's run.
+  'agents-before': 'Before It Acts',
+  'agents-during': 'While It Works',
+  'agents-after': 'After It Acts',
+  'agents-fail': 'When It Gets Stuck',
 };
 
 // Short per-module "what you'll learn" descriptions used on the overview page.
@@ -45,6 +50,10 @@ export const MODULE_DESCRIPTIONS: Record<string, string> = {
   'evals-look': 'Choose test examples and design the screen you review them on.',
   'evals-sort': 'Turn review notes into failure types and a yes or no rule.',
   'evals-automate': 'Check an AI reviewer against your labels, then measure a fix.',
+  'agents-before': 'How much it may do, and the plan it shows first.',
+  'agents-during': 'Status people can leave, and sharing the work with it.',
+  'agents-after': 'A record people can read, search and undo.',
+  'agents-fail': 'Asking, pausing before the point of no return, and handing over.',
 };
 
 /** Pretty title for a module key, with a fallback to capitalised raw key. */
