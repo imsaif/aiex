@@ -6017,125 +6017,76 @@ export const guides: Guide[] = [
       {
         id: 'lesson-1',
         title: 'What Is Conversational UI? (And What It Isn\'t)',
-        duration: 6,
+        duration: 3,
         order: 1,
         module: 'foundations',
         sections: [
           {
             type: 'intro',
-            content: 'A conversational UI is any interface where users shape outcomes through natural-language turns: typing, speaking, or gesturing back and forth with a system. Not every chat widget qualifies, and most product moments are better served by a button or command than by chat at all.',
+            content: 'A conversational UI is one where people get things done by talking or typing back and forth. Every word they type or read is effort between them and what they wanted, so chat is a cost, not the goal: use it only when people can’t say what they want with a click.',
             icon: 'info',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'Conversation is overhead, not value',
+            content: 'Four ways in, from least talk to most',
           },
           {
             type: 'text',
-            content: 'Before getting into how to build chat interfaces, here\'s a reframe worth keeping underneath every decision in this guide: conversation is overhead, not value. Every word a user types or reads is friction between their intent and the outcome they actually want. Chat is one tool, sometimes the right one, but never the goal.\n\nMost modern AI products are quietly moving away from chat-as-default. Vercel applies code suggestions with one click instead of a dialogue. GitHub Copilot offers slash commands like /fix and /explain. Google\'s Personal Intelligence works ambiently across Gmail and Photos without a chat surface at all. The lesson: the best AI experiences often eliminate the conversation entirely.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'The Conversational UI Spectrum',
-          },
-          {
-            type: 'text',
-            content: 'Conversational interfaces exist on a spectrum from scripted to free-form:\n\nScripted chatbots follow predefined flows - decision trees with buttons and quick replies. Think customer support bots that ask "What can I help you with?" and give you 4 options. These are reliable but rigid.\n\nAI-powered conversational UI accepts free-form natural language input. Users type or speak whatever they want, and the AI interprets intent. ChatGPT, Claude, and Google Gemini are examples. These are flexible but require careful error handling.\n\nHybrid interfaces combine both - free-form input with suggested prompts, buttons for common actions, and structured cards within the chat flow. This is where most modern AI products land, and it\'s the approach this guide focuses on.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Conversational UI vs Traditional UI - When to Use Which',
-          },
-          {
-            type: 'text',
-            content: 'Use conversational UI when:\n• The user\'s task is hard to express through forms and menus (e.g., "summarize this document focusing on the financial impact")\n• The interaction benefits from back-and-forth refinement (e.g., writing, brainstorming, debugging)\n• Users have varying levels of expertise and need different interaction depths\n• The system needs to ask clarifying questions before acting\n\nStick with traditional UI when:\n• The task has a fixed, predictable structure (e.g., filling out a shipping address)\n• Speed matters more than flexibility (e.g., toggling a setting)\n• The action space is small and well-defined (e.g., sorting a list)',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'The Intent-Clarity Spectrum',
-          },
-          {
-            type: 'text',
-            content: 'When intent is clear, conversation gets in the way. When intent is ambiguous, conversation is essential. This spectrum maps the four interaction models you should reach for, from least to most conversational. Reach for chat last, not first. Most product moments live on the left side of this spectrum.',
+            content: 'When people know exactly what they want, conversation gets in the way. When they don’t, it’s the whole point. Reach for chat last.',
           },
           {
             type: 'table',
             rows: [
               {
-                label: 'One-click actions',
-                content: 'Clear intent, single action. Vercel\'s "Apply" button on AI code suggestions is the canonical example: the user\'s intent is "fix this", there\'s nothing to discuss.',
+                label: 'One click',
+                content: 'They know what they want and there’s one way to do it. An Apply button on a suggested fix: nothing to discuss.',
               },
               {
-                label: 'Structured commands',
-                content: 'Clear intent, variable parameters. GitHub Copilot\'s /fix, /explain, /test. The user names the operation; the AI executes within scope.',
+                label: 'Command',
+                content: 'They know the job, the details vary. GitHub Copilot’s /fix or /explain: they name it, the AI does it.',
               },
               {
-                label: 'Guided prompts',
-                content: 'Clear intent, complex execution. Wizard-style flows where AI walks the user through structured choices. Better than open chat when there\'s a known shape to the work.',
+                label: 'Guided steps',
+                content: 'The job has a known shape but several choices. Walk them through it instead of handing them an empty box.',
               },
               {
                 label: 'Open chat',
-                content: 'Ambiguous or exploratory intent: brainstorming, writing, debugging, learning. This is where conversational UI genuinely earns its place.',
+                content: 'They’re exploring: writing, planning, working out a problem. This is where chat earns its place.',
               },
             ],
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'Should this even be conversational?',
-          },
-          {
-            type: 'text',
-            content: 'Five questions to ask before defaulting to chat. If three or more answers point away from chat, design something else.',
+            content: 'Three questions before you build a chat',
           },
           {
             type: 'table',
             rows: [
               {
-                label: 'Can intent be inferred from context?',
-                content: 'If the AI already knows what the user is trying to do, asking is overhead.',
+                label: 'Can we tell what they want without asking?',
+                content: 'If the page already tells you, asking is wasted effort. Read the context instead of making them type it.',
               },
               {
-                label: 'Is this a repeated or one-time interaction?',
-                content: 'Repeated interactions reward shortcuts; one-offs can tolerate dialogue.',
+                label: 'Will they do this again and again?',
+                content: 'Repeated jobs deserve a shortcut. One-offs can bear a short conversation.',
               },
               {
-                label: 'Must users understand the AI\'s reasoning?',
-                content: 'If yes, surface explanation. If no, deliver the outcome.',
-              },
-              {
-                label: 'How high are the stakes of failure?',
-                content: 'High stakes call for reversible actions or explicit confirmation, not silent assumptions.',
-              },
-              {
-                label: 'Is the context already available to the AI?',
-                content: 'If you\'re asking the user to type information the AI could read from the surrounding app, you\'ve designed the wrong interface.',
+                label: 'Is it costly if it goes wrong?',
+                content: 'Then show what will happen and let them confirm, rather than acting on a guess.',
               },
             ],
           },
           {
-            type: 'heading',
-            level: 'h3',
-            content: 'Text vs Voice vs Multimodal',
-          },
-          {
             type: 'text',
-            content: 'Text interfaces (ChatGPT, Claude, Slack AI) are best when:\n• Users need to input complex, specific requests\n• The output includes code, tables, or formatted content\n• Users want to review and edit the conversation\n\nVoice interfaces (Siri, Alexa, Gemini Voice) work best when:\n• Users\' hands or eyes are occupied (driving, cooking)\n• The interaction is quick and action-oriented ("set a timer")\n• The user is on a mobile device in a casual context\n\nMultimodal (Gemini, GPT-4V) combine text, voice, images, and structured UI - this is where the industry is heading. Design for one modality first, then expand.',
+            content: 'Most products land in between: a box to type in, with suggested prompts, buttons for the common jobs and cards inside the replies. That mix is what this course builds.',
           },
           {
             type: 'callout',
             calloutType: 'warning',
-            title: 'Three patterns that quietly ruin conversational UX',
-            content: 'The accordion effect: users iterate prompts repeatedly to coax the right output, each cycle adding cognitive cost without proportional value.\n\nThe articulation barrier: the gap between what users want and the language they need to ask for it. Suggested prompts and structured commands exist to bridge this gap.\n\nThe context-switching tax: moving from app to chat and back drops productivity by up to 40% and takes around 23 minutes to refocus. Embedded AI beats destination AI almost every time.',
-          },
-          {
-            type: 'callout',
-            calloutType: 'tip',
-            content: 'Don\'t start by choosing a technology - start by understanding what your users need to accomplish and how they naturally describe those tasks. Watch 5 users try to use your product and note what they type or say. That tells you whether conversational UI is the right pattern.',
+            title: 'Signs chat is doing a button’s job',
+            content: 'People rewording the same request again and again to get what they want. People who can’t find the words for what they need. People leaving your page for a chat elsewhere and losing their place.',
           },
           {
             type: 'further-reading',
@@ -6154,115 +6105,63 @@ export const guides: Guide[] = [
       {
         id: 'lesson-2',
         title: 'Anatomy of a Chat Interface',
-        duration: 7,
+        duration: 3,
         order: 2,
         module: 'foundations',
         sections: [
           {
             type: 'intro',
-            content: 'A chat interface is six stacked components: message area, input bar, suggested prompts, status indicators, header, and a disclosure surface for sources and context. The first five are the shell every team builds. The sixth is where most AI products quietly fail.',
+            content: 'Every chat screen has the same six parts. Five are the shell everyone builds. The sixth, saying what the assistant is and what it can see, is the one most products skip, and the first message is where it starts.',
             icon: 'layout',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'The Core Components',
-          },
-          {
-            type: 'text',
-            content: 'A chat interface has six essential components. The first five are the chat shell most teams already build; the sixth, the disclosure surface, is where most products quietly fail.',
+            content: 'The six parts',
           },
           {
             type: 'table',
             rows: [
+              { label: 'Messages', content: 'The conversation: theirs on the right, the assistant’s on the left.' },
+              { label: 'Input bar', content: 'Where they type, with send and, if needed, attach or voice.' },
+              { label: 'Suggested prompts', content: 'Tappable starters when it’s empty, follow-ups after a reply.' },
+              { label: 'Status', content: 'Dots, streaming text or named steps that show it’s working.' },
+              { label: 'Header', content: 'Name, conversation title, new chat and history.' },
               {
-                label: 'Message area',
-                content: 'The scrollable container showing the conversation history. User messages align right, AI messages align left. Each message has a bubble, optional avatar, and timestamp.',
-              },
-              {
-                label: 'Input bar',
-                content: 'Where users type their message. Includes a text field, send button, and optionally: file upload, voice input toggle, and character count.',
-              },
-              {
-                label: 'Suggested prompts',
-                content: 'Clickable chips or buttons showing example queries. These appear in the empty state (to help users start) and after AI responses (as follow-up suggestions).',
-              },
-              {
-                label: 'Status indicators',
-                content: 'Typing dots, "thinking" spinners, or streaming text that show the AI is processing. Critical for perceived responsiveness.',
-              },
-              {
-                label: 'Header / toolbar',
-                content: 'Shows the AI\'s name/avatar, conversation title, and actions (new chat, settings, history).',
-              },
-              {
-                label: 'Disclosure surface',
-                content: 'The always-visible signals that tell the user what the AI is, what it can see right now, and what it\'s authorized to do. Identity badge in the header, context indicators in the input bar, and an audit trail under each AI action. Without this surface, users feel surveilled rather than helped, and the product gets pulled.',
+                label: 'What it can see',
+                content: 'Who this is, what it’s reading right now and what it’s allowed to do. Without it, help feels like being watched.',
               },
             ],
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'Message Bubble Design',
+            content: 'The first message has three jobs',
           },
           {
             type: 'text',
-            content: 'Message bubbles are the visual backbone of your chat UI. Key decisions:\n\nAlignment: User messages right-aligned, AI messages left-aligned. This is a universal convention - don\'t break it.\n\nColor: User messages get the primary/accent color (filled). AI messages get a neutral background (white/gray or surface color). This creates instant visual scanning.\n\nWidth: Messages should have a max-width (60-75% of container). Full-width messages are hard to read. On mobile, allow up to 85%.\n\nRich content: AI responses often include code blocks, tables, lists, images, and buttons. Design these as first-class elements within the bubble - not as plain text dumped into a container.\n\nSpacing: 8-12px between messages from the same sender, 16-20px between sender changes. This creates natural visual grouping.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'The Empty State',
-          },
-          {
-            type: 'text',
-            content: 'The empty state (first visit, no messages) is the most important screen in your conversational UI. Users who don\'t know what to type will leave.\n\nInclude:\n• A welcome message explaining what the AI can do (1-2 sentences, not a paragraph)\n• 3-4 suggested prompts relevant to common use cases\n• A subtle capability list or examples section\n\nReal-world examples:\n• ChatGPT shows "How can I help you?" with prompt suggestions organized by capability\n• Claude shows a clean input with suggested starters\n• Perplexity shows trending topics and example queries',
-          },
-          {
-            type: 'callout',
-            calloutType: 'warning',
-            content: 'Don\'t overload the empty state with features, tutorials, or marketing. Users came to chat - get them typing within 3 seconds of landing on the page.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Designing the First Message',
-          },
-          {
-            type: 'text',
-            content: 'The empty state is the container. The first message is the thing inside it people actually read, and it is where most chat products waste their only chance to explain themselves. "Hi! I\'m an AI assistant. How can I help you today?" is the default, and it tells the user nothing they did not already know.\n\nA first message has three jobs, and it should do all three inside two sentences.',
+            content: '“Hi! How can I help you today?” tells people nothing they didn’t know. Do all three of these in two sentences.',
           },
           {
             type: 'table',
             rows: [
               {
                 label: 'Say what this one is for',
-                content: 'Not "I am an AI assistant" but what this particular assistant does that a general one does not. "I can answer questions about your account, billing and orders" beats "How can I help?" because it draws the boundary the user is about to test anyway.',
+                content: '“I can answer questions about your account, billing and orders” draws the line people are about to test anyway.',
               },
               {
-                label: 'Say what it can already see',
-                content: 'If the assistant can see the current page, an uploaded file, or the user\'s order history, say so in the first message. People who do not know what it can see either under-ask or feel watched. This is the disclosure surface doing its job at message one.',
+                label: 'Say what it can see',
+                content: 'The current page, an uploaded file, their orders. People who don’t know either ask too little or feel watched.',
               },
               {
-                label: 'Show one thing worth trying',
-                content: 'One concrete example beats a capability list. "Try: why was I charged twice in March" gets typed. "I can help with billing questions" gets ignored.',
+                label: 'Show one thing to try',
+                content: '“Try: why was I charged twice in March?” gets typed. A list of abilities gets skipped.',
               },
             ],
           },
           {
-            type: 'heading',
-            level: 'h3',
-            content: 'What to Say About Limits, and When',
-          },
-          {
             type: 'text',
-            content: 'Do not open with limitations. A first message that leads with what the assistant cannot do reads as a disclaimer, and gets skipped along with everything around it.\n\nName each limit at the moment it becomes relevant instead: when someone asks for something out of scope, when the assistant is about to act rather than answer, or when it is working from information that may be out of date. A limit stated at the point of use gets read. The same limit stated in the greeting does not.',
-          },
-          {
-            type: 'callout',
-            calloutType: 'warning',
-            content: 'The first message is not a welcome. Treat it as the assistant introducing its job, not greeting a guest. Warmth without information is the most common failure here, and it is why so many chat products feel identical in the first five seconds.',
+            content: 'Leave limits out of the greeting. Mention each one at the moment it matters: when someone asks for something out of scope, or when the assistant is about to act rather than answer.',
           },
           {
             type: 'further-reading',
@@ -6281,42 +6180,29 @@ export const guides: Guide[] = [
       {
         id: 'lesson-3',
         title: 'Building Message Bubbles in React',
-        duration: 4,
+        duration: 3,
         order: 3,
         module: 'building',
         sections: [
           {
             type: 'intro',
-            content: 'A message bubble in React is a styled div inside a scrollable list, rendered from a { role, content, timestamp } data shape. This lesson builds one from scratch with auto-scroll, avatars, and status states: the foundation under every chat UI.',
+            content: 'A message bubble has one job: make it obvious at a glance who said what. Get the side, colour and width right and people stop reading names. Get them wrong and every reply takes effort.',
             icon: 'code',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'Data Model',
+            content: 'Five decisions',
           },
           {
-            type: 'text',
-            content: 'Start with a clean message type:',
-          },
-          {
-            type: 'code',
-            language: 'typescript',
-            label: 'Message type definition',
-            code: 'interface Message {\n  id: string;\n  role: \'user\' | \'assistant\';\n  content: string;\n  timestamp: Date;\n  status?: \'sending\' | \'sent\' | \'error\';\n}',
-          },
-          {
-            type: 'text',
-            content: 'Keep the model simple. You can extend it later with attachments, metadata, or citations, but the core is: who said what, and when.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Message Component',
-          },
-          {
-            type: 'text',
-            content: 'Each message is a flex container with conditional alignment:',
+            type: 'table',
+            rows: [
+              { label: 'Side', content: 'Their messages on the right, the assistant’s on the left. Everyone expects it, so don’t break it.' },
+              { label: 'Colour', content: 'Theirs filled with your brand colour, the assistant’s on a quiet neutral. Scanning becomes instant.' },
+              { label: 'Width', content: 'About 75% of the column at most, up to 85% on a phone. Full-width text is hard to read.' },
+              { label: 'Spacing', content: '8 to 12px between messages from the same sender, 16 to 20px when the speaker changes.' },
+              { label: 'Rich replies', content: 'Tables, lists and buttons inside a reply are designed pieces, not plain text poured into a box.' },
+            ],
           },
           {
             type: 'code-preview',
@@ -6326,21 +6212,19 @@ export const guides: Guide[] = [
             code: 'function ChatMessage({ message }: { message: Message }) {\n  const isUser = message.role === \'user\';\n  \n  return (\n    <div className={`flex gap-2 ${isUser ? \'justify-end\' : \'justify-start\'}`}>\n      {!isUser && <Avatar role="assistant" />}\n      <div className={`max-w-[75%] rounded-2xl px-4 py-2 ${\n        isUser \n          ? \'bg-blue-500 text-white\' \n          : \'bg-gray-100 text-gray-900\'\n      }`}>\n        <div className="text-sm whitespace-pre-wrap">{message.content}</div>\n        <time className={`text-xs mt-1 block ${\n          isUser ? \'text-blue-200\' : \'text-gray-400\'\n        }`}>\n          {formatTime(message.timestamp)}\n        </time>\n      </div>\n      {isUser && <Avatar role="user" />}\n    </div>\n  );\n}',
           },
           {
-            type: 'list',
-            items: [
-              'max-w-[75%] prevents full-width blobs that are hard to read',
-              'rounded-2xl gives the modern bubble shape',
-              'whitespace-pre-wrap preserves AI formatting and line breaks',
-            ],
-          },
-          {
             type: 'heading',
             level: 'h3',
-            content: 'Auto-Scrolling',
+            content: 'Don’t pull people down mid-read',
           },
           {
             type: 'text',
-            content: 'Chat interfaces must auto-scroll to the latest message - but only when the user is already at the bottom. If they\'ve scrolled up to read history, don\'t yank them down.',
+            content: 'A new message should scroll into view only if the person is already at the bottom. If they’ve scrolled up to reread something, leave them there and show a small “New message” button instead. Test it on a phone, where scrolling keeps gliding after the finger lifts.',
+          },
+          {
+            type: 'code',
+            language: 'typescript',
+            label: 'Message type definition',
+            code: 'interface Message {\n  id: string;\n  role: \'user\' | \'assistant\';\n  content: string;\n  timestamp: Date;\n  status?: \'sending\' | \'sent\' | \'error\';\n}',
           },
           {
             type: 'code',
@@ -6348,51 +6232,42 @@ export const guides: Guide[] = [
             label: 'Smart auto-scroll hook',
             code: 'const messagesEndRef = useRef<HTMLDivElement>(null);\nconst containerRef = useRef<HTMLDivElement>(null);\n\nconst isNearBottom = () => {\n  const el = containerRef.current;\n  if (!el) return true;\n  return el.scrollHeight - el.scrollTop - el.clientHeight < 100;\n};\n\nuseEffect(() => {\n  if (isNearBottom()) {\n    messagesEndRef.current?.scrollIntoView({ behavior: \'smooth\' });\n  }\n}, [messages]);',
           },
-          {
-            type: 'text',
-            content: 'The < 100 threshold gives a small buffer - users scrolled up slightly still get auto-scroll.',
-          },
-          {
-            type: 'callout',
-            calloutType: 'tip',
-            content: 'Test auto-scroll on mobile especially. Touch scrolling has momentum - users may still be "scrolling" when a new message arrives. Use `behavior: \'smooth\'` to avoid jarring jumps.',
-          },
         ],
       },
       {
         id: 'lesson-4',
         title: 'Typing Indicators & Streaming Responses',
-        duration: 4,
+        duration: 3,
         order: 4,
         module: 'building',
         sections: [
           {
             type: 'intro',
-            content: 'Typing indicators and streaming responses solve the same problem: never make a user stare at a blank screen while the AI works. Indicators are right for waits under three seconds; streaming is the modern default everywhere else. This lesson covers both, with code.',
+            content: 'Never leave people staring at a blank space while the AI works. Show the answer as it arrives instead of a long spinner, and keep typing dots for short waits.',
             icon: 'loading',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'The Three Response Patterns',
+            content: 'Pick by how long the wait is',
           },
           {
             type: 'steps',
             steps: [
               {
                 number: 1,
-                title: 'Typing Indicator (Three Bouncing Dots)',
-                content: 'Use for short waits (< 3 seconds). Shows "the AI is thinking" without committing to a response format. This is what Slack and iMessage use. Build it with three small circles using animate-bounce with staggered delays.',
+                title: 'Typing dots',
+                content: 'For waits under about three seconds. Says “working on it” without promising anything else.',
               },
               {
                 number: 2,
-                title: 'Streaming Text',
-                content: 'The modern standard for AI chat. Tokens appear as they\'re generated, giving users something to read immediately. ChatGPT and Claude both use this. You consume a Server-Sent Events (SSE) stream and append tokens to the message.',
+                title: 'Streaming text',
+                content: 'The default for answers. Words appear as they’re written, so there’s something to read straight away.',
               },
               {
                 number: 3,
-                title: 'Status Phases',
-                content: 'For complex tasks, show distinct phases: "Searching..." then "Reading 3 documents..." then "Writing response..." This is what Perplexity and research-focused AIs use. Each phase reassures the user that progress is happening.',
+                title: 'Named steps',
+                content: 'For longer jobs, name each stage: “Searching…”, “Reading 3 documents…”, “Writing…”. Each one shows the progress is real.',
               },
             ],
           },
@@ -6406,21 +6281,11 @@ export const guides: Guide[] = [
           {
             type: 'heading',
             level: 'h3',
-            content: 'Implementing Streaming',
+            content: 'Show that more is coming',
           },
           {
             type: 'text',
-            content: 'Most AI APIs (OpenAI, Anthropic, Google) support streaming via Server-Sent Events. Here\'s the pattern:',
-          },
-          {
-            type: 'code',
-            language: 'tsx',
-            label: 'Stream response handler',
-            code: 'async function streamResponse(userMessage: string, onToken: (token: string) => void) {\n  const response = await fetch(\'/api/chat\', {\n    method: \'POST\',\n    body: JSON.stringify({ message: userMessage }),\n  });\n\n  const reader = response.body?.getReader();\n  const decoder = new TextDecoder();\n\n  while (reader) {\n    const { done, value } = await reader.read();\n    if (done) break;\n    const text = decoder.decode(value);\n    onToken(text);\n  }\n}',
-          },
-          {
-            type: 'text',
-            content: 'In your component, create a "streaming" message and append tokens to it:',
+            content: 'While an answer streams, end it with a blinking cursor. Without one, people take a pause mid-sentence for the end and start typing over it.',
           },
           {
             type: 'code-preview',
@@ -6430,13 +6295,15 @@ export const guides: Guide[] = [
             code: 'const [streamingContent, setStreamingContent] = useState(\'\');\n\nawait streamResponse(input, (token) => {\n  setStreamingContent(prev => prev + token);\n});\n\n// In JSX:\n<div className="text-sm">\n  {streamingContent}\n  {isStreaming && <span className="animate-pulse">▊</span>}\n</div>',
           },
           {
-            type: 'text',
-            content: 'The message bubble shows streamingContent with a blinking cursor at the end.',
-          },
-          {
             type: 'callout',
             calloutType: 'tip',
-            content: 'Add a subtle blinking cursor (▊) at the end of streaming text. It signals "more is coming" and prevents users from thinking the response is done mid-sentence.',
+            content: 'Let people stop a long answer. A Stop button beside the streaming reply is the way out when it has gone the wrong way.',
+          },
+          {
+            type: 'code',
+            language: 'tsx',
+            label: 'Stream response handler',
+            code: 'async function streamResponse(userMessage: string, onToken: (token: string) => void) {\n  const response = await fetch(\'/api/chat\', {\n    method: \'POST\',\n    body: JSON.stringify({ message: userMessage }),\n  });\n\n  const reader = response.body?.getReader();\n  const decoder = new TextDecoder();\n\n  while (reader) {\n    const { done, value } = await reader.read();\n    if (done) break;\n    const text = decoder.decode(value);\n    onToken(text);\n  }\n}',
           },
         ],
       },

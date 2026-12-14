@@ -6,4 +6,193 @@
 
 import type { YourTurnData } from './types';
 
-export const CONVERSATIONAL_UI_YOUR_TURNS: Record<string, YourTurnData> = {};
+const C = 'conversational-ui-guide';
+const P = {
+  cui: { slug: 'conversational-ui', name: 'Conversational UI' },
+  context: { slug: 'contextual-assistance', name: 'Contextual Assistance' },
+  preview: { slug: 'intent-preview', name: 'Intent Preview' },
+  status: { slug: 'agent-status-monitoring', name: 'Agent Status Monitoring' },
+};
+
+/** "Use a button for “x”." when there is a moment, "Use a button." when blank. */
+const about = (lead: string) => (m: string) => (m ? `${lead} for “${m}”.` : `${lead}.`);
+
+/** The first question answered No, or `fallback` when all are Yes. */
+const firstNo = (ids: string[], fallback: string) => (a: boolean[]) => {
+  const i = a.findIndex((x) => !x);
+  return i === -1 ? fallback : ids[i];
+};
+
+export const CONVERSATIONAL_UI_YOUR_TURNS: Record<string, YourTurnData> = {
+  'what-is-conversational-ui-and-what-it-isnt': {
+    id: `${C}/what-is-conversational-ui-and-what-it-isnt`,
+    prompt: 'What’s the moment?',
+    placeholder: 'Customer asks where their order is',
+    questions: [
+      'Can we tell what they want without asking?',
+      'Will they do this again and again?',
+      'Is it costly if it goes wrong?',
+    ],
+    outcomes: [
+      {
+        id: 'button',
+        title: about('Use a button'),
+        body: 'You already know what they want and they’ll do it often. One tap beats typing it every time. Keep chat for what the button can’t answer.',
+        pattern: P.cui,
+      },
+      {
+        id: 'button-confirm',
+        title: about('Use a button, with a check'),
+        body: 'One tap is right, but a mistake costs them. Show what will happen and let them confirm before it goes through.',
+        pattern: P.preview,
+      },
+      {
+        id: 'guided',
+        title: about('Use guided steps'),
+        body: 'You know the goal, but it’s not something they do often enough to learn. Walk them through a few choices instead of an empty box.',
+        pattern: P.cui,
+      },
+      {
+        id: 'chat',
+        title: about('Chat earns its place'),
+        body: 'They can’t name what they want in one tap, so the back-and-forth is the point. Start with suggested prompts so the box isn’t empty.',
+        pattern: P.cui,
+      },
+      {
+        id: 'chat-confirm',
+        title: about('Chat, with a check before it acts'),
+        body: 'Let them talk it through, but a wrong guess is costly. Before the assistant does anything, show what it’s about to do and let them approve it.',
+        pattern: P.preview,
+      },
+    ],
+    decide: ([clear, repeated, costly]) => {
+      if (!clear) return costly ? 'chat-confirm' : 'chat';
+      if (!repeated) return 'guided';
+      return costly ? 'button-confirm' : 'button';
+    },
+  },
+
+  'anatomy-of-a-chat-interface': {
+    id: `${C}/anatomy-of-a-chat-interface`,
+    prompt: 'What does your assistant say first?',
+    placeholder: 'Hi! How can I help you today?',
+    questions: [
+      'Does it say what this assistant is for?',
+      'Does it say what it can see, like the page or their account?',
+      'Does it show one thing worth trying?',
+    ],
+    outcomes: [
+      {
+        id: 'ready',
+        title: () => 'That first message does its job.',
+        body: 'It draws the line, says what it can see and gives people something to type. Check that limits come up only when they matter, not in the greeting.',
+        pattern: P.context,
+      },
+      {
+        id: 'purpose',
+        title: () => 'Start by saying what it’s for.',
+        body: 'Swap the greeting for its job: “I can answer questions about your account, billing and orders.” People test that line anyway, so draw it for them.',
+        pattern: P.context,
+      },
+      {
+        id: 'sight',
+        title: () => 'Say what it can see.',
+        body: 'Add one line: “I can see this page and your recent orders.” Without it, people either ask too little or feel watched.',
+        pattern: P.context,
+      },
+      {
+        id: 'example',
+        title: () => 'Add one thing to try.',
+        body: 'End with a real example in their words, like “Try: why was I charged twice in March?” One example gets typed; a list of abilities gets skipped.',
+        pattern: P.context,
+      },
+    ],
+    decide: firstNo(['purpose', 'sight', 'example'], 'ready'),
+  },
+
+  'building-message-bubbles-in-react': {
+    id: `${C}/building-message-bubbles-in-react`,
+    prompt: 'Which chat screen?',
+    placeholder: 'Support chat on the help page',
+    questions: [
+      'Can you tell who said what without reading a name?',
+      'Do replies stay under about three-quarters of the width?',
+      'If someone scrolls up to reread, does it leave them there?',
+    ],
+    outcomes: [
+      {
+        id: 'clear',
+        title: about('The bubbles work'),
+        body: 'Side, width and scrolling are right. Look next at long replies: tables and lists inside a reply should look designed, not pasted.',
+        pattern: P.cui,
+      },
+      {
+        id: 'who',
+        title: () => 'Make who said what obvious.',
+        body: 'Put their messages on the right in your brand colour and the assistant’s on the left on a quiet neutral. People should never need to read a name.',
+        pattern: P.cui,
+      },
+      {
+        id: 'width',
+        title: () => 'Narrow the replies.',
+        body: 'Cap bubbles at about 75% of the column, 85% on a phone. Full-width lines are tiring to read and blur who is speaking.',
+        pattern: P.cui,
+      },
+      {
+        id: 'scroll',
+        title: () => 'Stop pulling people down.',
+        body: 'Scroll to a new message only if they’re already at the bottom. Otherwise leave them reading and show a small “New message” button.',
+        pattern: P.cui,
+      },
+    ],
+    decide: firstNo(['who', 'width', 'scroll'], 'clear'),
+  },
+
+  'typing-indicators-and-streaming-responses': {
+    id: `${C}/typing-indicators-and-streaming-responses`,
+    prompt: 'Which answer makes people wait?',
+    placeholder: 'Summarising a long report',
+    questions: [
+      'Does it usually take more than about three seconds?',
+      'Does it work through stages, like searching then writing?',
+      'Can people stop it once it starts?',
+    ],
+    outcomes: [
+      {
+        id: 'dots',
+        title: about('Typing dots are enough'),
+        body: 'A short wait only needs a sign that it’s working. Three dots, then the answer.',
+        pattern: P.status,
+      },
+      {
+        id: 'stream',
+        title: about('Stream the answer'),
+        body: 'Show words as they’re written, with a blinking cursor at the end so a pause doesn’t look finished.',
+        pattern: P.status,
+      },
+      {
+        id: 'stream-stop',
+        title: about('Stream it, and add Stop'),
+        body: 'Show words as they arrive, and put a Stop button beside the reply. A long answer going the wrong way shouldn’t trap them.',
+        pattern: P.status,
+      },
+      {
+        id: 'stages',
+        title: about('Name each stage'),
+        body: 'Show “Searching…”, “Reading 3 documents…”, “Writing…” as it goes, then stream the answer. Each stage shows the progress is real.',
+        pattern: P.status,
+      },
+      {
+        id: 'stages-stop',
+        title: about('Name each stage, and add Stop'),
+        body: 'Show each stage as it happens, and let them stop it part way. A long job they can’t cancel feels like it took over.',
+        pattern: P.status,
+      },
+    ],
+    decide: ([slow, stages, canStop]) => {
+      if (!slow) return 'dots';
+      if (stages) return canStop ? 'stages' : 'stages-stop';
+      return canStop ? 'stream' : 'stream-stop';
+    },
+  },
+};

@@ -46,7 +46,7 @@ describe('Conversational UI lessons stay short', () => {
     [1, 400], [2, 400], [3, 400], [4, 400], [5, 400], [6, 400],
     [7, 400], [8, 400], [9, 400], [10, 400], [11, 550],
   ];
-  const ON = new Set<number>([]);
+  const ON = new Set<number>([1, 2, 3, 4]);
   for (const [n, max] of LIMITS) {
     (ON.has(n) ? it : it.skip)(`lesson ${n} is at most ${max} words`, () => {
       expect(essentials(n - 1)).toBeLessThanOrEqual(max);
