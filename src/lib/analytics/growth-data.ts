@@ -20,7 +20,7 @@ import {
   withoutScannerEventsWhere,
 } from './growth';
 import { sendTimesSince } from './send-times';
-import { LESSON_DONE_EVENT, SHIP_PICK_EVENT, SHIP_SKIP_EVENT, buildCourseTable, countHomeRounds, type CourseRow } from './courses';
+import { LESSON_DONE_EVENT, SHIP_PICK_EVENT, SHIP_SKIP_EVENT, YOUR_TURN_EVENT, buildCourseTable, countHomeRounds, type CourseRow } from './courses';
 import { guides } from '@/data/guides';
 import { getLessonLinks } from '@/lib/guides/lesson-urls';
 
@@ -69,7 +69,7 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
   const weekAgo = new Date(now.getTime() - 7 * DAY);
   const sentAt = await sendTimesSince(since);
 
-  const [joined, left, active, conversions, pageViews, firstView, lastDelivery, forms, formsActive, emailClicks, lessonsDone, shipRounds] = await Promise.all([
+  const [joined, left, active, conversions, pageViews, firstView, lastDelivery, forms, formsActive, emailClicks, lessonsDone, shipRounds, yourTurns] = await Promise.all([
     prisma.subscriber.count({ where: { subscribedAt: { gte: weekAgo } } }),
     prisma.subscriber.count({ where: { unsubscribedAt: { gte: weekAgo } } }),
     prisma.subscriber.count({ where: { active: true } }),
@@ -99,6 +99,10 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
     prisma.uiEvent.findMany({
       where: { ...realPeople, ...withoutScannerEventsWhere(sentAt), createdAt: { gte: since }, name: { in: [SHIP_PICK_EVENT, SHIP_SKIP_EVENT] } },
       select: { name: true, properties: true, ipHash: true },
+    }),
+    prisma.uiEvent.findMany({
+      where: { ...realPeople, ...withoutScannerEventsWhere(sentAt), createdAt: { gte: since }, name: YOUR_TURN_EVENT },
+      select: { properties: true, ipHash: true },
     }),
   ]);
 
@@ -143,6 +147,7 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
         lessons: getLessonLinks(g).map((l) => ({ slug: l.url.split('/').pop() ?? '', title: l.title })),
       })),
       shipRounds.filter((r) => r.name === SHIP_PICK_EVENT),
+      yourTurns,
     ),
     homeRounds: countHomeRounds(shipRounds),
     byForm: buildFormTable(

@@ -29,7 +29,11 @@ export interface CourseRow {
   roundPlayers: number;
   /** Of those, people whose first pick on a page view was right at least once. */
   roundRightFirst: number;
+  /** People who answered every question of a Your turn check in the course. */
+  yourTurnDone: number;
 }
+
+export const YOUR_TURN_EVENT = 'lesson_your_turn_completed';
 
 export const SHIP_PICK_EVENT = 'ship_round_picked';
 export const SHIP_SKIP_EVENT = 'ship_round_skipped';
@@ -43,7 +47,19 @@ export interface CourseInfo {
   lessons: Array<{ slug: string; title: string }>;
 }
 
-export function buildCourseTable(rows: LessonDoneRow[], courses: CourseInfo[], picks: ShipPickRow[] = []): CourseRow[] {
+export function buildCourseTable(
+  rows: LessonDoneRow[],
+  courses: CourseInfo[],
+  picks: ShipPickRow[] = [],
+  yourTurns: LessonDoneRow[] = [],
+): CourseRow[] {
+  const didYourTurn = new Map<string, Set<string>>();
+  yourTurns.forEach((r, i) => {
+    const p = (r.properties ?? {}) as { course?: unknown };
+    if (typeof p.course !== 'string') return;
+    didYourTurn.set(p.course, (didYourTurn.get(p.course) ?? new Set<string>()).add(r.ipHash ?? `yt-${i}`));
+  });
+
   // course -> readers who played, and readers right on a first attempt
   const players = new Map<string, Set<string>>();
   const rightFirst = new Map<string, Set<string>>();
@@ -96,6 +112,7 @@ export function buildCourseTable(rows: LessonDoneRow[], courses: CourseInfo[], p
       byLesson: c.lessons.map((l) => ({ slug: l.slug, title: l.title, readers: perLesson.get(l.slug) ?? 0 })),
       roundPlayers: players.get(slug)?.size ?? 0,
       roundRightFirst: rightFirst.get(slug)?.size ?? 0,
+      yourTurnDone: didYourTurn.get(slug)?.size ?? 0,
     });
   });
   return table.sort((a, b) => b.readers - a.readers || a.title.localeCompare(b.title));

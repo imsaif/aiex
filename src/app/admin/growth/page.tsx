@@ -266,6 +266,7 @@ export default async function GrowthPage() {
                   <th className="py-tight text-right font-semibold">Lessons finished</th>
                   <th className="py-tight text-right font-semibold">Finished the course</th>
                   <th className="py-tight text-right font-semibold">Played the round</th>
+                  <th className="py-tight text-right font-semibold">Did Your turn</th>
                 </tr>
               </thead>
               <tbody>
@@ -289,6 +290,7 @@ export default async function GrowthPage() {
                         <span className="block text-text-secondary">({fmt(c.roundRightFirst)} right first time)</span>
                       )}
                     </td>
+                    <td className="py-snug text-right text-text-primary">{fmt(c.yourTurnDone)}</td>
                   </tr>
                 ))}
               </tbody>

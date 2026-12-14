@@ -74,3 +74,16 @@ describe('countHomeRounds', () => {
     ).toEqual({ picks: 2, skips: 1, players: 2 });
   });
 });
+
+describe('Your turn in the course table', () => {
+  it('counts readers who did Your turn', () => {
+    const yt = (ipHash: string) => ({ ipHash, properties: { course: 'demo-course', lesson: 'one', outcome: 'x' } });
+    const [t] = buildCourseTable([row('a', 'one')], [course], [], [yt('a'), yt('a'), yt('b')]);
+    expect(t.yourTurnDone).toBe(2);
+  });
+
+  it('defaults to none', () => {
+    const [t] = buildCourseTable([row('a', 'one')], [course]);
+    expect(t.yourTurnDone).toBe(0);
+  });
+});
