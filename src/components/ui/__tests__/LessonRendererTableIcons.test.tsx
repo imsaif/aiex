@@ -42,4 +42,22 @@ describe('LessonRenderer table row icons', () => {
     );
     container.querySelectorAll('dt').forEach((dt) => expect(dt.querySelector('svg')).not.toBeNull());
   });
+
+  it('gives icon tables a narrower label column and matching line spacing', () => {
+    const { container } = render(
+      <LessonRenderer
+        sections={[
+          { type: 'table', rows: [{ label: 'One click', content: 'A.', icon: 'click' }] } as LessonSection,
+          { type: 'table', rows: [{ label: 'Plain', content: 'B.' }] } as LessonSection,
+        ]}
+      />,
+    );
+    const [withIcons, plain] = [...container.querySelectorAll('dl')].map((dl) => dl.querySelector('div')!);
+    expect(withIcons.className).toContain('md:grid-cols-[minmax(160px,1fr)_minmax(0,2fr)]');
+    expect(plain.className).toContain('md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]');
+    expect(container.querySelector('dt')!.className).toContain('leading-relaxed');
+    const [iconDt, plainDt] = [...container.querySelectorAll('dt')];
+    expect(iconDt.className).toContain('items-center');
+    expect(plainDt.className).not.toContain('items-center');
+  });
 });

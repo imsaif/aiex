@@ -714,9 +714,15 @@ const renderSection = (
           {section.rows.map((row, i) => (
             <div
               key={i}
-              className="grid grid-cols-1 md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]"
+              // Tables with icons get a narrower label column, so short
+              // labels don't float far from their descriptions.
+              className={`grid grid-cols-1 ${
+                section.rows.some((r) => r.icon)
+                  ? 'md:grid-cols-[minmax(160px,1fr)_minmax(0,2fr)]'
+                  : 'md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]'
+              }`}
             >
-              <dt className="flex items-start gap-tight bg-background-secondary px-5 py-4 font-semibold text-text-primary text-base border-b md:border-b-0 md:border-r border-border-primary">
+              <dt className={`flex ${row.icon ? 'items-center' : 'items-start'} gap-tight bg-background-secondary px-5 py-4 font-semibold leading-relaxed text-text-primary text-base border-b md:border-b-0 md:border-r border-border-primary`}>
                 {row.icon && (() => {
                   const Icon = TABLE_ICONS[row.icon];
                   return <Icon aria-hidden="true" className="h-6 w-6 flex-none text-text-secondary" />;
