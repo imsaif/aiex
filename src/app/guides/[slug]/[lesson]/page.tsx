@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getGuideBySlug } from '@/data/guides';
 import { LessonDoneMarker } from '@/components/learn/CourseProgress';
 import { LessonShipRound } from '@/components/learn/LessonShipRound';
+import { LessonRoundJump } from '@/components/learn/LessonRoundJump';
 import { getLessonRound } from '@/components/learn/lesson-rounds';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -347,7 +348,12 @@ export default async function LessonPage({ params }: LessonPageProps) {
                   everything else. That is exactly the bug it was written to
                   fix. */}
               <div className="mb-12">
-                <LessonRenderer sections={bodySections} />
+                <LessonRenderer
+                  sections={bodySections}
+                  afterIntro={
+                    getLessonRound(courseSlug, lessonSlug) ? <LessonRoundJump course={courseSlug} lesson={lessonSlug} /> : undefined
+                  }
+                />
               </div>
 
               {/* End of the lesson text: reaching it marks the lesson finished

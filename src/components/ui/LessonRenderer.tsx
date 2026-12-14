@@ -183,6 +183,8 @@ function renderBoldAndPatterns(
 
 interface LessonRendererProps {
   sections: LessonSection[];
+  /** Shown straight after the opening intro, when the lesson starts with one. */
+  afterIntro?: React.ReactNode;
 }
 
 // Restrained "outline" shell for the few blocks that are genuinely set apart
@@ -866,7 +868,7 @@ const renderSection = (
   }
 };
 
-export default function LessonRenderer({ sections }: LessonRendererProps) {
+export default function LessonRenderer({ sections, afterIntro }: LessonRendererProps) {
   const headingIds = buildHeadingIdMap(sections);
   // No wrapper rhythm — each section carries its own margins (a larger gap
   // before an h2, tighter within a group) so content visually groups under
@@ -879,9 +881,12 @@ export default function LessonRenderer({ sections }: LessonRendererProps) {
   // remembered to add the class.
   return (
     <div className="lesson-prose">
-      {sections.map((section, index) =>
-        renderSection(section, index, headingIds)
-      )}
+      {sections.flatMap((section, index) => [
+        <React.Fragment key={`section-${index}`}>{renderSection(section, index, headingIds)}</React.Fragment>,
+        ...(index === 0 && section.type === 'intro' && afterIntro
+          ? [<React.Fragment key="after-intro">{afterIntro}</React.Fragment>]
+          : []),
+      ])}
     </div>
   );
 }

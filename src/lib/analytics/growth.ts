@@ -51,6 +51,7 @@ export const SCANNER_REACHABLE_EVENTS = [
   // A tap, but mail scanners press buttons (see the /audit sample buttons).
   'ship_round_picked',
   'ship_round_skipped',
+  'ship_round_jump_clicked',
 ];
 
 /** Query clause that leaves those events out of the scanner window after each send. */

@@ -160,6 +160,8 @@ export const AUDIT_EVENT_NAMES = [
   // correct, attempt (1 = first pick on that page view).
   'ship_round_picked',
   'ship_round_skipped',
+  // The "try the round first" link under a lesson's opening paragraph.
+  'ship_round_jump_clicked',
   // Guidebot on /guides (2026-11-11). Questions themselves are logged
   // server-side as `guidebot_asked` by /api/guidebot; these two cover what the
   // server cannot see: the chat opened (reach) and a link in an answer
