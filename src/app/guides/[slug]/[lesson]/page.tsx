@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getGuideBySlug } from '@/data/guides';
 import { LessonDoneMarker } from '@/components/learn/CourseProgress';
+import { LessonShipRound } from '@/components/learn/LessonShipRound';
+import { getLessonRound } from '@/components/learn/lesson-rounds';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/ui/ScrollToTop';
@@ -352,6 +354,10 @@ export default async function LessonPage({ params }: LessonPageProps) {
                   (reader's browser only). Sits before the navigation so a reader
                   who goes straight on still counts as having finished. */}
               <LessonDoneMarker course={courseSlug} lesson={lessonSlug} total={guide.lessons?.length ?? 0} />
+
+              {/* One "which would you ship?" round on the lesson's idea, before
+                  Up next (2026-12-14). Only lessons with a round get one. */}
+              {getLessonRound(courseSlug, lessonSlug) && <LessonShipRound course={courseSlug} lesson={lessonSlug} />}
 
               {/* Lesson navigation, straight after the lesson text so the next
                   step sits where reading ends, above the patterns and further
