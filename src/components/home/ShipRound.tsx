@@ -25,6 +25,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { SHIP_ROUNDS, type ShipNote, type ShipRoundData } from './ship-rounds';
+import { trackAuditEvent } from '@/lib/audit/analytics';
 
 const FADE_MS = 160;
 
@@ -127,6 +128,9 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   // (2026-12-09). Rounds answered badly or skipped are what the score screen
   // suggests learning first.
   const [answers, setAnswers] = useState<Record<string, 0 | 1>>({});
+  // Picks per round on this page view, so "right first time" can count only
+  // the first one (Change answer allows more).
+  const attempts = useRef<Record<string, number>>({});
   // The furthest round reached: the progress dots up to here are clickable.
   const [furthest, setFurthest] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -172,6 +176,9 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   const choose = (i: 0 | 1) => {
     if (revealed) return;
     setAnswers((a) => ({ ...a, [round.id]: i }));
+    const attempt = (attempts.current[round.id] ?? 0) + 1;
+    attempts.current[round.id] = attempt;
+    trackAuditEvent('ship_round_picked', { surface: 'home', round: round.id, correct: i === round.good, attempt });
   };
 
   const goTo = (i: number) => {
@@ -187,6 +194,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     });
 
   const next = () => {
+    if (!revealed) trackAuditEvent('ship_round_skipped', { surface: 'home', round: round.id });
     if (isLast) setHoldHeight(body.current?.offsetHeight);
     transition(() => {
       if (isLast) setFinished(true);

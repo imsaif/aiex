@@ -48,6 +48,9 @@ export const SCANNER_REACHABLE_EVENTS = [
   'call_offer_shown',
   // Fires on scrolling to a lesson's end, which a rendering scanner can do.
   'course_lesson_completed',
+  // A tap, but mail scanners press buttons (see the /audit sample buttons).
+  'ship_round_picked',
+  'ship_round_skipped',
 ];
 
 /** Query clause that leaves those events out of the scanner window after each send. */

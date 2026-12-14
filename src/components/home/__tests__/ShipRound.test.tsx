@@ -3,6 +3,10 @@ import path from 'path';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { ShipRound } from '../ShipRound';
 import { SHIP_ROUNDS } from '../ship-rounds';
+import { trackAuditEvent } from '@/lib/audit/analytics';
+
+jest.mock('@/lib/audit/analytics', () => ({ trackAuditEvent: jest.fn() }));
+const track = trackAuditEvent as jest.Mock;
 
 const letter = (i: number) => (i === 0 ? 'A' : 'B');
 const option = (i: number) => screen.getByRole('button', { name: new RegExp(`^Option ${letter(i)}:`) });
@@ -92,5 +96,31 @@ describe('ShipRound', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Go to question 2' }));
     advance();
     expect(screen.getByText(new RegExp(`Question 2 of ${SHIP_ROUNDS.length}`))).toBeInTheDocument();
+  });
+
+  describe('recording', () => {
+    beforeEach(() => track.mockClear());
+
+    it('records a pick with surface home, round id, correct and attempt 1', () => {
+      render(<ShipRound />);
+      const first = SHIP_ROUNDS[0];
+      fireEvent.click(option(first.good));
+      expect(track).toHaveBeenCalledWith('ship_round_picked', { surface: 'home', round: first.id, correct: true, attempt: 1 });
+    });
+
+    it('counts attempts after Change answer', () => {
+      render(<ShipRound />);
+      const first = SHIP_ROUNDS[0];
+      fireEvent.click(option(first.good));
+      fireEvent.click(screen.getByRole('button', { name: 'Change answer' }));
+      fireEvent.click(option(1 - first.good));
+      expect(track).toHaveBeenLastCalledWith('ship_round_picked', { surface: 'home', round: first.id, correct: false, attempt: 2 });
+    });
+
+    it('records a skip', () => {
+      render(<ShipRound />);
+      fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
+      expect(track).toHaveBeenCalledWith('ship_round_skipped', { surface: 'home', round: SHIP_ROUNDS[0].id });
+    });
   });
 });
