@@ -24,22 +24,9 @@
 
 import type { ReactNode } from 'react';
 
-export type ShipNote = { text: string; x: string; y: string };
+import type { ShipNote, ShipRoundData } from '@/components/ship/types';
 
-export type ShipRoundData = {
-  id: string;
-  /** Short name for what the round is about, shown as "Round 1 of 4 · Topic". */
-  topic: string;
-  /** One line above the screens saying what is happening in them. */
-  setup: string;
-  screens: [ReactNode, ReactNode];
-  labels: [string, string];
-  verdicts: [string, string];
-  notes: [ShipNote[], ShipNote[]];
-  /** Index of the screen that uses the pattern. */
-  good: 0 | 1;
-  pattern: { slug: string; name: string };
-};
+export type { ShipNote, ShipRoundData };
 
 /** A small app window. The option button around it draws the border. */
 function Frame({
