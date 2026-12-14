@@ -639,10 +639,11 @@ const renderSection = (
           key={index}
           className={`mb-6 ${BOX_PADDING} ${CARD_SHELL}`}
         >
-          <div className={`flex items-start ${BOX_GAP}`}>
+          <div className={`flex items-center ${BOX_GAP}`}>
             {/* Same marker column as a step's number, so every box's text
-                starts on one line; mt-px centres the icon on the first line. */}
-            <div className={`${BOX_MARKER} mt-px h-6 text-text-primary`}>
+                starts on one line. The icon is a size up and centred against
+                the whole callout (2026-12-14). */}
+            <div data-callout-icon className={`${BOX_MARKER} text-text-primary [&>svg]:h-8 [&>svg]:w-8`}>
               {getIcon(iconType)}
             </div>
             <div className="flex-1 min-w-0">
@@ -709,16 +710,19 @@ const renderSection = (
       return (
         <dl
           key={index}
-          className={`mb-8 overflow-hidden ${CARD_SHELL} divide-y divide-border-primary`}
+          // Tables with icons share one label column sized to their longest
+          // label (up to 26rem): short labels sit close to their descriptions,
+          // long ones get room, and every row's divider lines up.
+          className={`mb-8 overflow-hidden ${CARD_SHELL} divide-y divide-border-primary ${
+            section.rows.some((r) => r.icon) ? 'md:grid md:grid-cols-[fit-content(26rem)_minmax(0,1fr)]' : ''
+          }`}
         >
           {section.rows.map((row, i) => (
             <div
               key={i}
-              // Tables with icons get a narrower label column, so short
-              // labels don't float far from their descriptions.
               className={`grid grid-cols-1 ${
                 section.rows.some((r) => r.icon)
-                  ? 'md:grid-cols-[minmax(160px,1fr)_minmax(0,2fr)]'
+                  ? 'md:col-span-2 md:grid-cols-subgrid'
                   : 'md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]'
               }`}
             >

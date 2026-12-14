@@ -52,8 +52,13 @@ describe('LessonRenderer table row icons', () => {
         ]}
       />,
     );
-    const [withIcons, plain] = [...container.querySelectorAll('dl')].map((dl) => dl.querySelector('div')!);
-    expect(withIcons.className).toContain('md:grid-cols-[minmax(160px,1fr)_minmax(0,2fr)]');
+    const [iconDl, plainDl] = [...container.querySelectorAll('dl')];
+    // One shared label column sized to the longest label, so short labels sit close
+    // and long ones get room, with every row's divider in the same place.
+    expect(iconDl.className).toContain('md:grid-cols-[fit-content(26rem)_minmax(0,1fr)]');
+    expect(iconDl.querySelector('div')!.className).toContain('md:grid-cols-subgrid');
+    const [withIcons, plain] = [iconDl, plainDl].map((dl) => dl.querySelector('div')!);
+    expect(withIcons.className).not.toContain('2fr');
     expect(plain.className).toContain('md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]');
     expect(container.querySelector('dt')!.className).toContain('leading-relaxed');
     const [iconDt, plainDt] = [...container.querySelectorAll('dt')];

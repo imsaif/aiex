@@ -128,7 +128,7 @@ function Option({
       {/* The verdict, outside the app window so it reads as ours, not the
           product's (2026-12-14: in the title bar it looked like app UI).
           The row always takes its height, so the reveal moves nothing. */}
-      <p className="mt-tight flex min-h-[1.75rem] items-center gap-tight text-sm text-text-secondary">
+      <p className="mt-tight flex min-h-[1.75rem] flex-wrap items-center gap-x-tight text-sm text-text-secondary">
         {revealed && (
           <>
             {isGood && picked ? <Burst /> : <Mark good={isGood} />}
@@ -139,14 +139,18 @@ function Option({
                 <span>Your pick</span>
               </>
             )}
+            {/* Lessons: the deciding details on the same line as the verdict
+                (2026-12-14: on a second line it looked detached), since their
+                screens are too full of text to pin notes on at every width. */}
+            {notesBelow && notes.length > 0 && (
+              <>
+                <span aria-hidden>·</span>
+                <span>{notes.map((n) => n.text).join(' · ')}</span>
+              </>
+            )}
           </>
         )}
       </p>
-      {/* Lessons: the deciding details as a line under the verdict, since
-          their screens are too full of text to pin notes on at every width. */}
-      {notesBelow && (
-        <p className="min-h-[1.5rem] pl-7 text-sm text-text-secondary">{revealed && notes.map((n) => n.text).join(' · ')}</p>
-      )}
 
       {/* Verdict, for screen readers: on screen the pinned notes say it. */}
       {revealed && <p className="sr-only">{verdict}</p>}

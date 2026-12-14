@@ -54,6 +54,12 @@ describe('ShipPair', () => {
     const note = screen.getByText(new RegExp(round.notes[round.good][0].text));
     expect(note.closest('button')).toBeNull();
   });
+
+  it('puts the lesson note on the same line as the verdict', () => {
+    render(<ShipPair round={round} pick={round.good} onPick={() => {}} notesBelow />);
+    const note = screen.getByText(new RegExp(round.notes[round.good][0].text));
+    expect(note.closest('p')!.textContent).toMatch(/^Ships/);
+  });
 });
 
 describe('ShipPair phone screen buttons', () => {
