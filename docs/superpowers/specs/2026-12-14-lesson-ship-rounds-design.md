@@ -8,7 +8,7 @@ The site reads as theory. Imran wants learners to feel why a pattern matters by 
 
 Traffic decided where it goes first (28 days to 2026-12-14, real visitors): courses are 33% of page views and 1,167 visitors, patterns 18% and 672. Of the courses, the two biggest (Claude Code, Claude Design) are how-to tutorials where a design-judgment choice does not fit. The next three are design courses: AI Evals for Designers, Building Conversational UI, and the new Designing AI Agents. Lesson data since 28 Oct shows most readers finish one lesson and leave (Conversational UI: 108 of 134 readers finished only one).
 
-So: **one round at the end of every lesson in those three courses, 23 rounds** (Conversational UI 12, Evals 5, Agents 6).
+So: **one round at the end of every lesson in those three courses** (Conversational UI 11, Agents 6, Evals 5 if it gets a variant), starting with Conversational UI.
 
 ## Goals
 
@@ -54,7 +54,8 @@ So: **one round at the end of every lesson in those three courses, 23 rounds** (
 - **Recording:** new event `ship_round_picked` with `{ surface: 'home' | 'lesson', round: <round id>, course?, lesson?, correct: boolean, attempt: number }`, fired once per pick. Also `ship_round_skipped` on the homepage Skip. No event on view (house rule: decisions are recorded on deliberate actions, never on a page load).
 - **Where rounds live:** `src/components/learn/lesson-rounds/<course-slug>.tsx`, each exporting a map of lesson slug to `ShipRoundData`, plus an index that looks up `(courseSlug, lessonSlug)`. A lesson with no round renders nothing.
 - **Test:** every round's `pattern.slug` is a real pattern directory (as the homepage test already checks), and every key is a real lesson slug of that course, so a renamed lesson cannot orphan a round.
-- **Shipping order:** one pull request per course, each reviewed on its own preview. First: the shared single-round mode, the recording, and AI Evals (5 lessons, smallest, design-judgment heavy). Then Conversational UI (12), then Designing AI Agents (6).
+- **Shipping order (revised 2026-12-14, Imran approved):** one pull request per course. First: the shared single-round mode, the phone slider, the recording, and **Building Conversational UI**: 11 rounds, one per lesson except lesson 12 (a short bridge into Evals). Then Designing AI Agents (6). AI Evals last and only if rounds work: its lessons teach a method and link no patterns, so it would need a variant whose reveal names the lesson's idea instead of a pattern.
+- **Conversational UI pattern per lesson** (only 3 lessons link patterns inline, so these are Claude's picks, one per round): 1 What Is Conversational UI: conversational-ui. 2 Anatomy of a Chat Interface: contextual-assistance. 3 Message Bubbles: trust-calibration. 4 Typing Indicators and Streaming: agent-status-monitoring. 5 Suggested Prompts: guided-learning. 6 Managing Context: selective-memory. 7 Error Handling: error-recovery. 8 Voice: multimodal-interaction. 9 Accessibility: universal-access-patterns. 10 Architecture Checklist: feedback-loops. 11 Agentic Conversational UI: intent-preview.
 - **Growth page:** add plays and right-first-time share per course to the existing "Course completions" card, in the first pull request, so results are visible from day one.
 
 ## Settled after the builder check (Claude's calls, for Imran to check)
