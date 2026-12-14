@@ -97,7 +97,7 @@ const COURSE_GROUPS: Array<{ label: string; slugs: string[] }> = [
   // First: the site's own subject. Tool courses follow.
   {
     label: 'Designing AI products',
-    slugs: ['conversational-ui-guide', 'ai-evals-for-designers', 'ai-ux-skills-guide'],
+    slugs: ['conversational-ui-guide', 'designing-ai-agents', 'ai-evals-for-designers', 'ai-ux-skills-guide'],
   },
   {
     label: 'AI coding tools',

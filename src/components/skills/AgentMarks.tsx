@@ -242,11 +242,28 @@ function EvalsMark() {
   );
 }
 
+function AgentsMark() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path
+        d="M7.5 12h9m-3.5-3.5 3.5 3.5-3.5 3.5"
+        fill="none"
+        stroke="var(--background-rail)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 const COURSE_TOOL_MARKS: Record<string, () => React.ReactElement> = {
   'Claude Docs': DocMark,
   'Claude Slides': SlidesMark,
   'Claude Explore': ExploreMark,
   'AI Evals': EvalsMark,
+  'AI Agents': AgentsMark,
 };
 
 export function CourseToolMark({ tool }: { tool?: string }) {
