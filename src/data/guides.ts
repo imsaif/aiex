@@ -6310,67 +6310,39 @@ export const guides: Guide[] = [
       {
         id: 'lesson-5',
         title: 'Suggested Prompts & Conversation Starters',
-        duration: 4,
+        duration: 3,
         order: 5,
         module: 'building',
         sections: [
           {
             type: 'intro',
-            content: 'A blank input field is the biggest usability problem in conversational UI: users know what they want but not the words that produce it. Suggested prompts close that gap by offering the vocabulary inline. Done well, they become a navigation mechanism, not training wheels.',
+            content: 'An empty text box is the hardest screen in a chat: people know what they want but not the words for it. Three or four short starters when it’s empty, and follow-ups just above the input, give them the words.',
             icon: 'lightbulb',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'Prompts as articulation bridge',
-          },
-          {
-            type: 'text',
-            content: 'There\'s a gap users run into with every free-form AI interface: they know what they want, but not the exact words that will produce it. The "articulation barrier" is the cognitive distance between intent and prompt language, and it\'s the single biggest reason new users churn on chat-first products.\n\nSuggested prompts exist to close that gap. They show the vocabulary, the shape, and the granularity of a well-formed request, not by teaching it, but by offering it inline. The best prompt sets feel less like tutorials and more like visible commands: scannable options that turn an open text field into a guided surface without removing the user\'s freedom to type anything else.\n\nStructured commands like /fix and /explain are the precise end of this spectrum. They give power users a low-ambiguity shortcut once they\'ve figured out the articulation.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Three Types of Prompts',
+            content: 'Three kinds of suggestion',
           },
           {
             type: 'steps',
             steps: [
               {
                 number: 1,
-                title: 'Conversation Starters (Empty State)',
-                content: [
-                  'Shown when the chat is empty. Showcase the AI\'s range of capabilities:',
-                  '"Summarize this document" (demonstrates analysis)',
-                  '"Help me write an email to my team" (demonstrates creation)',
-                  '"What are the pros and cons of..." (demonstrates reasoning)',
-                  'Limit to 3-4 starters. More creates decision paralysis.',
-                ],
+                title: 'Starters',
+                content: 'When the chat is empty. Three or four that show its range: “Summarise this document”, “Help me write an email to my team”. More than four and people stall.',
               },
               {
                 number: 2,
-                title: 'Follow-Up Suggestions (After AI Responds)',
-                content: [
-                  'Shown after each AI message. These should be contextual - based on what was just discussed:',
-                  'After a code explanation: "Show me an example", "What about edge cases?"',
-                  'After a summary: "Go deeper on point 3", "Turn this into bullet points"',
-                ],
+                title: 'Follow-ups',
+                content: 'After each reply, based on what was just said: “Go deeper on point 3”, “Turn this into bullet points”.',
               },
               {
                 number: 3,
-                title: 'Quick Actions (Persistent)',
-                content: 'Always-visible buttons for common tasks: "New conversation", "Upload file", "Switch mode". These are traditional UI elements embedded in the conversational flow.',
+                title: 'Quick actions',
+                content: 'Always there: New conversation, Upload file. Plain buttons living inside the chat.',
               },
             ],
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Dynamic Prompt Generation',
-          },
-          {
-            type: 'text',
-            content: 'Static prompts get stale. The best conversational UIs update suggestions based on context:',
           },
           {
             type: 'code-preview',
@@ -6380,13 +6352,13 @@ export const guides: Guide[] = [
             code: 'function getSuggestions(lastAiMessage: string, conversationTopic: string): string[] {\n  // After a code response, suggest code-related follow-ups\n  if (lastAiMessage.includes(\'```\')) {\n    return ["Explain this code", "Optimize this", "Add error handling"];\n  }\n  // After a list, suggest drilling deeper\n  if (lastAiMessage.includes(\'1.\') || lastAiMessage.includes(\'•\')) {\n    return ["Tell me more about #1", "Compare these options", "Which do you recommend?"];\n  }\n  // Default follow-ups\n  return ["Can you elaborate?", "Give me an example", "What should I do next?"];\n}',
           },
           {
-            type: 'text',
-            content: 'More sophisticated approaches: send the conversation to your AI with a meta-prompt asking it to generate 3 relevant follow-up questions.',
+            type: 'heading',
+            level: 'h3',
+            content: 'Put them where the eyes go',
           },
           {
-            type: 'callout',
-            calloutType: 'tip',
-            content: 'Place suggested prompts directly above the input bar, not below the AI\'s response. Users\' eyes naturally move from reading the response down to the input - prompts in that path get clicked 3-4x more than prompts near the message.',
+            type: 'text',
+            content: 'Place suggestions just above the input, not under the reply. People read the answer, then look down to type, and suggestions in that path get used. Change them with the conversation: the same three on every reply soon go unread.\n\nOnce people know what they want, short commands like /fix or /summarise are the faster version of the same idea.',
           },
           {
             type: 'further-reading',
@@ -6405,106 +6377,57 @@ export const guides: Guide[] = [
       {
         id: 'lesson-6',
         title: 'Managing Conversation Context',
-        duration: 5,
+        duration: 3,
         order: 6,
         module: 'advanced',
         sections: [
           {
             type: 'intro',
-            content: 'Context management is how a chat remembers what was said five messages ago. Every AI model has a context window (GPT-4 holds ~128K tokens, Claude ~200K), but the design work is deciding what to keep verbatim, summarize, or drop without users noticing.',
+            content: 'A chat has to remember what was said five messages ago, and people need to know what it keeps. If it remembers something, a visible line should say so, with a way to change it.',
             icon: 'brain',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'How AI Context Windows Work',
+            content: 'What people expect it to follow',
           },
           {
-            type: 'text',
-            content: 'Every AI model has a context window - the maximum amount of text it can "see" at once. GPT-4 handles ~128K tokens, Claude handles ~200K tokens. But larger context doesn\'t mean you should dump everything in.',
-          },
-          {
-            type: 'steps',
-            steps: [
-              {
-                number: 1,
-                title: 'System Prompt',
-                content: 'Keep the personality and instructions - always included in every request.',
-              },
-              {
-                number: 2,
-                title: 'Recent Messages',
-                content: 'Include the last N messages verbatim for immediate context.',
-              },
-              {
-                number: 3,
-                title: 'Compressed History',
-                content: 'Summarize older messages to preserve context without using all the tokens.',
-              },
-              {
-                number: 4,
-                title: 'Retrieved Context (RAG)',
-                content: 'Inject relevant search results or document snippets when the user references specific information.',
-              },
+            type: 'table',
+            rows: [
+              { label: 'Pointing back', content: '“Now make it shorter” means the thing it just wrote.' },
+              { label: 'Changing course', content: '“Actually, I meant Python” changes the last request without starting over.' },
+              { label: 'Coming back', content: '“Going back to the budget question” picks up an earlier thread.' },
             ],
           },
           {
             type: 'text',
-            content: 'This sliding window approach keeps responses relevant without hitting token limits or increasing latency.',
+            content: 'Long conversations can’t all be kept word for word, so older parts get summarised. If an early detail matters, let people pin it. Name past chats after what they were about, not “Conversation 4”, and let people search them.',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'Designing for Multi-Turn Conversations',
+            content: 'Show what it remembers',
           },
           {
             type: 'text',
-            content: 'Users expect conversational AI to handle:\n\nPronoun resolution: "Write a function to sort a list" → "Now make it handle duplicates" - the AI must know "it" refers to the sorting function.\n\nTopic branching: A user discusses topic A, switches to topic B, then says "going back to what we were discussing before" - the AI should recall topic A.\n\nCorrection: "Actually, I meant Python not JavaScript" - the AI should reinterpret the previous request without re-asking for all the other details.\n\nDesign your context passing to preserve these conversation dynamics. The simplest approach: always send the full conversation history (up to the context limit) as the messages array to the API.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Conversation History UX',
-          },
-          {
-            type: 'text',
-            content: 'For products with persistent conversations, design the history experience:\n\nSidebar list: Show past conversations with auto-generated titles (ChatGPT pattern). The title should be derived from the first user message or the conversation topic, not "Conversation 1, Conversation 2."\n\nSearch: Let users search across all conversations. This is table stakes for any product where users will accumulate 50+ conversations.\n\nBranching: Some products (like ChatGPT) allow editing a previous message and regenerating from that point, creating a conversation branch. This is powerful but adds UI complexity - start without it.',
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Selective memory: make what you retain visible',
-          },
-          {
-            type: 'text',
-            content: 'Context is a system-design concern. Memory is a UX concern. Users must always be able to answer three questions about the AI in front of them: what can it see right now, what is it retaining for later, and how do I see or change that?\n\nWhen products get this wrong, the failure mode isn\'t usually "the AI remembered something it shouldn\'t". It\'s "the AI retained state and never surfaced it." Users feel watched rather than helped, and the product gets pulled from the default surface. A well-designed conversational UI makes memory legible, not silent.',
+            content: 'People should always be able to answer three questions: what can it see right now, what is it keeping for later, and how do I see or change that? Say it on the screen, not in the terms of service. Remembering quietly feels like being watched, even when it’s meant to help.',
           },
           {
             type: 'table',
             rows: [
               {
-                label: 'Notion AI Meeting Notes',
-                content: 'Sees audio + transcript during the session. Retains session-scoped context only. Shows a real-time waveform while listening, and a post-session panel with full transcript + conclusions + sources. Disclosure is continuous, not upfront.',
+                label: 'Notion AI meeting notes',
+                content: 'Shows a live waveform while it listens and a panel afterwards with the transcript and sources. People see what it keeps the whole time.',
               },
               {
-                label: 'Microsoft Copilot (screen AI)',
-                content: 'Sees the current screen and voice input. Retains context across sessions. Only reveals context during active conversation. When the chat closes, the retention becomes invisible. This is the gap that led to the March 2026 feature rollback.',
-              },
-              {
-                label: 'Meta internal agent',
-                content: 'Saw engineer data beyond authorized scope. Retained indefinitely. Provided no visible permission boundary. An extreme case, but a useful contrast: when the disclosure surface is missing entirely, "capability" becomes surveillance.',
+                label: 'Microsoft Copilot',
+                content: 'Kept context between sessions but only showed it while the chat was open. That hidden memory led to a feature rollback in March 2026.',
               },
             ],
           },
           {
-            type: 'callout',
-            calloutType: 'warning',
-            title: 'Anti-pattern: Silent Context Retention',
-            content: 'If the AI remembers something between turns or between sessions, say so, in the UI, not in the terms of service. Every retention you don\'t surface becomes a trust debt, and users cannot tell the difference between "remembers helpfully" and "watches quietly" without a visible signal.',
-          },
-          {
             type: 'text',
-            content: 'Related AIUX patterns: The [Context Switching](/patterns/context-switching) pattern covers how to help users move between multiple AI conversations without losing state. [Selective Memory](/patterns/selective-memory) addresses giving users control over what the AI remembers across sessions. For preventing quality degradation in long conversations, see [Session Degradation Prevention](/patterns/session-degradation-prevention).',
+            content: 'Related: [Selective Memory](/patterns/selective-memory) for letting people control what it keeps, and [Context Switching](/patterns/context-switching) for moving between chats.',
           },
           {
             type: 'further-reading',
@@ -6523,67 +6446,40 @@ export const guides: Guide[] = [
       {
         id: 'lesson-7',
         title: 'Error Handling & Fallback Design',
-        duration: 4,
+        duration: 3,
         order: 7,
         module: 'advanced',
         sections: [
           {
             type: 'intro',
-            content: 'AI will fail. Responses come back wrong, APIs time out, and users ask for things the model can\'t do. This lesson walks through the four failure modes (misunderstanding, refusal, timeout, hallucination) and how to design each one so the conversation stays productive.',
+            content: 'AI will fail: it misunderstands, can’t do something, times out or gets it wrong. Show the error in the conversation with Try again, and never lose what the person typed.',
             icon: 'shield',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'The Four Failure Modes',
+            content: 'Four ways it fails',
           },
           {
-            type: 'steps',
-            steps: [
+            type: 'table',
+            rows: [
               {
-                number: 1,
-                title: '"I Don\'t Understand"',
-                content: [
-                  'The AI can\'t interpret the user\'s request.',
-                  'Ask a specific clarifying question: "I\'m not sure what you mean. Are you asking about X or Y?"',
-                  'Never show a generic "I didn\'t understand that" without a next step.',
-                ],
+                label: 'It doesn’t understand',
+                content: 'Ask one specific question: “Do you mean this month’s bill or last month’s?” Never a bare “I didn’t get that.”',
               },
               {
-                number: 2,
-                title: '"I Can\'t Do That"',
-                content: [
-                  'The request is outside the AI\'s capabilities.',
-                  'Be honest and specific: "I can\'t access your calendar, but I can help you draft the meeting invite."',
-                  'Always suggest an alternative that IS possible.',
-                ],
+                label: 'It can’t do that',
+                content: 'Say so plainly and offer what it can: “I can’t see your calendar, but I can draft the invite.”',
               },
               {
-                number: 3,
-                title: '"Something Went Wrong"',
-                content: [
-                  'API error, timeout, or rate limit.',
-                  'Show a retry button with the original message pre-filled.',
-                  'If persistent, suggest: "Try again in a moment" with a countdown.',
-                  'Never lose the user\'s message - save it in the input field.',
-                ],
+                label: 'Something broke',
+                content: 'Show the error as a message with Try again, and keep their text in the input.',
               },
               {
-                number: 4,
-                title: '"The Response Is Wrong"',
-                content: [
-                  'AI hallucination or incorrect answer.',
-                  'Make it easy to regenerate: a "try again" button on every AI message.',
-                  'Add feedback buttons (thumbs up/down) so users can flag bad responses.',
-                  'If your product supports it, offer "edit and resend" on user messages.',
-                ],
+                label: 'The answer is wrong',
+                content: 'Put Try again and a thumbs up or down on every reply, and let people edit and resend.',
               },
             ],
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Designing the Retry Pattern',
           },
           {
             type: 'code-preview',
@@ -6594,48 +6490,20 @@ export const guides: Guide[] = [
           },
           {
             type: 'text',
-            content: 'The key UX principle: errors should feel like a natural part of the conversation, not a system crash. Style them as messages, not modal dialogs.',
-          },
-          {
-            type: 'callout',
-            calloutType: 'warning',
-            content: 'Never silently swallow errors. A message that disappears into a void with no response is the worst user experience. Even "Something went wrong - click to retry" is infinitely better than silence.',
+            content: 'Errors should read as part of the conversation, not a crash, so style them as messages rather than pop-ups. And never stay silent: a message that vanishes with no reply is the worst outcome of all.',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'When the AI doesn\'t know what it doesn\'t know',
+            content: 'When it’s wrong and sounds sure',
           },
           {
             type: 'text',
-            content: 'The four failure modes above assume the AI knows it failed. A harder class of error is when the AI gives a confident-sounding answer that happens to be wrong. These are the worst errors for conversational UI because users have no visible signal to distrust them, and the same interface used for correct answers is used for the confident-wrong ones.\n\nThree specific sub-patterns are worth naming:',
-          },
-          {
-            type: 'table',
-            rows: [
-              {
-                label: 'Competitor blending',
-                content: 'When the AI can\'t read your product\'s content, it fills the gap with a rival\'s methodology, presented as if it were yours. No disclosure that content was substituted.',
-              },
-              {
-                label: 'Narrative recycling',
-                content: 'The AI surfaces outdated content (old blog posts, stale LinkedIn posts, prior-year pricing) as current. The timestamp is usually available but doesn\'t make it into the response.',
-              },
-              {
-                label: 'Confident falsification',
-                content: 'The AI generates plausible-looking but incorrect details (fake API endpoints, fabricated citations, invented features) with the same tone and confidence as accurate ones.',
-              },
-            ],
-          },
-          {
-            type: 'callout',
-            calloutType: 'tip',
-            title: 'Pattern: Honest Uncertainty',
-            content: 'Claude\'s approach to these failures is the design target: state access limits explicitly ("I can\'t read that page. Paste the content and I\'ll help"), cite sources when available, and prefer a shorter honest answer over a longer fabricated one. In conversational UX: surface uncertainty as a first-class message element, not a disclaimer. A visible "I\'m inferring this from..." line is worth more than 400 confidently wrong words.',
+            content: 'The hardest failure is a confident answer that’s false: made-up details, old information shown as current, or a rival’s approach passed off as yours. Nothing on screen tells people to doubt it. So make uncertainty visible: say where an answer came from, say when it’s guessing (“I’m inferring this from…”), and prefer a short honest answer to a long invented one.',
           },
           {
             type: 'text',
-            content: 'Related AIUX patterns: The [Error Recovery](/patterns/error-recovery) pattern covers graceful failure strategies in depth - including undo, retry, and fallback mechanisms with examples from ChatGPT, GitHub Copilot, and more. For situations where the AI should hand off to a human, see [Graceful Handoff](/patterns/graceful-handoff) and [Escalation Pathways](/patterns/escalation-pathways).',
+            content: 'Related: [Error Recovery](/patterns/error-recovery), and [Graceful Handoff](/patterns/graceful-handoff) for passing a conversation to a person.',
           },
           {
             type: 'further-reading',
@@ -6654,93 +6522,52 @@ export const guides: Guide[] = [
       {
         id: 'lesson-8',
         title: 'Voice Interface Design Patterns',
-        duration: 4,
+        duration: 3,
         order: 8,
         module: 'advanced',
         sections: [
           {
             type: 'intro',
-            content: 'Voice interfaces break most of the assumptions text chat makes. Responses need to be two or three sentences, not paragraphs; users will interrupt mid-reply; and screen-based feedback shifts to audio cues plus a pulsing-orb affordance. This lesson covers the patterns unique to voice.',
+            content: 'Voice breaks the habits of text chat. Show that it’s listening, show what it heard, and put anything longer than three items on screen.',
             icon: 'microphone',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'Voice-Specific Design Principles',
+            content: 'When voice is the right choice',
           },
           {
-            type: 'list',
-            items: [
-              'Keep responses short - 2-3 sentences max. If complex, chunk it: "Here\'s a quick answer. Want me to go deeper?"',
-              'Confirm before acting - In voice, the AI hears what it hears. For destructive actions: "I\'ll delete the Monday meeting. Should I go ahead?"',
-              'Handle interruptions - Users will cut the AI off mid-sentence. Stop immediately and listen - don\'t finish the response first.',
-              'Provide visual feedback - Even voice-first interfaces need visual cues: a pulsing orb while listening, a spinner while processing, text transcription of what was heard.',
-            ],
+            type: 'text',
+            content: 'Voice fits when hands or eyes are busy, like driving or cooking, and the job is quick: “set a timer for ten minutes”. Text fits when the request is detailed or the answer has tables, code or anything people will want to reread. Design for one first, then add the other.',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'The Voice Interaction Loop',
+            content: 'The loop to design',
           },
           {
             type: 'steps',
             steps: [
-              {
-                number: 1,
-                title: 'Wake / Trigger',
-                content: 'User activates voice input via button press, wake word, or always-on listening.',
-              },
-              {
-                number: 2,
-                title: 'Listening',
-                content: 'Show visual feedback (pulsing animation, waveform). Capture audio.',
-              },
-              {
-                number: 3,
-                title: 'Transcription',
-                content: 'Show the transcribed text so users can verify what was heard.',
-              },
-              {
-                number: 4,
-                title: 'Processing',
-                content: 'Show "thinking" state. Keep it short - voice users are less patient than text users.',
-              },
-              {
-                number: 5,
-                title: 'Response',
-                content: 'Speak the response + show visual companion (text, card, image).',
-              },
-              {
-                number: 6,
-                title: 'Follow-up',
-                content: 'Offer next actions or stay in listening mode for follow-up.',
-              },
+              { number: 1, title: 'Start', content: 'A button, a wake word or always listening. People should know which.' },
+              { number: 2, title: 'Listening', content: 'A pulse or waveform so they know it hears them.' },
+              { number: 3, title: 'What it heard', content: 'The words, on screen, so they can catch a mishearing.' },
+              { number: 4, title: 'Thinking', content: 'Keep it short. People talking wait less patiently than people typing.' },
+              { number: 5, title: 'Answer', content: 'Spoken in two or three sentences, with the detail on screen.' },
+              { number: 6, title: 'Next', content: 'Offer what to do next, or keep listening.' },
             ],
-          },
-          {
-            type: 'text',
-            content: 'Design each state explicitly. The transition between listening, processing, and responding should feel smooth, not jarring.',
           },
           {
             type: 'heading',
             level: 'h3',
-            content: 'When Voice Needs a Visual Companion',
-          },
-          {
-            type: 'text',
-            content: 'Some information doesn\'t work in voice-only:',
+            content: 'Rules only voice needs',
           },
           {
             type: 'list',
             items: [
-              'Lists longer than 3 items ("Here are the 7 restaurants near you..." - no one remembers all 7)',
-              'Anything with numbers, URLs, or code',
-              'Comparisons ("Option A costs $45/month with 10GB, Option B costs...")',
+              'Stop the moment they interrupt. Don’t finish the sentence first.',
+              'Confirm anything that can’t be undone: “I’ll delete the Monday meeting. Go ahead?”',
+              'Put lists, numbers, links and comparisons on screen: “I found 7 restaurants nearby. Here they are.”',
             ],
-          },
-          {
-            type: 'text',
-            content: 'For these, the voice says a summary and the visual shows the detail: "I found 7 restaurants nearby. Here they are on your screen." This is the pattern Siri and Google Assistant use - voice for the headline, screen for the data.',
           },
         ],
       },

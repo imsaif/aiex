@@ -12,6 +12,10 @@ const P = {
   context: { slug: 'contextual-assistance', name: 'Contextual Assistance' },
   preview: { slug: 'intent-preview', name: 'Intent Preview' },
   status: { slug: 'agent-status-monitoring', name: 'Agent Status Monitoring' },
+  guided: { slug: 'guided-learning', name: 'Guided Learning' },
+  memory: { slug: 'selective-memory', name: 'Selective Memory' },
+  errors: { slug: 'error-recovery', name: 'Error Recovery' },
+  multimodal: { slug: 'multimodal-interaction', name: 'Multimodal Interaction' },
 };
 
 /** "Use a button for “x”." when there is a moment, "Use a button." when blank. */
@@ -193,6 +197,165 @@ export const CONVERSATIONAL_UI_YOUR_TURNS: Record<string, YourTurnData> = {
       if (!slow) return 'dots';
       if (stages) return canStop ? 'stages' : 'stages-stop';
       return canStop ? 'stream' : 'stream-stop';
+    },
+  },
+
+  'suggested-prompts-and-conversation-starters': {
+    id: `${C}/suggested-prompts-and-conversation-starters`,
+    prompt: 'Which chat?',
+    placeholder: 'Recipe assistant on the app home',
+    questions: [
+      'When it’s empty, does it show three or four starters?',
+      'After a reply, do follow-ups sit just above the input?',
+      'Do the follow-ups change with what was just said?',
+    ],
+    outcomes: [
+      {
+        id: 'ready',
+        title: about('People will know what to type'),
+        body: 'Starters, placement and fresh follow-ups are all there. For people who come back often, add short commands like /summarise.',
+        pattern: P.guided,
+      },
+      {
+        id: 'starters',
+        title: () => 'Fill the empty box.',
+        body: 'Add three or four starters that show its range, in the words people would use. More than four and people stall.',
+        pattern: P.guided,
+      },
+      {
+        id: 'place',
+        title: () => 'Move follow-ups above the input.',
+        body: 'People read the reply, then look down to type. Suggestions in that path get used; ones tucked under the reply get missed.',
+        pattern: P.guided,
+      },
+      {
+        id: 'fresh',
+        title: () => 'Make follow-ups fit the reply.',
+        body: 'After a summary, offer “Go deeper on point 3”. After a list, “Compare these”. The same three every time soon go unread.',
+        pattern: P.guided,
+      },
+    ],
+    decide: firstNo(['starters', 'place', 'fresh'], 'ready'),
+  },
+
+  'managing-conversation-context': {
+    id: `${C}/managing-conversation-context`,
+    prompt: 'What does it remember?',
+    placeholder: 'Their home airport and currency',
+    questions: [
+      'Is there a line on screen saying it remembers this?',
+      'Can people change or delete it right there?',
+      'Does it keep it between visits?',
+    ],
+    outcomes: [
+      {
+        id: 'ok',
+        title: () => 'Memory people can see and change.',
+        body: 'People can see what it keeps and change it. Check the line still shows when they come back, not only while the chat is open.',
+        pattern: P.memory,
+      },
+      {
+        id: 'control',
+        title: () => 'Let them change it where they see it.',
+        body: 'Add Edit and Forget beside the line that says what it remembers. Sending people to settings to undo it feels like a trap.',
+        pattern: P.memory,
+      },
+      {
+        id: 'show',
+        title: () => 'Say that it remembers.',
+        body: 'Add a short line like “Using your home airport: Manchester”, with a way to change it. Quiet memory feels like being watched.',
+        pattern: P.memory,
+      },
+      {
+        id: 'show-urgent',
+        title: () => 'This needs a visible line first.',
+        body: 'It keeps this between visits and nobody can see that. That’s the hidden memory that made Microsoft pull a feature. Show it, with a way to change or forget it.',
+        pattern: P.memory,
+      },
+    ],
+    decide: ([shown, changeable, keeps]) => {
+      if (!shown) return keeps ? 'show-urgent' : 'show';
+      return changeable ? 'ok' : 'control';
+    },
+  },
+
+  'error-handling-and-fallback-design': {
+    id: `${C}/error-handling-and-fallback-design`,
+    prompt: 'Which failure?',
+    placeholder: 'The answer doesn’t load',
+    questions: [
+      'Does the error show in the conversation, not as a pop-up?',
+      'Is there a Try again right beside it?',
+      'Is what they typed kept?',
+    ],
+    outcomes: [
+      {
+        id: 'ok',
+        title: () => 'People can recover from this one.',
+        body: 'In the conversation, with Try again, nothing lost. Next, check the harder case: a confident answer that’s wrong. Does it say where it came from?',
+        pattern: P.errors,
+      },
+      {
+        id: 'inline',
+        title: () => 'Put the error in the conversation.',
+        body: 'Show it as a message where the reply would have been, not a pop-up. It should read as part of the chat, not a crash.',
+        pattern: P.errors,
+      },
+      {
+        id: 'retry',
+        title: () => 'Add Try again beside the error.',
+        body: 'One tap to resend the same message. Without it, people retype and often give up.',
+        pattern: P.errors,
+      },
+      {
+        id: 'keep',
+        title: () => 'Keep what they typed.',
+        body: 'Put their message back in the input so a failure costs them nothing. Losing a long message is what makes people leave.',
+        pattern: P.errors,
+      },
+    ],
+    decide: firstNo(['inline', 'retry', 'keep'], 'ok'),
+  },
+
+  'voice-interface-design-patterns': {
+    id: `${C}/voice-interface-design-patterns`,
+    prompt: 'What’s the voice moment?',
+    placeholder: 'Ordering a pizza while driving',
+    questions: [
+      'Are their hands or eyes busy at that moment?',
+      'Does it show on screen what it heard?',
+      'Is the answer short, three items or fewer?',
+    ],
+    outcomes: [
+      {
+        id: 'voice',
+        title: about('Voice fits'),
+        body: 'Busy hands, a short answer and a transcript to check. Make sure it stops the moment they interrupt.',
+        pattern: P.multimodal,
+      },
+      {
+        id: 'text',
+        title: about('Start with text'),
+        body: 'When hands and eyes are free, typing is faster to check and easier to fix. Add voice later as an option, not the main way in.',
+        pattern: P.multimodal,
+      },
+      {
+        id: 'transcript',
+        title: () => 'Show what it heard.',
+        body: 'Put their words on screen as they speak, so a mishearing gets caught before it orders the wrong thing.',
+        pattern: P.multimodal,
+      },
+      {
+        id: 'screen',
+        title: () => 'Put the detail on screen.',
+        body: 'Say the headline out loud, like “I found 7 places nearby”, and show the list. Nobody remembers seven spoken options.',
+        pattern: P.multimodal,
+      },
+    ],
+    decide: ([busy, transcript, short]) => {
+      if (!busy) return 'text';
+      if (!transcript) return 'transcript';
+      return short ? 'voice' : 'screen';
     },
   },
 };
