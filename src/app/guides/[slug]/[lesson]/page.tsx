@@ -5,6 +5,8 @@ import { getGuideBySlug } from '@/data/guides';
 import { LessonDoneMarker } from '@/components/learn/CourseProgress';
 import { LessonShipRound } from '@/components/learn/LessonShipRound';
 import { LessonRoundJump } from '@/components/learn/LessonRoundJump';
+import { YourTurn } from '@/components/learn/YourTurn';
+import { getYourTurn } from '@/components/learn/your-turn';
 import { getLessonRound } from '@/components/learn/lesson-rounds';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -364,6 +366,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
               {/* One "which would you ship?" round on the lesson's idea, before
                   Up next (2026-12-14). Only lessons with a round get one. */}
               {getLessonRound(courseSlug, lessonSlug) && <LessonShipRound course={courseSlug} lesson={lessonSlug} />}
+              {/* Your turn: the lesson applied to the reader's own product (2026-12-14). */}
+              {getYourTurn(courseSlug, lessonSlug) && <YourTurn course={courseSlug} lesson={lessonSlug} />}
 
               {/* Lesson navigation, straight after the lesson text so the next
                   step sits where reading ends, above the patterns and further

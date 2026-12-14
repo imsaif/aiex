@@ -52,6 +52,7 @@ export const SCANNER_REACHABLE_EVENTS = [
   'ship_round_picked',
   'ship_round_skipped',
   'ship_round_jump_clicked',
+  'lesson_your_turn_completed',
 ];
 
 /** Query clause that leaves those events out of the scanner window after each send. */
