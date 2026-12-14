@@ -46,6 +46,8 @@ export const SCANNER_REACHABLE_EVENTS = [
   'audit_sample_screenshot_clicked',
   'skills_gate_shown',
   'call_offer_shown',
+  // Fires on scrolling to a lesson's end, which a rendering scanner can do.
+  'course_lesson_completed',
 ];
 
 /** Query clause that leaves those events out of the scanner window after each send. */
