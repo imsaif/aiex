@@ -36,13 +36,12 @@ describe('Your turn data', () => {
 
   it('links real patterns and has no em dashes', () => {
     for (const { data } of entries) {
-      const copy = [data.prompt, data.placeholder, ...data.questions];
+      const copy = [data.prompt, ...data.questions];
       for (const o of data.outcomes) {
         expect(fs.existsSync(path.join(process.cwd(), 'src/data/patterns/patterns', o.pattern.slug))).toBe(true);
-        copy.push(o.title(''), o.title('x'), o.body, o.pattern.name);
+        copy.push(o.title, o.body, o.pattern.name);
       }
       expect(copy.join(' ')).not.toMatch(/—/);
-      for (const o of data.outcomes) expect(o.title('')).not.toMatch(/“”|''|\s{2}/);
     }
   });
 

@@ -6040,18 +6040,22 @@ export const guides: Guide[] = [
             rows: [
               {
                 label: 'One click',
+                icon: 'click',
                 content: 'They know what they want and there’s one way to do it. An Apply button on a suggested fix: nothing to discuss.',
               },
               {
                 label: 'Command',
+                icon: 'command',
                 content: 'They know the job, the details vary. GitHub Copilot’s /fix or /explain: they name it, the AI does it.',
               },
               {
                 label: 'Guided steps',
+                icon: 'steps',
                 content: 'The job has a known shape but several choices. Walk them through it instead of handing them an empty box.',
               },
               {
                 label: 'Open chat',
+                icon: 'chat',
                 content: 'They’re exploring: writing, planning, working out a problem. This is where chat earns its place.',
               },
             ],

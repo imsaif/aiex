@@ -21,6 +21,20 @@ import {
   LightBulbIcon,
   EyeIcon,
 } from '@heroicons/react/24/outline';
+import {
+  ChatBubbleLeftRightIcon,
+  CursorArrowRaysIcon,
+  NumberedListIcon,
+} from '@heroicons/react/24/outline';
+import type { TableIcon } from '@/types/lesson';
+
+// Icons a table row may show beside its label; decorative, the label carries the meaning.
+const TABLE_ICONS: Record<TableIcon, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
+  click: CursorArrowRaysIcon,
+  command: CommandLineIcon,
+  steps: NumberedListIcon,
+  chat: ChatBubbleLeftRightIcon,
+};
 import Link from 'next/link';
 import {
   LessonSection,
@@ -698,8 +712,12 @@ const renderSection = (
               key={i}
               className="grid grid-cols-1 md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]"
             >
-              <dt className="bg-background-secondary px-5 py-4 font-semibold text-text-primary text-base border-b md:border-b-0 md:border-r border-border-primary">
-                {row.label}
+              <dt className="flex items-start gap-tight bg-background-secondary px-5 py-4 font-semibold text-text-primary text-base border-b md:border-b-0 md:border-r border-border-primary">
+                {row.icon && (() => {
+                  const Icon = TABLE_ICONS[row.icon];
+                  return <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none text-text-secondary" />;
+                })()}
+                <span>{row.label}</span>
               </dt>
               <dd className="m-0 px-5 py-4 text-text-secondary leading-relaxed">
                 {renderInline(row.content, `row-${index}-${row.label}`)}

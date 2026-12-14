@@ -1,18 +1,17 @@
-/** One piece of advice the check can give. `title` gets the reader's moment ('' when blank). */
+/** One piece of advice the check can give. */
 export type YourTurnOutcome = {
   id: string;
-  title: (moment: string) => string;
+  title: string;
   body: string;
   pattern: { slug: string; name: string };
 };
 
-/** The "Your turn" check for one lesson: a moment, a few yes/no questions, and advice. */
+/** The "Your turn" check for one lesson: a prompt line, a few yes/no questions, and advice. */
 export type YourTurnData = {
   /** `<course>/<lesson>` */
   id: string;
-  /** Label of the free-text field, e.g. "What's the moment?" */
+  /** One line asking the reader to think of a real case, e.g. "Think of one chat in your product." */
   prompt: string;
-  placeholder: string;
   /** 2 to 4 yes/no questions from the lesson's main rule. */
   questions: string[];
   outcomes: YourTurnOutcome[];

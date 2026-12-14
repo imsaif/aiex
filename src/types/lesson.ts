@@ -80,9 +80,13 @@ export interface StepsSection {
   steps: StepItem[];
 }
 
+/** Small decorative icons a table row can show beside its label (2026-12-14). */
+export type TableIcon = 'click' | 'command' | 'steps' | 'chat';
+
 export interface TableRow {
   label: string;
   content: string;
+  icon?: TableIcon;
 }
 
 /** Two-column label/description list — visual table for things like
