@@ -7,6 +7,7 @@ import { LessonShipRound } from '@/components/learn/LessonShipRound';
 import { LessonRoundJump } from '@/components/learn/LessonRoundJump';
 import { YourTurn } from '@/components/learn/YourTurn';
 import { getYourTurn } from '@/components/learn/your-turn';
+import { PRACTICE_FIRST_COURSES } from '@/lib/guides/practice-first';
 import { getLessonRound } from '@/components/learn/lesson-rounds';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -352,6 +353,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
               <div className="mb-12">
                 <LessonRenderer
                   sections={bodySections}
+                  collapseCode={PRACTICE_FIRST_COURSES.has(courseSlug)}
                   afterIntro={
                     getLessonRound(courseSlug, lessonSlug) ? <LessonRoundJump course={courseSlug} lesson={lessonSlug} /> : undefined
                   }

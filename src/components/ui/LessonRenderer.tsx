@@ -185,6 +185,12 @@ interface LessonRendererProps {
   sections: LessonSection[];
   /** Shown straight after the opening intro, when the lesson starts with one. */
   afterIntro?: React.ReactNode;
+  /**
+   * Gather every `code` section into one closed "For your developer" block
+   * after the rest of the lesson (practice-first courses, 2026-12-14), so the
+   * lesson reads as design and the code is still there to hand over.
+   */
+  collapseCode?: boolean;
 }
 
 // Restrained "outline" shell for the few blocks that are genuinely set apart
@@ -868,7 +874,7 @@ const renderSection = (
   }
 };
 
-export default function LessonRenderer({ sections, afterIntro }: LessonRendererProps) {
+export default function LessonRenderer({ sections, afterIntro, collapseCode = false }: LessonRendererProps) {
   const headingIds = buildHeadingIdMap(sections);
   // No wrapper rhythm — each section carries its own margins (a larger gap
   // before an h2, tighter within a group) so content visually groups under
@@ -881,12 +887,26 @@ export default function LessonRenderer({ sections, afterIntro }: LessonRendererP
   // remembered to add the class.
   return (
     <div className="lesson-prose">
-      {sections.flatMap((section, index) => [
+      {sections.flatMap((section, index) => collapseCode && section.type === 'code' ? [] : [
         <React.Fragment key={`section-${index}`}>{renderSection(section, index, headingIds)}</React.Fragment>,
         ...(index === 0 && section.type === 'intro' && afterIntro
           ? [<React.Fragment key="after-intro">{afterIntro}</React.Fragment>]
           : []),
       ])}
+      {collapseCode && sections.some((x) => x.type === 'code') && (
+        <details className="group mb-8 rounded-card border border-border-primary">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-snug px-default py-snug text-base font-semibold text-text-primary">
+            For your developer
+            <span aria-hidden="true" className="text-text-secondary transition-transform duration-150 ease-out group-open:rotate-180 motion-reduce:transition-none">
+              ⌄
+            </span>
+          </summary>
+          <div className="dev-block-body px-default pb-default">
+            <p className="mb-default text-sm text-text-secondary">The code behind this lesson, ready to pass to whoever builds it.</p>
+            {sections.map((x, k) => (x.type === 'code' ? renderSection(x, k, headingIds) : null))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }

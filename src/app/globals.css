@@ -1422,3 +1422,16 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   80% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--dx), 420px) rotate(var(--rot)); }
 }
+
+/* "For your developer" opens with a short fade and rise instead of popping in
+   (2026-12-14); nothing for readers who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > .dev-block-body {
+    animation: dev-block-in 180ms ease-out both;
+  }
+}
+
+@keyframes dev-block-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
