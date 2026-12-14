@@ -22,6 +22,20 @@ function FlightCard() {
   );
 }
 
+function VoiceOrb() {
+  return (
+    <span aria-hidden className="mx-auto mt-tight flex h-16 w-16 items-center justify-center rounded-pill bg-demo-brand-subtle">
+      <span className="h-8 w-8 rounded-pill bg-demo-brand" />
+    </span>
+  );
+}
+
+function Spoken({ children }: { children: string }) {
+  return <span className="text-center text-sm italic text-demo-muted">Speaking: “{children}”</span>;
+}
+
+const DELIVERY = 'Can you move my delivery to Saturday?';
+
 const BURNT_RICE = 'My rice burnt on the bottom again. What am I doing wrong?';
 
 export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
@@ -219,5 +233,169 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     notes: [[{ text: 'Why euros?', x: '40%', y: '62%' }], [{ text: 'You can see it', x: '24%', y: '26%' }]],
     good: 1,
     pattern: { slug: 'selective-memory', name: 'Selective Memory' },
+  },
+
+  'error-handling-and-fallback-design': {
+    id: `${C}/error-handling-and-fallback-design`,
+    topic: 'When it fails',
+    setup: 'You typed a message to the shop’s assistant, and the connection dropped.',
+    screens: [
+      <Frame key="a" product="Shop · Help" input={DELIVERY} inputEnd={<Chip solid>Send</Chip>}>
+        <AiBubble>Hi, I can help with orders and deliveries.</AiBubble>
+        <span className="self-end rounded-input border border-demo-border px-snug py-tight text-sm">
+          Couldn’t send. <span className="font-semibold text-demo-brand-strong underline">Try again</span>
+        </span>
+      </Frame>,
+      <Frame key="b" product="Shop · Help" input="Message">
+        <AiBubble>Hi, I can help with orders and deliveries.</AiBubble>
+        <span className="mt-auto self-center rounded-pill bg-demo-text px-snug py-1 text-sm text-demo-surface">
+          Something went wrong
+        </span>
+      </Frame>,
+    ],
+    labels: [
+      'A note saying it could not send, with Try again, and your message still in the box',
+      'A Something went wrong banner, and the message box is empty',
+    ],
+    verdicts: [
+      'One tap sends it again, nothing lost.',
+      'Your message is gone, so you type it all again.',
+    ],
+    notes: [[{ text: 'Still in the box', x: '30%', y: '74%' }], [{ text: 'Your message is gone', x: '24%', y: '86%' }]],
+    good: 0,
+    pattern: { slug: 'error-recovery', name: 'Error Recovery' },
+  },
+
+  'voice-interface-design-patterns': {
+    id: `${C}/voice-interface-design-patterns`,
+    topic: 'Voice',
+    setup: 'You asked your phone out loud for a pizza place nearby. This is what you see and hear.',
+    screens: [
+      <Frame key="a" product="Voice">
+        <VoiceOrb />
+        <span className="text-center font-semibold">“Find a pizza place near me”</span>
+        <Spoken>
+          I found seven: Napoli Corner, Slice House, Forno 22, Luigi’s, Pizza Pilgrims, Crust and Co, and Mama Rosa.
+        </Spoken>
+      </Frame>,
+      <Frame key="b" product="Voice">
+        <VoiceOrb />
+        <span className="text-center font-semibold">“Find a pizza place near me”</span>
+        <Spoken>I found seven. The closest three are on screen.</Spoken>
+        <span className="flex flex-col gap-1 text-sm">
+          <span className="rounded-input border border-demo-border px-snug py-1">Napoli Corner · 4 min walk</span>
+          <span className="rounded-input border border-demo-border px-snug py-1">Slice House · 6 min walk</span>
+          <span className="rounded-input border border-demo-border px-snug py-1">Forno 22 · 9 min walk</span>
+        </span>
+      </Frame>,
+    ],
+    labels: [
+      'It reads out seven names, with nothing on the screen but the listening circle',
+      'It says the closest three are on screen, and lists them with walking times',
+    ],
+    verdicts: [
+      'Seven names read aloud, and you remember none of them.',
+      'A short answer out loud, and the list where you can see it.',
+    ],
+    notes: [[{ text: 'Seven names, nothing to see', x: '14%', y: '84%' }], [{ text: 'The list is on screen', x: '30%', y: '58%' }]],
+    good: 1,
+    pattern: { slug: 'multimodal-interaction', name: 'Multimodal Interaction' },
+  },
+
+  'accessibility-in-conversational-ui': {
+    id: `${C}/accessibility-in-conversational-ui`,
+    topic: 'Everyone can follow',
+    setup: 'A reader who cannot tell colours apart is checking what the pharmacy assistant said.',
+    screens: [
+      <Frame key="a" product="Pharmacy" input="Message">
+        <span className="self-end text-sm text-demo-muted">You</span>
+        <UserBubble>Can I take this with ibuprofen?</UserBubble>
+        <span className="text-sm text-demo-muted">Assistant</span>
+        <AiBubble>Yes, but not on an empty stomach. Ask your pharmacist if you take it daily.</AiBubble>
+      </Frame>,
+      <Frame key="b" product="Pharmacy" input="Message">
+        <span className="self-end rounded-card bg-demo-brand-border px-snug py-tight text-demo-surface">
+          Can I take this with ibuprofen?
+        </span>
+        <span className="self-start rounded-card bg-demo-brand-subtle px-snug py-tight">
+          Yes, but not on an empty stomach. Ask your pharmacist if you take it daily.
+        </span>
+      </Frame>,
+    ],
+    labels: [
+      'Each message is labelled You or Assistant, in clear dark text',
+      'Messages told apart only by pale colours, one in light text on a light fill',
+    ],
+    verdicts: [
+      'Anyone can tell who said what, whatever they can see.',
+      'Without colour there is no telling who said what, and one line is hard to read at all.',
+    ],
+    notes: [[{ text: 'Says who is speaking', x: '8%', y: '44%' }], [{ text: 'Colour only, hard to read', x: '24%', y: '30%' }]],
+    good: 0,
+    pattern: { slug: 'universal-access-patterns', name: 'Universal Access Patterns' },
+  },
+
+  'putting-it-all-together-architecture-checklist': {
+    id: `${C}/putting-it-all-together-architecture-checklist`,
+    topic: 'When it is wrong',
+    setup: 'The garden centre’s assistant gave you the wrong opening hours.',
+    screens: [
+      <Frame key="a" product="Garden centre" input="Message">
+        <UserBubble>Are you open on Sunday?</UserBubble>
+        <AiBubble>Yes, Sunday 9 am to 6 pm.</AiBubble>
+      </Frame>,
+      <Frame key="b" product="Garden centre" input="Message">
+        <UserBubble>Are you open on Sunday?</UserBubble>
+        <AiBubble>Yes, Sunday 9 am to 6 pm.</AiBubble>
+        <span className="flex items-center gap-tight text-sm text-demo-muted">
+          Was this right? <Chip>Yes</Chip>
+          <Chip>No, it’s wrong</Chip>
+        </span>
+      </Frame>,
+    ],
+    labels: ['The answer, with no way to say it was wrong', 'The same answer, asking Was this right, with Yes and No buttons'],
+    verdicts: [
+      'It will keep telling everyone the wrong hours.',
+      'One tap tells the team the hours are wrong, so it gets fixed.',
+    ],
+    notes: [[{ text: 'No way to flag it', x: '30%', y: '58%' }], [{ text: 'Tell them it’s wrong', x: '40%', y: '64%' }]],
+    good: 1,
+    pattern: { slug: 'feedback-loops', name: 'Feedback Loops' },
+  },
+
+  'agentic-conversational-ui-when-ai-takes-actions': {
+    id: `${C}/agentic-conversational-ui-when-ai-takes-actions`,
+    topic: 'Before it acts',
+    setup: 'You asked the assistant to send the March figures to Sarah.',
+    screens: [
+      <Frame key="a" product="Mail assistant" input="Message">
+        <UserBubble>Send the March figures to Sarah.</UserBubble>
+        <span className="flex flex-col gap-tight rounded-input border border-demo-border p-snug text-sm">
+          <span>
+            I’ll email <span className="font-semibold">Sarah Khan</span> with{' '}
+            <span className="font-semibold">March-figures.xlsx</span> attached.
+          </span>
+          <span className="flex gap-tight">
+            <Chip solid>Send</Chip>
+            <Chip>Edit</Chip>
+          </span>
+        </span>
+      </Frame>,
+      <Frame key="b" product="Mail assistant" input="Message">
+        <UserBubble>Send the March figures to Sarah.</UserBubble>
+        <AiBubble>Done! Email sent to Sarah.</AiBubble>
+      </Frame>,
+    ],
+    labels: [
+      'A preview naming Sarah Khan and the file, with Send and Edit',
+      'Done, email sent to Sarah, already gone',
+    ],
+    verdicts: [
+      'You check which Sarah and which file before anything leaves.',
+      'It has already gone, and you are not sure which Sarah got it.',
+    ],
+    notes: [[{ text: 'Check before it sends', x: '30%', y: '72%' }], [{ text: 'Which Sarah?', x: '30%', y: '50%' }]],
+    good: 0,
+    pattern: { slug: 'intent-preview', name: 'Intent Preview' },
   },
 };
