@@ -16,6 +16,8 @@ const P = {
   memory: { slug: 'selective-memory', name: 'Selective Memory' },
   errors: { slug: 'error-recovery', name: 'Error Recovery' },
   multimodal: { slug: 'multimodal-interaction', name: 'Multimodal Interaction' },
+  access: { slug: 'universal-access-patterns', name: 'Universal Access Patterns' },
+  feedback: { slug: 'feedback-loops', name: 'Feedback Loops' },
 };
 
 /** "Use a button for “x”." when there is a moment, "Use a button." when blank. */
@@ -356,6 +358,124 @@ export const CONVERSATIONAL_UI_YOUR_TURNS: Record<string, YourTurnData> = {
       if (!busy) return 'text';
       if (!transcript) return 'transcript';
       return short ? 'voice' : 'screen';
+    },
+  },
+
+  'accessibility-in-conversational-ui': {
+    id: `${C}/accessibility-in-conversational-ui`,
+    prompt: 'Which chat?',
+    placeholder: 'Pharmacy help chat',
+    questions: [
+      'Does each message say who sent it, not just by colour?',
+      'Does a screen reader read out new messages as they arrive?',
+      'Can you send, pick a suggestion and retry with only the keyboard?',
+    ],
+    outcomes: [
+      {
+        id: 'ok',
+        title: () => 'More people can use this chat.',
+        body: 'Labels, announcements and keyboard all work. Check contrast in the bubbles next: white text on light colours usually fails.',
+        pattern: P.access,
+      },
+      {
+        id: 'label',
+        title: () => 'Label who said what.',
+        body: 'Give each message a label a screen reader reads, like “Assistant said”, and keep the side difference too. Colour alone leaves some people guessing.',
+        pattern: P.access,
+      },
+      {
+        id: 'announce',
+        title: () => 'Have new messages read out.',
+        body: 'Mark the message list so screen readers announce each new reply, and announce “Assistant is typing” as a status. Otherwise answers arrive in silence.',
+        pattern: P.access,
+      },
+      {
+        id: 'keyboard',
+        title: () => 'Make it work from the keyboard.',
+        body: 'Enter sends, Shift+Enter adds a line, Tab reaches every suggestion and Try again, and the cursor goes back to the input after sending.',
+        pattern: P.access,
+      },
+    ],
+    decide: firstNo(['label', 'announce', 'keyboard'], 'ok'),
+  },
+
+  'putting-it-all-together-architecture-checklist': {
+    id: `${C}/putting-it-all-together-architecture-checklist`,
+    prompt: 'What are you about to launch?',
+    placeholder: 'Plant advisor for a garden centre',
+    questions: [
+      'Can people see what it reads, like the page or their account?',
+      'Can they say an answer was wrong, right on the reply?',
+      'Does someone look at those reports every week?',
+    ],
+    outcomes: [
+      {
+        id: 'ready',
+        title: about('Ready to launch'),
+        body: 'People can see what it reads, flag what’s wrong, and someone acts on it. Ship the simplest version and add what you watch people need.',
+        pattern: P.feedback,
+      },
+      {
+        id: 'sight',
+        title: () => 'Show what it reads first.',
+        body: 'Add a line people can see while they use it: “Reading this page and your order history.” It’s the check most launches miss.',
+        pattern: P.context,
+      },
+      {
+        id: 'report',
+        title: () => 'Add a way to say it was wrong.',
+        body: 'Put a thumbs down or “Was this right?” on every reply, with a short reason. Without it, wrong answers go unseen.',
+        pattern: P.feedback,
+      },
+      {
+        id: 'loop',
+        title: () => 'Give the reports an owner.',
+        body: 'Reports nobody reads don’t fix anything. Pick a person and a weekly time to read them before you launch.',
+        pattern: P.feedback,
+      },
+    ],
+    decide: firstNo(['sight', 'report', 'loop'], 'ready'),
+  },
+
+  'agentic-conversational-ui-when-ai-takes-actions': {
+    id: `${C}/agentic-conversational-ui-when-ai-takes-actions`,
+    prompt: 'What will it do on its own?',
+    placeholder: 'Send a follow-up email to a client',
+    questions: [
+      'Can it be undone after it happens?',
+      'Does it only affect the person asking?',
+      'Does it show what it’s about to do before doing it?',
+    ],
+    outcomes: [
+      {
+        id: 'act',
+        title: about('Let it act, then show Undo'),
+        body: 'It can be reversed and only touches them, so asking first just slows them down. Do it, then show what it did with an Undo right there.',
+        pattern: P.preview,
+      },
+      {
+        id: 'preview',
+        title: about('Preview it first'),
+        body: 'This can’t be taken back, or it reaches other people. Show a card with what it’s about to do, and Approve, Edit and Cancel, before anything happens.',
+        pattern: P.preview,
+      },
+      {
+        id: 'ready',
+        title: about('It asks first, which is right'),
+        body: 'Keep the preview in the conversation, not a pop-up, and leave a record afterwards: what it did and what it used.',
+        pattern: P.preview,
+      },
+      {
+        id: 'others',
+        title: () => 'Think about the other people.',
+        body: 'The person asking approved it, but it reaches someone else. Make sure they can tell it came from an assistant, and what it used.',
+        pattern: P.preview,
+      },
+    ],
+    decide: ([undo, onlyThem, previews]) => {
+      if (undo && onlyThem) return 'act';
+      if (!previews) return 'preview';
+      return onlyThem ? 'ready' : 'others';
     },
   },
 };

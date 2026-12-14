@@ -14,8 +14,9 @@ function combos(n: number): boolean[][] {
 }
 
 describe('Your turn data', () => {
-  // Switched on once lessons 1 to 11 are all written (plan Task 7).
-  it.todo('covers lessons 1 to 11 of Conversational UI and not lesson 12');
+  it('covers lessons 1 to 11 of Conversational UI and not lesson 12', () => {
+    expect(Object.keys(YOUR_TURNS[COURSE]).sort()).toEqual(lessons.slice(0, 11).sort());
+  });
 
   it('keys every entry by a real lesson and names it course/lesson', () => {
     for (const { course, lesson, data } of entries) {
