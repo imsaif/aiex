@@ -31,6 +31,37 @@ import { trackAuditEvent } from '@/lib/audit/analytics';
 
 const FADE_MS = 160;
 
+// Confetti for a perfect score: fixed spread so server and browser agree.
+const CONFETTI = Array.from({ length: 28 }, (_, k) => ({
+  left: `${(k * 37) % 100}%`,
+  dx: `${((k * 53) % 120) - 60}px`,
+  rot: `${((k * 97) % 540) - 270}deg`,
+  delay: `${(k * 71) % 400}ms`,
+  dur: `${1300 + ((k * 131) % 700)}ms`,
+  colour: ['bg-status-success', 'bg-status-warning', 'bg-demo-brand-border', 'bg-background-primary'][k % 4],
+  shape: k % 3 === 0 ? 'h-2 w-2 rounded-pill' : 'h-3 w-1.5',
+}));
+
+function Confetti() {
+  return (
+    <span data-testid="ship-confetti" aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {CONFETTI.map((c, k) => (
+        <span
+          key={k}
+          className={`ship-confetti-piece absolute top-0 ${c.shape} ${c.colour}`}
+          style={{
+            left: c.left,
+            ['--dx' as string]: c.dx,
+            ['--rot' as string]: c.rot,
+            ['--delay' as string]: c.delay,
+            ['--dur' as string]: c.dur,
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+
 
 export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }) {
   const [index, setIndex] = useState(0);
@@ -142,9 +173,10 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
       >
         {finished ? (
           <div
-            className="flex min-h-[20rem] flex-1 flex-col items-start justify-center gap-loose rounded-card bg-text-primary p-roomy text-background-primary sm:p-12"
+            className="relative flex min-h-[20rem] flex-1 flex-col items-start justify-center gap-loose overflow-hidden rounded-card bg-text-primary p-roomy text-background-primary sm:p-12"
             aria-live="polite"
           >
+            {score === rounds.length && <Confetti />}
             <p className="type-display font-black leading-none" data-testid="ship-score">
               <span className="sr-only">You picked the pattern </span>
               {score} of {rounds.length}

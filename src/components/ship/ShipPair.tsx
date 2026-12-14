@@ -21,6 +21,31 @@ import type { ShipNote, ShipRoundData } from './types';
 
 const LETTERS = ['A', 'B'] as const;
 
+// Eight dots thrown out from the tick on a right pick.
+const BURST = Array.from({ length: 8 }, (_, k) => {
+  const a = (k / 8) * Math.PI * 2;
+  return { dx: `${Math.round(Math.cos(a) * 22)}px`, dy: `${Math.round(Math.sin(a) * 22)}px` };
+});
+const BURST_COLOURS = ['bg-status-success', 'bg-status-warning', 'bg-demo-brand', 'bg-status-success'];
+
+/** The tick under a right pick: it pops in and throws a few dots. */
+function Burst() {
+  return (
+    <span data-testid="ship-burst" aria-hidden className="relative flex">
+      <span className="ship-pop flex">
+        <Mark good />
+      </span>
+      {BURST.map((d, k) => (
+        <span
+          key={k}
+          className={`ship-burst-dot pointer-events-none absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-pill ${BURST_COLOURS[k % BURST_COLOURS.length]}`}
+          style={{ ['--dx' as string]: d.dx, ['--dy' as string]: d.dy }}
+        />
+      ))}
+    </span>
+  );
+}
+
 function Mark({ good, small = false }: { good: boolean; small?: boolean }) {
   return (
     <span
@@ -46,6 +71,7 @@ function Option({
   revealed,
   isGood,
   onPick,
+  notesBelow,
 }: {
   letter: string;
   screen: ReactNode;
@@ -56,6 +82,7 @@ function Option({
   revealed: boolean;
   isGood: boolean;
   onPick: () => void;
+  notesBelow: boolean;
 }) {
   return (
     <div className="flex flex-col">
@@ -76,7 +103,7 @@ function Option({
         <span aria-hidden className="relative flex flex-1 flex-col overflow-hidden rounded-card">
           {screen}
           {/* The details that decide it, pinned on once a pick is made. */}
-          {notes.map((n, k) => (
+          {!notesBelow && notes.map((n, k) => (
             <span
               key={n.text}
               data-cursor-point={revealed ? '' : undefined}
@@ -90,23 +117,36 @@ function Option({
             </span>
           ))}
         </span>
-        {/* Sits in the window's title bar, top right. */}
+        {/* The screen's letter, in the window's title bar, top right. */}
         <span className="absolute right-snug top-1.5 flex items-center gap-tight">
-          {revealed && (
-            <span
-              className={`rounded-pill px-snug py-0.5 text-sm font-medium text-text-primary ${
-                isGood ? 'bg-status-success/20' : 'bg-status-error/20'
-              }`}
-            >
-              {isGood ? 'Ships' : 'Doesn’t ship'}
-              {picked ? ' · your pick' : ''}
-            </span>
-          )}
           <span className="flex h-6 w-6 items-center justify-center rounded-pill bg-text-primary text-sm font-bold text-background-primary">
             {letter}
           </span>
         </span>
       </button>
+
+      {/* The verdict, outside the app window so it reads as ours, not the
+          product's (2026-12-14: in the title bar it looked like app UI).
+          The row always takes its height, so the reveal moves nothing. */}
+      <p className="mt-tight flex min-h-[1.75rem] items-center gap-tight text-sm text-text-secondary">
+        {revealed && (
+          <>
+            {isGood && picked ? <Burst /> : <Mark good={isGood} />}
+            <span className="font-semibold text-text-primary">{isGood ? 'Ships' : 'Doesn’t ship'}</span>
+            {picked && (
+              <>
+                <span aria-hidden>·</span>
+                <span>Your pick</span>
+              </>
+            )}
+          </>
+        )}
+      </p>
+      {/* Lessons: the deciding details as a line under the verdict, since
+          their screens are too full of text to pin notes on at every width. */}
+      {notesBelow && (
+        <p className="min-h-[1.5rem] pl-7 text-sm text-text-secondary">{revealed && notes.map((n) => n.text).join(' · ')}</p>
+      )}
 
       {/* Verdict, for screen readers: on screen the pinned notes say it. */}
       {revealed && <p className="sr-only">{verdict}</p>}
@@ -129,10 +169,13 @@ export function ShipPair({
   round,
   pick,
   onPick,
+  notesBelow = false,
 }: {
   round: ShipRoundData;
   pick: 0 | 1 | null;
   onPick: (i: 0 | 1) => void;
+  /** Show the notes as text under each screen instead of pinned on it. */
+  notesBelow?: boolean;
 }) {
   const revealed = pick !== null;
   const slider = useRef<HTMLDivElement>(null);
@@ -210,6 +253,7 @@ export function ShipPair({
               revealed={revealed}
               isGood={i === round.good}
               onPick={() => onPick(i as 0 | 1)}
+              notesBelow={notesBelow}
             />
           </div>
         ))}

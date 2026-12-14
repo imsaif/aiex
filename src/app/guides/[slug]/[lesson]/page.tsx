@@ -508,6 +508,10 @@ export default async function LessonPage({ params }: LessonPageProps) {
                     data-course-chrome="scroll"
                   >
                     <OnThisPage headings={headings} />
+                    {/* Under the page links: a way to the round from anywhere in the lesson. */}
+                    {getLessonRound(courseSlug, lessonSlug) && (
+                      <LessonRoundJump course={courseSlug} lesson={lessonSlug} variant="rail" />
+                    )}
                   </div>
                 </aside>
               </div>

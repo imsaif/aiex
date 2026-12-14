@@ -96,7 +96,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
       'You have to guess what it knows and what it can do.',
       'You know straight away what to ask, and what it is looking at.',
     ],
-    notes: [[{ text: 'Can do what?', x: '30%', y: '40%' }], [{ text: 'It sees your statement', x: '22%', y: '42%' }]],
+    notes: [[{ text: 'Can do what?', x: '30%', y: '40%' }], [{ text: 'It sees your statement', x: '22%', y: '62%' }]],
     good: 1,
     pattern: { slug: 'contextual-assistance', name: 'Contextual Assistance' },
   },

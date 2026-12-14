@@ -65,7 +65,7 @@ export function LessonShipRound({ course, lesson }: { course: string; lesson: st
       </h2>
       <p className="type-body mb-loose text-text-secondary">{round.setup}</p>
 
-      <ShipPair round={round} pick={pick} onPick={choose} />
+      <ShipPair round={round} pick={pick} onPick={choose} notesBelow />
 
       <div aria-live="polite" className="mt-loose flex min-h-[2.75rem] flex-wrap items-center gap-snug">
         {revealed ? (

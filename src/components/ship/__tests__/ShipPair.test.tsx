@@ -28,4 +28,29 @@ describe('ShipPair', () => {
     expect(tabs[round.good]).toHaveAccessibleName(/ships$/);
     expect(tabs[1 - round.good]).toHaveAccessibleName(/doesn.t ship$/);
   });
+
+  it('says the verdict under each screen, outside the app window', () => {
+    render(<ShipPair round={round} pick={round.good} onPick={() => {}} />);
+    const mine = screen.getByText('Your pick');
+    expect(mine.closest('button')).toBeNull();
+    expect(screen.getByText('Ships').closest('button')).toBeNull();
+    expect(screen.getByText('Doesn’t ship').closest('button')).toBeNull();
+  });
+
+  it('celebrates a right pick with a small burst', () => {
+    render(<ShipPair round={round} pick={round.good} onPick={() => {}} />);
+    expect(screen.getByTestId('ship-burst')).toBeInTheDocument();
+  });
+
+  it('does not celebrate a wrong pick', () => {
+    render(<ShipPair round={round} pick={(1 - round.good) as 0 | 1} onPick={() => {}} />);
+    expect(screen.queryByTestId('ship-burst')).toBeNull();
+  });
+
+  it('can put the notes under the screens instead of on them', () => {
+    const { container } = render(<ShipPair round={round} pick={round.good} onPick={() => {}} notesBelow />);
+    expect(container.querySelector('[data-cursor-point]')).toBeNull();
+    const note = screen.getByText(new RegExp(round.notes[round.good][0].text));
+    expect(note.closest('button')).toBeNull();
+  });
 });

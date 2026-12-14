@@ -60,6 +60,7 @@ describe('ShipRound', () => {
       advance();
     });
     expect(screen.getByTestId('ship-score')).toHaveTextContent(`You picked the pattern ${n - 1} of ${n} times.`);
+    expect(screen.queryByTestId('ship-confetti')).toBeNull();
     // The one missed round is suggested as the place to start.
     expect(screen.getByRole('link', { name: new RegExp(`Start with ${SHIP_ROUNDS[n - 1].pattern.name}`) })).toHaveAttribute(
       'href',
@@ -79,6 +80,7 @@ describe('ShipRound', () => {
       advance();
     });
     expect(screen.getByRole('link', { name: /Pick a free course/ })).toHaveAttribute('href', '/guides');
+    expect(screen.getByTestId('ship-confetti')).toBeInTheDocument();
   });
 
   it('lets a player go back, see the earlier answer and change it', () => {
