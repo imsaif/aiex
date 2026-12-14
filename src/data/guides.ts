@@ -10480,6 +10480,454 @@ Audience: Early-stage VCs in the design-tools space.`,
     ]
   },
   {
+    "id": "claude-explore-course",
+    "slug": "claude-explore-guide",
+    "title": "Claude Explore Course",
+    "description": "Explore is a new page in Claude for finding artifacts other people made and copying them into your own workspace. Learn what Make your own actually copies, why sharing with your company is not always enough to get listed, and what the featured artifacts have in common.",
+    "excerpt": "A 4-lesson path through Claude's Explore page, written from real use in a company workspace in its first week. Covers the two tabs, the copy flow step by step, the admin setting that decides what gets listed, and what makes an artifact worth copying.",
+    "tool": "Claude Explore",
+    "useCase": "Learning Path",
+    "skillLevel": "Beginner",
+    "designDomain": "UX Design",
+    "readTime": 14,
+    "author": "Design Team",
+    "publishedDate": "2026-12-12",
+    "lastUpdatedDate": "2026-12-12",
+    "status": "ready",
+    "thumbnail": "/images/logos/simple-icons/anthropic.svg",
+    "tags": [
+      "claude-explore",
+      "anthropic",
+      "artifacts",
+      "learning-path",
+      "sharing",
+      "collaboration"
+    ],
+    "relatedPatterns": [
+      "collaborative-ai",
+      "trust-calibration",
+      "safe-exploration"
+    ],
+    "lessonCount": 4,
+    "content": "",
+    "lessons": [
+      {
+        "id": "lesson-1",
+        "title": "What Explore Is",
+        "duration": 3,
+        "order": 1,
+        "module": "foundations",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "Explore is a gallery of working artifacts you can use as they are, or copy and change."
+          },
+          {
+            "type": "text",
+            "content": "Anthropic shipped Explore in beta on December 9, 2026. It sits in the Claude sidebar with a Beta badge, between Design and Plugins, and it works on the web and in Claude Desktop, not on mobile."
+          },
+          {
+            "type": "text",
+            "content": "Everything on it is an artifact: a dashboard, a calculator, a birthday card, a 3D city made of spreadsheet numbers. You are not looking at screenshots. Each one is the real, working thing, and one button gives you your own copy."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-1/featured-carousel.mp4",
+            "alt": "The top of the Explore page, sped up: a large carousel cycles through featured artifacts including a photo editor called Vignette, an interactive film about the Battle of Trafalgar and a signable birthday card, with the maker's name and an Open button underneath.",
+            "label": "The featured carousel on the Everyone tab, sped up. Every slide is a live artifact, not a video of one."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Two tabs, two different things"
+          },
+          {
+            "type": "table",
+            "rows": [
+              {
+                "label": "Your company's tab",
+                "content": "Named after your organization. Artifacts your teammates made and added to Explore. Only on Team and Enterprise plans, and only if your admin has it switched on."
+              },
+              {
+                "label": "Everyone",
+                "content": "A small collection Anthropic picked. During the beta nobody can submit to it. On the web it can be browsed with or without signing in, except in the EU and the UK."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "How the Everyone tab is laid out"
+          },
+          {
+            "type": "text",
+            "content": "Under the carousel, a picker reads: I'm in the mood for anything. Below it, artifacts are grouped by what they are for, not by who made them: Team tools, Creative tools and Personal tools."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-1/mood-collections.webp",
+            "alt": "The Explore page with a heading reading I'm in the mood for anything, above three cards: Team tools, plan work and celebrate wins together; Creative tools, play with photos, color, and type; Personal tools, handy helpers for everyday projects.",
+            "label": "Browse by mood, then by purpose. It is closer to a shop window than a search results page."
+          },
+          {
+            "type": "text",
+            "content": "Further down come themed collections, such as Learning about the world around us and Places you can step into. Each card shows a preview, a title, one plain line about what you can do with it, and the maker."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-1/collection-cards.webp",
+            "alt": "A collection titled Learning about the world around us, with three cards: Deep Time, a geological simulator; Living Cutaways, animated cross sections of famous buildings; and Kerr Black Hole, a ray-traced black hole you can orbit.",
+            "label": "A collection. Notice that every description says what you can do, not what the thing is."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "The detail view"
+          },
+          {
+            "type": "text",
+            "content": "Click any artifact and it opens full size, still working, with a panel on the right. That panel is where the decisions are."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-1/detail-view.webp",
+            "alt": "An artifact opened from Explore. On the left the Signable E-Card loads with the title The Birthday Spectacular. On the right: the maker Felix Rieseberg, at Anthropic, edited Dec 9; a one-line description; a Make your own button, a heart with 2.2K, and a copy-link button; then Created by Anthropic staff, Learn more, Report; then Prompt to try, with the original prompt and a Try in Claude link.",
+            "label": "The detail view: maker, pitch, Make your own, a like count, Report, and the prompt that made it."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Make your own: copies the working artifact into your workspace",
+              "The heart: a like count, so you can see what other people found useful",
+              "Report: for anything that should not be there",
+              "Prompt to try: the maker's original prompt, with Try in Claude to start fresh from it"
+            ]
+          },
+          {
+            "type": "callout",
+            "calloutType": "info",
+            "title": "Not available everywhere",
+            "content": "Explore is not available in HIPAA-ready organizations, and some settings are limited for organizations using customer-managed keys or zero data retention. If you cannot see it on a Team or Enterprise plan, your admin may have it switched off.",
+            "icon": "info"
+          },
+          {
+            "type": "completion",
+            "title": "You know what Explore is",
+            "items": [
+              "Know the difference between your company's tab and Everyone",
+              "Know every card is a working artifact",
+              "Know what the detail panel offers"
+            ],
+            "message": "Next: copy one and make it yours."
+          }
+        ]
+      },
+      {
+        "id": "lesson-2",
+        "title": "Make Your Own: What a Copy Gets You",
+        "duration": 4,
+        "order": 2,
+        "module": "workflows",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "Make your own gives you a working copy you can change, not a picture of one."
+          },
+          {
+            "type": "text",
+            "content": "Every featured artifact has two buttons side by side: Open, which uses it as it is, and Make your own, which copies it. The example here is Sheet City, a real spreadsheet whose numbers rise into a city of towers."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-2/featured-artifact.webp",
+            "alt": "A featured artifact panel for Sheet City, by Felix Rieseberg, described as a real spreadsheet whose numbers rise into a city of towers, with Open and Make your own buttons beside a 3D preview of spreadsheet cells as buildings.",
+            "label": "Open uses it. Make your own copies it."
+          },
+          {
+            "type": "steps",
+            "steps": [
+              {
+                "number": 1,
+                "title": "Click Make your own",
+                "content": "On the featured panel or in the detail view. Both do the same thing."
+              },
+              {
+                "number": 2,
+                "title": "Read the confirmation",
+                "content": "A window asks you to check that you trust the artifact before using your copy, and names the maker. Your copy links back to theirs, so the credit travels with it."
+              },
+              {
+                "number": 3,
+                "title": "Your copy opens",
+                "content": "It opens straight away under the same name with (Copy) on the end, and a note reads: You're now viewing your copy. It also goes to the top of your recents."
+              },
+              {
+                "number": 4,
+                "title": "Change it",
+                "content": "Use the Chat button to ask Claude for changes, or work the artifact directly. It is private to you until you share it."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-2/confirm-copy.webp",
+            "alt": "A dialog reading: Make your own copy of Sheet City? Check that you trust it before using your copy. Below, @felix, made this artifact, your copy links back to it. Buttons: Cancel and Make your own.",
+            "label": "The trust check. A copy runs the maker's code, so copy from people you would trust with a file."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Proof that it really works"
+          },
+          {
+            "type": "text",
+            "content": "In the copy, click a rooftop, type a number and press Enter. Here, rent per month goes from 2,400 to 3,000. Every rent building rises to match, and the profit row drops: minus 340 becomes minus 940, and 540 becomes minus 60. One input changed and the whole sheet followed."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-2/copy-before.webp",
+            "alt": "Sheet City in your own copy with 3000 being typed into the rent per month cell. The buildings have not changed yet, and the profit row still reads minus 340 and minus 240.",
+            "label": "Typing 3,000 into rent per month. Nothing has recalculated yet: profit still reads minus 340."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-2/copy-after.webp",
+            "alt": "The same copy after typing 3,000 into rent per month: the rent row of buildings has risen and the profit row has dropped, with values such as minus 940 and minus 840.",
+            "label": "After pressing Enter. The rent row rises and the profit row falls with it."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "What comes across, and what does not"
+          },
+          {
+            "type": "list",
+            "items": [
+              "The artifact's files always come across. That is the working thing itself",
+              "From the Everyone tab, saved data does not. Copying the birthday card gave a note reading: data from the original wasn't copied. You get the card, not the signatures already on it",
+              "From your own company's tab, saved data you can see does come across",
+              "Comments never come across, and some uploaded files may not"
+            ]
+          },
+          {
+            "type": "callout",
+            "calloutType": "tip",
+            "title": "Two routes, not one",
+            "content": "Make your own copies the finished artifact. Try in Claude, under Prompt to try in the detail view, starts a new conversation from the maker's original prompt instead. Copy when you want the thing. Start from the prompt when you want something like it, built your way.",
+            "icon": "tip"
+          },
+          {
+            "type": "completion",
+            "title": "You can make one yours",
+            "items": [
+              "Know the four steps of Make your own",
+              "Know a copy is a working artifact you can change",
+              "Know public copies arrive without their saved data"
+            ],
+            "message": "Next: getting your own work onto Explore."
+          }
+        ]
+      },
+      {
+        "id": "lesson-3",
+        "title": "Getting Your Work on Explore",
+        "duration": 4,
+        "order": 3,
+        "module": "polish",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "Sharing an artifact with your company does not always put it on Explore. Your admin's setting decides."
+          },
+          {
+            "type": "text",
+            "content": "Open your company's tab for the first time and it may well be empty. The banner explains the deal: find what teammates shared, use it or copy it, and add or remove yours in Share."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-3/team-banner.webp",
+            "alt": "The company tab of Explore with a banner reading: See what your team is making. Find dashboards, docs, and tools your teammates shared. Use one as it is, or make your own copy. Add or remove yours in Share. Below, an empty state reads Share the first artifact, with a Create artifact button.",
+            "label": "An empty company tab. Nothing shows until something qualifies."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "What qualifies"
+          },
+          {
+            "type": "text",
+            "content": "Only artifacts shared with your whole organization, a group, or by public link can appear. Anything set to Only you never shows, whatever else you do."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "The setting that decides the rest"
+          },
+          {
+            "type": "text",
+            "content": "An owner picks one of three options under Organization settings, Artifacts, What shows on Explore. Ask yours which one you are on, because it changes what you have to do."
+          },
+          {
+            "type": "table",
+            "rows": [
+              {
+                "label": "All artifacts",
+                "content": "The Team default. Everything that qualifies shows, new and old. You only act to take something off."
+              },
+              {
+                "label": "New artifacts",
+                "content": "Shows artifacts made after the switch. Older ones wait in a private Add to Explore section until you add them."
+              },
+              {
+                "label": "Only what members add",
+                "content": "Nothing shows until its maker turns on Show on Explore, or an owner adds it."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Adding your own"
+          },
+          {
+            "type": "text",
+            "content": "Under the other two settings, the company tab can show a section only you can see: Add to Explore. It lists your artifacts that already qualify. Hover a card, click Add, and it moves up into the listing with your name and its last-edited date."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-3/company-tab-redrawn.webp",
+            "alt": "A redrawn company tab named AIUX: three listed artifacts at the top, a large Sign-up dashboard and two smaller cards, Pricing calculator and Design review guide, each with a maker and an edited date. Below, a dashed section titled Add to Explore, only you can see this section, holds four cards marked Shared with your organization, the first showing an Add button.",
+            "label": "Redrawn with example artifacts. Listed work at the top, your not-yet-listed work in the private section below."
+          },
+          {
+            "type": "text",
+            "content": "The same switch lives in Share. Open Share on any artifact and there is an Explore row under the access setting. On a copy, the window also carries the credit line: Based on the original, by its maker."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-3/share-window-redrawn.webp",
+            "alt": "A redrawn Share window for Signable E-Card (Copy): an invite field, the owner, access set to Only you with a Share with AIUX button, then rows for Explore and Export, and a line reading Based on Signable E-Card by @felix.",
+            "label": "Redrawn. The Explore row in Share, and the credit line every copy carries."
+          },
+          {
+            "type": "heading",
+            "level": "h3",
+            "content": "Taking something off"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Open the three-dot menu on its card in Explore and choose Remove from Explore, or turn off Show on Explore in Share",
+              "Removing it from Explore does not change who can open it. Anyone with access before still has it",
+              "If an admin removes your artifact, you cannot put it back yourself"
+            ]
+          },
+          {
+            "type": "callout",
+            "calloutType": "warning",
+            "title": "Listed means on display",
+            "content": "Adding an artifact does not widen who can open it, but it does put it in front of everyone at your company who browses. Before you add a work-in-progress, decide whether you want the whole company finding it.",
+            "icon": "warning"
+          },
+          {
+            "type": "text",
+            "content": "Featured spots are separate. Owners, admins and anyone they choose can feature up to 15 artifacts at the top of your company's tab. Makers are not told when their work is featured."
+          },
+          {
+            "type": "completion",
+            "title": "You can get your work listed",
+            "items": [
+              "Know only company-wide, group or link-shared artifacts qualify",
+              "Know which of the three admin settings you are on",
+              "Know how to add and remove your own"
+            ],
+            "message": "Next: what makes an artifact worth copying."
+          }
+        ]
+      },
+      {
+        "id": "lesson-4",
+        "title": "What Makes an Artifact Worth Copying",
+        "duration": 3,
+        "order": 4,
+        "module": "practices",
+        "sections": [
+          {
+            "type": "intro",
+            "content": "On Explore, the prompt behind your artifact is part of what you publish."
+          },
+          {
+            "type": "text",
+            "content": "At the bottom of the Everyone tab, a section called Make yours next puts a maker's original prompt into a message box, ready to send. Someone else's first step is your words."
+          },
+          {
+            "type": "image",
+            "src": "/images/guides/claude-explore-guide/lesson-4/make-yours-next.webp",
+            "alt": "A section titled Make yours next, start from a creator's prompt and change what you like. A message box holds the prompt: Make a birthday card my team can sign together. Below, the source artifact Signable E-Card by Felix Rieseberg, and thumbnails of other artifacts to start from.",
+            "label": "Make yours next: the prompt is the handoff."
+          },
+          {
+            "type": "text",
+            "content": "Look across the featured artifacts and the same habits show up every time. Use them as a checklist before you add anything to your company's tab."
+          },
+          {
+            "type": "list",
+            "items": [
+              "A title that names the thing. Sheet City, Kudos Garden, Team Standup. Not Untitled design or v3 final",
+              "One line that says what you can do with it. A geological simulator: create and simulate your own geological events over millions of years",
+              "A preview that does something in the first second. The carousel plays artifacts live, so a still opening screen loses to one that moves",
+              "A prompt someone else can reuse. Make a birthday card my team can sign together works for anyone. A prompt full of your project's names works for nobody",
+              "It works when it arrives empty. Public copies arrive without saved data, so give it sample content or an empty state that explains itself",
+              "A way to learn more. Sheet City carries a What is this? link to the explainer behind it"
+            ]
+          },
+          {
+            "type": "callout",
+            "calloutType": "tip",
+            "title": "Write the prompt like a brief",
+            "content": "Treat the prompt as the spec a stranger will build from. Say who it is for and what it has to do, and leave out what only makes sense inside your team. The detail view prints it under Prompt to try for anyone to reuse.",
+            "icon": "tip"
+          },
+          {
+            "type": "text",
+            "content": "Several of the showpieces, Sheet City among them, are built with HTML-in-Canvas, a new way for artifacts to mix ordinary page elements with 3D and drawn graphics. You do not need it to get listed, but it explains why the featured work looks the way it does."
+          },
+          {
+            "type": "completion",
+            "title": "Course complete",
+            "items": [
+              "Know the prompt travels with your artifact",
+              "Know the six habits featured artifacts share",
+              "Know to design for a copy that arrives empty"
+            ],
+            "message": "Course complete. The Claude Design course covers building the artifacts worth sharing."
+          },
+          {
+            "type": "further-reading",
+            "title": "Further reading",
+            "links": [
+              {
+                "title": "Use Explore to find and make your own artifacts",
+                "url": "https://support.claude.com/en/articles/18944521",
+                "source": "Claude Help Center"
+              },
+              {
+                "title": "Manage Explore on Team and Enterprise plans",
+                "url": "https://support.claude.com/en/articles/18944548",
+                "source": "Claude Help Center"
+              },
+              {
+                "title": "Explore is now in beta",
+                "url": "https://claude.com/changelog/explore-is-now-in-beta",
+                "source": "Claude changelog"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ai-evals-course",
     "slug": "ai-evals-for-designers",
     "title": "AI Evals for Designers",

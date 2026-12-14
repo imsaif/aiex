@@ -107,7 +107,7 @@ const COURSE_GROUPS: Array<{ label: string; slugs: string[] }> = [
     // Since Sept 2026 these three live inside Claude chat rather than as
     // separate apps, so they sit together.
     label: 'Inside Claude',
-    slugs: ['claude-design-learning-path', 'claude-docs-guide', 'claude-slides-guide'],
+    slugs: ['claude-design-learning-path', 'claude-docs-guide', 'claude-slides-guide', 'claude-explore-guide'],
   },
 ];
 

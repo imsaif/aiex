@@ -198,6 +198,25 @@ function SlidesMark() {
 }
 
 /**
+ * Explore is a gallery of other people's artifacts, so its mark is a gallery:
+ * one large tile beside two small ones, the same layout the company tab uses.
+ */
+function ExploreMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="h-3.5 w-3.5 shrink-0"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="11" height="16" rx="2" />
+      <rect x="15.5" y="4" width="5.5" height="7" rx="1.5" />
+      <rect x="15.5" y="13" width="5.5" height="7" rx="1.5" />
+    </svg>
+  );
+}
+
+/**
  * AI Evals is a subject like Conversational UI, but the chat bubble would say
  * the wrong thing about it. A filled box with a tick cut out of it reads as
  * "checked", which is what an eval does, and stays two shapes at 14px.
@@ -226,6 +245,7 @@ function EvalsMark() {
 const COURSE_TOOL_MARKS: Record<string, () => React.ReactElement> = {
   'Claude Docs': DocMark,
   'Claude Slides': SlidesMark,
+  'Claude Explore': ExploreMark,
   'AI Evals': EvalsMark,
 };
 
