@@ -29,7 +29,7 @@ import type { ShipNote, ShipRoundData } from '@/components/ship/types';
 export type { ShipNote, ShipRoundData };
 
 /** A small app window. The option button around it draws the border. */
-function Frame({
+export function Frame({
   product,
   input,
   inputEnd,
@@ -62,7 +62,7 @@ function Frame({
   );
 }
 
-function UserBubble({ children }: { children: ReactNode }) {
+export function UserBubble({ children }: { children: ReactNode }) {
   return (
     <span className="self-end rounded-card rounded-br-md bg-demo-brand px-snug py-tight text-demo-on-brand">
       {children}
@@ -70,11 +70,11 @@ function UserBubble({ children }: { children: ReactNode }) {
   );
 }
 
-function AiBubble({ children }: { children: ReactNode }) {
+export function AiBubble({ children }: { children: ReactNode }) {
   return <span className="self-start rounded-card rounded-bl-md bg-demo-bubble px-snug py-tight">{children}</span>;
 }
 
-function Chip({ children, solid = false }: { children: ReactNode; solid?: boolean }) {
+export function Chip({ children, solid = false }: { children: ReactNode; solid?: boolean }) {
   return (
     <span
       className={`rounded-pill px-snug py-1 font-medium ${
