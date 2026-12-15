@@ -53,11 +53,11 @@ One pull request per step.
 
 **L1 "Four ways in" → Switch it.** One task, "Book a meeting room for 2pm", shown four ways: a one-click "Book Room 4 at 2pm" button; a typed command; three guided steps (day, time, room); an open chat box. Four switch buttons labelled One click, Command, Guided steps, Open chat, with the existing icons. Under the screen, one line on when that way fits (today's table text). Starts on One click.
 
-**L1 "Three questions" → Answer it, but short.** The lesson's Your turn already asks these three questions. So this stays a compact list of the three questions (with icons) and a link down to Your turn: "Try them on one of yours ↓". No second set of yes/no buttons.
+**L1 "Three questions" → cut (decided 2026-12-15).** Lesson 1 had too many things to do. The table is gone; Your turn carries the three questions on the reader's own product. Lesson 1 is now: try it (Four ways), test it (Which screen), apply it (Your turn).
 
-**L2 "The six parts" → Tap the screen.** One chat window (a travel help chat, not the bank from the lesson's round) with six numbered markers: header, what it can see, messages, suggested prompts, status, input bar. Tap a marker or its name in the list beside it; that part is outlined on the screen and its note shows. On phone the list sits under the screen.
+**L2 "The six parts" → Find it (decided 2026-12-15).** A gym membership help chat. The card beside it asks one need at a time, worded as a need, never the part's name ("Tap where it tells you what it's looking at"). A right tap shows "Found it", the part's name as a heading and its note; a wrong tap shows "Not quite." and a hint. "n of 6 found", then Next question, Finish, Start again. Markers-and-list was tried and read as messy.
 
-**L2 "First message has three jobs" → Tap the words.** One greeting: "I help with your bookings and refunds. I can see your Lisbon trip. Try: can I change my return date?" Each of the three phrases is a button; tapping one marks it and shows its job (today's table text). A "Show all three" option reveals every note at once.
+**L2 "First message has three jobs" → Tap the words.** One gym greeting (the Lisbon trip repeated the home page): "I help with your membership and class bookings. I can see your membership. Try: can I pause it for a month?" Each of the three phrases is a button; tapping one marks it and shows its job (today's table text). A "Show all three" option reveals every note at once.
 
 ## Behaviour every explainer has
 
@@ -67,11 +67,11 @@ One pull request per step.
 - Transitions on change (120-200ms, ease-out), none with reduced motion.
 - Works at 390px with no sideways scroll.
 - Design tokens only; `brand:check` clean.
-- Records one `lesson_explainer_used {course, lesson, explainer}` event the first time a reader interacts with each explainer per page view. Added to the audit event names and the scanner-reachable list, like the round events.
+- Planned, not yet built: one `lesson_explainer_used {course, lesson, explainer}` event the first time a reader interacts with each explainer per page view. Left out of the lessons 1 and 2 pull request; add it before lessons 3 to 11.
 
 ## Where the content lives (builder check, my call)
 
-The text stays in `guides.ts`. A table or steps section gains an optional `explainer` field naming the kind (and any extra content the kind needs, such as the mock-screen copy). The renderer draws the explainer from the section's own rows when the field is set. So the guide download and the guidebot search index keep reading the same text, and removing the field brings the table back.
+The text stays in `guides.ts`, as a new `explainer` section type (one shape per kind) that replaces the table section. The guidebot search reads it like any other section. The download never rendered tables, so it loses nothing. Built this way rather than as a field on the table: each kind needs text the table never had (the question, the hint, the mock screen's words).
 
 ## Lesson 11 (builder check, my call)
 
@@ -84,3 +84,12 @@ The pattern pages' Implementation sections already have polished interactive dem
 ## Left to the builder
 
 Exact copy inside the mock screens, marker placement, and the data shape of each kind, within the above.
+
+## Page layout (decided 2026-12-15)
+
+The lesson page read as unstructured. Chosen after five sketches (option E):
+
+- No Learn / Practice / Apply step labels on the lesson itself.
+- The end-of-lesson activities sit together on one lightly tinted block under a small "Practice" label. The activities lose their own "Try it" and "Your turn" labels.
+- The app's course sidebar stays on the left unchanged. The right-hand "On this page" list includes the activities, in place of the separate Try it and Your turn cards.
+- "Your turn" stays only where checking your own product decides something: lessons 1 (button, steps or chat), 8 (voice at all?), 10 (ready to launch?) and 11 (safe to act on its own?). The other seven repeated the lesson's rules, which "Which screen would you ship?" already tests.
