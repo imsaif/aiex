@@ -72,4 +72,10 @@ describe('LessonShipRound focus', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ship option A' }));
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Try again' }));
   });
+
+  // The Practice block carries the label now (2026-12-15).
+  it('has no Try it label of its own', () => {
+    render(<LessonShipRound course="c" lesson="l" />);
+    expect(screen.queryByText('Try it')).toBeNull();
+  });
 });

@@ -15,7 +15,8 @@ export type LessonSectionType =
   | 'code'
   | 'code-preview'
   | 'image'
-  | 'completion';
+  | 'completion'
+  | 'explainer';
 
 export type IconType =
   | 'info'
@@ -155,7 +156,45 @@ export type LessonSection =
   | CodeSection
   | CodePreviewSection
   | ImageSection
-  | CompletionSection;
+  | CompletionSection
+  | ExplainerSection;
+
+/**
+ * A touchable explainer that replaces a table at the point an idea is taught.
+ * Its teaching text lives here, in the lesson data, so the guide search reads
+ * it like any other section. Only the drawing of the made-up product screen
+ * lives in the component.
+ */
+export type ExplainerId = 'four-ways-in' | 'six-parts' | 'three-jobs';
+
+export interface FourWaysExplainerSection {
+  type: 'explainer';
+  explainer: 'four-ways-in';
+  instruction: string;
+  title: string;
+  doneStatus: string;
+  modes: { id: 'click' | 'command' | 'steps' | 'chat'; label: string; effort: string; fit: string }[];
+}
+
+export interface SixPartsExplainerSection {
+  type: 'explainer';
+  explainer: 'six-parts';
+  title: string;
+  doneNote: string;
+  /** In the order they are asked for. */
+  parts: { id: 'header' | 'sees' | 'messages' | 'status' | 'prompts' | 'input'; name: string; note: string; ask: string; hint: string }[];
+}
+
+export interface ThreeJobsExplainerSection {
+  type: 'explainer';
+  explainer: 'three-jobs';
+  instruction: string;
+  title: string;
+  emptyNote: string;
+  jobs: { id: string; words: string; job: string; why: string }[];
+}
+
+export type ExplainerSection = FourWaysExplainerSection | SixPartsExplainerSection | ThreeJobsExplainerSection;
 
 export interface StructuredLesson {
   id: string;

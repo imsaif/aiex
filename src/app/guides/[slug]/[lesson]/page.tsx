@@ -6,6 +6,7 @@ import { LessonDoneMarker } from '@/components/learn/CourseProgress';
 import { LessonShipRound } from '@/components/learn/LessonShipRound';
 import { LessonRoundJump } from '@/components/learn/LessonRoundJump';
 import { YourTurn } from '@/components/learn/YourTurn';
+import { LessonPractice } from '@/components/learn/LessonPractice';
 import { getYourTurn } from '@/components/learn/your-turn';
 import { PRACTICE_FIRST_COURSES } from '@/lib/guides/practice-first';
 import { getLessonRound } from '@/components/learn/lesson-rounds';
@@ -28,7 +29,7 @@ import {
   getLessonNeighbors,
   getLessonsForCourse,
 } from '@/lib/guides/lesson-urls';
-import { extractHeadings } from '@/lib/guides/headings';
+import { extractHeadings, type LessonHeading } from '@/lib/guides/headings';
 import { MODULE_TITLES } from '@/lib/guides/modules';
 import patterns from '@/data/patterns';
 import { getPatternsForGuide } from '@/lib/cross-links';
@@ -218,7 +219,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
     guide.lastUpdatedDate
   );
 
-  const headings = extractHeadings(sections);
+  // The Practice activities sit in On this page with the lesson's own headings
+  // (2026-12-15), in place of the separate Try it and Your turn cards.
+  const hasRound = Boolean(getLessonRound(courseSlug, lessonSlug));
+  const hasYourTurn = Boolean(getYourTurn(courseSlug, lessonSlug));
+  // They take the level of the lesson's own top headings so the list lines up.
+  const lessonHeadings = extractHeadings(sections);
+  const topLevel = lessonHeadings.some((h) => h.level === 'h2') ? 'h2' : 'h3';
+  const headings = [
+    ...lessonHeadings,
+    ...(hasRound ? [{ id: 'try-it', text: 'Which screen would you ship?', level: topLevel }] : []),
+    ...(hasYourTurn ? [{ id: 'your-turn', text: 'Check one of yours', level: topLevel }] : []),
+  ] as LessonHeading[];
   // Further reading renders after the lesson navigation and patterns, so the
   // next lesson is the first thing a reader meets when the lesson text ends.
   const bodySections = sections.filter((s) => s.type !== 'further-reading');
@@ -365,11 +377,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
                   who goes straight on still counts as having finished. */}
               <LessonDoneMarker course={courseSlug} lesson={lessonSlug} total={guide.lessons?.length ?? 0} />
 
-              {/* One "which would you ship?" round on the lesson's idea, before
-                  Up next (2026-12-14). Only lessons with a round get one. */}
-              {getLessonRound(courseSlug, lessonSlug) && <LessonShipRound course={courseSlug} lesson={lessonSlug} />}
-              {/* Your turn: the lesson applied to the reader's own product (2026-12-14). */}
-              {getYourTurn(courseSlug, lessonSlug) && <YourTurn course={courseSlug} lesson={lessonSlug} />}
+              {/* Practice, before Up next: one "which would you ship?" round on
+                  the lesson's idea (2026-12-14) and, only where it decides
+                  something, Your turn on the reader's own product. One tinted
+                  block under one label (2026-12-15). */}
+              <LessonPractice>
+                {hasRound && <LessonShipRound course={courseSlug} lesson={lessonSlug} />}
+                {hasYourTurn && <YourTurn course={courseSlug} lesson={lessonSlug} />}
+              </LessonPractice>
 
               {/* Lesson navigation, straight after the lesson text so the next
                   step sits where reading ends, above the patterns and further
@@ -514,10 +529,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
                     data-course-chrome="scroll"
                   >
                     <OnThisPage headings={headings} />
-                    {/* Under the page links: a way to the round from anywhere in the lesson. */}
-                    {getLessonRound(courseSlug, lessonSlug) && (
-                      <LessonRoundJump course={courseSlug} lesson={lessonSlug} variant="rail" />
-                    )}
                   </div>
                 </aside>
               </div>

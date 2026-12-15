@@ -64,9 +64,8 @@ export function LessonShipRound({ course, lesson }: { course: string; lesson: st
       id="try-it"
       tabIndex={-1}
       aria-labelledby={headingId}
-      className="mb-12 scroll-mt-24 rounded-modal border border-border-primary bg-surface-primary p-default shadow-card focus:outline-none sm:p-loose"
+      className="scroll-mt-24 rounded-modal border border-border-primary bg-surface-primary p-default focus:outline-none sm:p-loose"
     >
-      <p className="type-eyebrow mb-tight text-text-secondary">Try it</p>
       <h2 id={headingId} className="type-h3 mb-tight text-text-primary">
         Which screen would you ship?
       </h2>
