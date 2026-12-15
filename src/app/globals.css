@@ -1435,3 +1435,22 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Lesson explainers (2026-12-15): a pulse on the control to try next, and a
+   short fade when the screen or the note changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .explainer-nudge { animation: explainer-nudge 1.6s ease-out infinite; }
+  .explainer-fade { animation: explainer-fade 160ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explainer-nudge { box-shadow: 0 0 0 3px var(--demo-brand-border); }
+}
+@keyframes explainer-nudge {
+  0% { box-shadow: 0 0 0 0 var(--demo-brand); }
+  70% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes explainer-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

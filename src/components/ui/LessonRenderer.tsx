@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import LessonImageZoom from '@/components/ui/LessonImageZoom';
+import { LessonExplainer } from '@/components/learn/explainers';
 import {
   InformationCircleIcon,
   ExclamationTriangleIcon,
@@ -876,6 +877,9 @@ const renderSection = (
         </div>
       );
     }
+
+    case 'explainer':
+      return <LessonExplainer key={index} section={section} />;
 
     case 'completion':
       return (

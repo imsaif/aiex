@@ -6036,52 +6036,20 @@ export const guides: Guide[] = [
             content: 'When people know exactly what they want, conversation gets in the way. When they don’t, it’s the whole point. Reach for chat last.',
           },
           {
-            type: 'table',
-            rows: [
+            type: 'explainer',
+            explainer: 'four-ways-in',
+            instruction: 'Tap each way in and watch the same job change',
+            title: 'Job: book a meeting room for 2pm',
+            doneStatus: 'All 4 tried. Which would you build for booking a room?',
+            modes: [
+              { id: 'click', label: 'One click', effort: 'One tap. Nothing to type.', fit: 'They know what they want and there’s one way to do it.' },
+              { id: 'command', label: 'Command', effort: 'One short line, if they know the words.', fit: 'They know the job, the details vary. They name it, the AI does it.' },
+              { id: 'steps', label: 'Guided steps', effort: 'Three quick choices.', fit: 'The job has a known shape but several choices. Walk them through it.' },
               {
-                label: 'One click',
-                icon: 'click',
-                content: 'They know what they want and there’s one way to do it. An Apply button on a suggested fix: nothing to discuss.',
-              },
-              {
-                label: 'Command',
-                icon: 'command',
-                content: 'They know the job, the details vary. GitHub Copilot’s /fix or /explain: they name it, the AI does it.',
-              },
-              {
-                label: 'Guided steps',
-                icon: 'steps',
-                content: 'The job has a known shape but several choices. Walk them through it instead of handing them an empty box.',
-              },
-              {
+                id: 'chat',
                 label: 'Open chat',
-                icon: 'chat',
-                content: 'They’re exploring: writing, planning, working out a problem. This is where chat earns its place.',
-              },
-            ],
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Three questions before you build a chat',
-          },
-          {
-            type: 'table',
-            rows: [
-              {
-                label: 'Can we tell what they want without asking?',
-                icon: 'see',
-                content: 'If the page already tells you, asking is wasted effort. Read the context instead of making them type it.',
-              },
-              {
-                label: 'Will they do this again and again?',
-                icon: 'repeat',
-                content: 'Repeated jobs deserve a shortcut. One-offs can bear a short conversation.',
-              },
-              {
-                label: 'Is it costly if it goes wrong?',
-                icon: 'risk',
-                content: 'Then show what will happen and let them confirm, rather than acting on a guess.',
+                effort: 'A whole sentence, then maybe a back-and-forth.',
+                fit: 'They’re exploring: writing, planning, working out a problem. Here chat earns its place. For booking a room, it’s the slowest way in.',
               },
             ],
           },
@@ -6127,17 +6095,29 @@ export const guides: Guide[] = [
             content: 'The six parts',
           },
           {
-            type: 'table',
-            rows: [
-              { label: 'Messages', content: 'The conversation: theirs on the right, the assistant’s on the left.' },
-              { label: 'Input bar', content: 'Where they type, with send and, if needed, attach or voice.' },
-              { label: 'Suggested prompts', content: 'Tappable starters when it’s empty, follow-ups after a reply.' },
-              { label: 'Status', content: 'Dots, streaming text or named steps that show it’s working.' },
-              { label: 'Header', content: 'Name, conversation title, new chat and history.' },
+            type: 'explainer',
+            explainer: 'six-parts',
+            title: 'Find the six parts of a chat screen',
+            doneNote: 'Every chat screen needs these six. Missing one is where most chats go wrong.',
+            parts: [
               {
-                label: 'What it can see',
-                content: 'Who this is, what it’s reading right now and what it’s allowed to do. Without it, help feels like being watched.',
+                id: 'sees',
+                name: 'What it can see',
+                note: 'Who this is, what it’s reading right now and what it’s allowed to do. Without it, help feels like being watched.',
+                ask: 'Tap where it tells you what it’s looking at',
+                hint: 'It’s a small grey line near the top.',
               },
+              { id: 'input', name: 'Input bar', note: 'Where they type, with send and, if needed, attach or voice.', ask: 'Tap where you’d type your own question', hint: 'Look at the very bottom.' },
+              { id: 'status', name: 'Status', note: 'Dots, streaming text or named steps that show it’s working.', ask: 'Tap the part that shows it’s busy working', hint: 'Look just under the messages.' },
+              { id: 'header', name: 'Header', note: 'Name, conversation title, new chat and history.', ask: 'Tap where you’d start a new chat', hint: 'Look at the very top.' },
+              {
+                id: 'prompts',
+                name: 'Suggested prompts',
+                note: 'Tappable starters when it’s empty, follow-ups after a reply.',
+                ask: 'Tap the ready-made questions you can tap instead of typing',
+                hint: 'Look just above where you type.',
+              },
+              { id: 'messages', name: 'Messages', note: 'The conversation: theirs on the right, the assistant’s on the left.', ask: 'Tap the conversation so far', hint: 'It’s the biggest part, in the middle.' },
             ],
           },
           {
@@ -6150,20 +6130,15 @@ export const guides: Guide[] = [
             content: '“Hi! How can I help you today?” tells people nothing they didn’t know. Do all three of these in two sentences.',
           },
           {
-            type: 'table',
-            rows: [
-              {
-                label: 'Say what this one is for',
-                content: '“I can answer questions about your account, billing and orders” draws the line people are about to test anyway.',
-              },
-              {
-                label: 'Say what it can see',
-                content: 'The current page, an uploaded file, their orders. People who don’t know either ask too little or feel watched.',
-              },
-              {
-                label: 'Show one thing to try',
-                content: '“Try: why was I charged twice in March?” gets typed. A list of abilities gets skipped.',
-              },
+            type: 'explainer',
+            explainer: 'three-jobs',
+            instruction: 'Tap each underlined part of the greeting',
+            title: 'One greeting, three jobs',
+            emptyNote: 'Tap each part of the greeting. Compare it with “Hi! How can I help you today?”, which tells people nothing they didn’t know.',
+            jobs: [
+              { id: 'for', words: 'I help with your membership and class bookings.', job: 'Say what this one is for', why: 'It draws the line people are about to test anyway.' },
+              { id: 'sees', words: 'I can see your membership.', job: 'Say what it can see', why: 'People who don’t know either ask too little or feel watched.' },
+              { id: 'try', words: 'Try: can I pause it for a month?', job: 'Show one thing to try', why: 'A real example gets typed. A list of abilities gets skipped.' },
             ],
           },
           {
