@@ -124,13 +124,13 @@ export function SixPartsExplainer({ section }: { section: SixPartsExplainerSecti
 
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-default rounded-card border border-border-secondary bg-surface-primary p-loose">
           <div aria-live="polite" className="flex flex-col gap-default">
-            <p className="m-0 flex items-start gap-tight text-lg font-bold leading-snug text-demo-brand-strong">
-              <CursorArrowRaysIcon aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none text-demo-brand" />
+            <p className="m-0 flex items-start gap-tight text-lg font-bold leading-snug text-explainer-cue">
+              <CursorArrowRaysIcon aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none text-explainer-cue" />
               {done ? `All ${QUESTIONS.length} found` : current.ask}
             </p>
             {answered && !done && (
               <div key={current.id} className="explainer-fade flex flex-col gap-1 border-t border-border-primary pt-default">
-                <p className="m-0 text-sm font-medium text-demo-brand">Found it</p>
+                <p className="m-0 text-sm font-medium text-explainer-cue">Found it</p>
                 <p className="m-0 text-xl font-bold text-text-primary">{current.name}</p>
                 <p className="m-0 leading-relaxed text-text-secondary">{current.note}</p>
               </div>

@@ -60,6 +60,8 @@ export default {
           'on-brand': 'var(--demo-on-brand)',
           outline: 'var(--demo-outline)',
         },
+        // Follows the theme, unlike demo-*: explainer cues sit on the page.
+        'explainer-cue': 'var(--explainer-cue)',
         tint: {
           surface: 'var(--tint-surface)',
           card: 'var(--tint-card)',

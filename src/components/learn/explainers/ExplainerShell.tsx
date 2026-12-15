@@ -19,7 +19,7 @@ import { CursorArrowRaysIcon } from '@heroicons/react/24/outline';
 
 export const PILL_BUTTON =
   'inline-flex min-h-[2.75rem] cursor-pointer items-center gap-tight rounded-pill border px-default py-tight text-base font-medium transition-colors duration-150 ease-out motion-reduce:transition-none';
-export const PILL_ON = 'border-demo-outline bg-demo-outline text-demo-on-brand';
+export const PILL_ON = 'border-accent-primary bg-accent-primary text-text-on-accent';
 export const PILL_OFF = 'border-border-secondary bg-surface-primary text-text-primary hover:border-demo-brand-border';
 
 export function ExplainerShell({
@@ -47,8 +47,8 @@ export function ExplainerShell({
       <div className="flex flex-wrap items-start justify-between gap-snug">
         <div className="flex flex-col gap-1">
           {instruction && (
-            <p className="m-0 flex items-center gap-tight text-base font-medium text-demo-brand-strong">
-              <CursorArrowRaysIcon aria-hidden="true" className="h-5 w-5 flex-none text-demo-brand" />
+            <p className="m-0 flex items-center gap-tight text-base font-medium text-explainer-cue">
+              <CursorArrowRaysIcon aria-hidden="true" className="h-5 w-5 flex-none text-explainer-cue" />
               {instruction}
             </p>
           )}

@@ -72,7 +72,7 @@ export function ThreeJobsExplainer({ section }: { section: ThreeJobsExplainerSec
       <div aria-live="polite" className="flex min-h-[7.5rem] flex-col gap-tight">
         {JOBS.filter((j) => on(j.id)).map((j) => (
           <div key={j.id} className="explainer-fade flex items-baseline gap-snug rounded-input border border-border-primary bg-surface-primary px-default py-snug leading-relaxed">
-            <span className="inline-flex h-6 w-6 flex-none items-center justify-center rounded-pill bg-demo-outline text-sm font-bold text-demo-on-brand">
+            <span className="inline-flex h-6 w-6 flex-none items-center justify-center rounded-pill bg-accent-primary text-sm font-bold text-text-on-accent">
               {JOBS.indexOf(j) + 1}
             </span>
             <span>
