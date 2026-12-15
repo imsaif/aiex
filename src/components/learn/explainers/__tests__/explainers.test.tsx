@@ -8,15 +8,49 @@ const course = getGuideBySlug('conversational-ui-guide');
 const explainers = (course?.lessons ?? []).flatMap((l) =>
   (l.sections ?? []).filter((s): s is ExplainerSection => s.type === 'explainer'),
 );
-const byId = (id: ExplainerSection['explainer']) => {
-  const s = explainers.find((e) => e.explainer === id);
+const byId = <K extends ExplainerSection['explainer']>(id: K) => {
+  const s = explainers.find((e): e is Extract<ExplainerSection, { explainer: K }> => e.explainer === id);
   if (!s) throw new Error(`No ${id} explainer in the course`);
   return s;
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 and 2 carry the three explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['four-ways-in', 'six-parts', 'three-jobs']);
+  it('lessons 1 to 3 carry the four explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'four-ways-in', 'six-parts', 'three-jobs']);
+  });
+
+  it('five decisions: fixing one changes its card and the count, Fix all finishes, Reset breaks it again', () => {
+    const section = byId('five-decisions');
+    render(<LessonExplainer section={section} />);
+    const [first, ...rest] = section.decisions;
+    expect(screen.getByText(`0 of ${section.decisions.length} fixed`)).toBeInTheDocument();
+    expect(screen.getByText(first.wrong)).toBeInTheDocument();
+
+    const card = screen.getByRole('button', { name: new RegExp(`^${first.name}`) });
+    expect(card).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(card);
+    expect(card).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(first.right)).toBeInTheDocument();
+    expect(screen.queryByText(first.wrong)).toBeNull();
+    expect(screen.getByText(`1 of ${section.decisions.length} fixed`)).toBeInTheDocument();
+
+    // Tapping a fixed card shows the problem again.
+    fireEvent.click(card);
+    expect(screen.getByText(first.wrong)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Fix all' }));
+    expect(screen.getByText(section.doneStatus)).toBeInTheDocument();
+    for (const d of rest) expect(screen.getByText(d.right)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByText(`0 of ${section.decisions.length} fixed`)).toBeInTheDocument();
+    for (const d of section.decisions) expect(screen.getByText(d.wrong)).toBeInTheDocument();
+  });
+
+  it('five decisions: the fixed card keeps the lesson text, so search still finds it', () => {
+    const section = byId('five-decisions');
+    expect(section.decisions.map((d) => d.name)).toEqual(['Side', 'Colour', 'Width', 'Spacing', 'Rich replies']);
+    expect(section.decisions[2].right).toMatch(/75%/);
   });
 
   it('four ways in: each way tried is counted, and Reset starts over', () => {

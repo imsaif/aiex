@@ -6177,13 +6177,17 @@ export const guides: Guide[] = [
             content: 'Five decisions',
           },
           {
-            type: 'table',
-            rows: [
-              { label: 'Side', content: 'Their messages on the right, the assistant’s on the left. Everyone expects it, so don’t break it.' },
-              { label: 'Colour', content: 'Theirs filled with your brand colour, the assistant’s on a quiet neutral. Scanning becomes instant.' },
-              { label: 'Width', content: 'About 75% of the column at most, up to 85% on a phone. Full-width text is hard to read.' },
-              { label: 'Spacing', content: '8 to 12px between messages from the same sender, 16 to 20px when the speaker changes.' },
-              { label: 'Rich replies', content: 'Tables, lists and buttons inside a reply are designed pieces, not plain text poured into a box.' },
+            type: 'explainer',
+            explainer: 'five-decisions',
+            instruction: 'This chat gets all five wrong. Fix them one at a time',
+            title: 'Fix the chat',
+            doneStatus: 'All 5 fixed. Same words, much easier to read.',
+            decisions: [
+              { id: 'side', name: 'Side', wrong: 'Everyone’s messages are on the left. Who said what?', right: 'Their messages on the right, the assistant’s on the left. Everyone expects it, so don’t break it.' },
+              { id: 'colour', name: 'Colour', wrong: 'Both sides are the same grey, so you have to read to tell them apart.', right: 'Theirs filled with your brand colour, the assistant’s on a quiet neutral. Scanning becomes instant.' },
+              { id: 'width', name: 'Width', wrong: 'Bubbles run the full width, and long lines are hard to read.', right: 'About 75% of the column at most, up to 85% on a phone. Full-width text is hard to read.' },
+              { id: 'spacing', name: 'Spacing', wrong: 'The same gap everywhere, so turns blur together.', right: '8 to 12px between messages from the same sender, 16 to 20px when the speaker changes.' },
+              { id: 'rich', name: 'Rich replies', wrong: 'The list of swaps is poured into one paragraph.', right: 'Tables, lists and buttons inside a reply are designed pieces, not plain text poured into a box.' },
             ],
           },
           {

@@ -6,6 +6,7 @@
  */
 
 import type { ExplainerSection } from '@/types/lesson';
+import { FiveDecisionsExplainer } from './FiveDecisionsExplainer';
 import { FourWaysExplainer } from './FourWaysExplainer';
 import { SixPartsExplainer } from './SixPartsExplainer';
 import { ThreeJobsExplainer } from './ThreeJobsExplainer';
@@ -18,6 +19,8 @@ export function LessonExplainer({ section }: { section: ExplainerSection }) {
       return <SixPartsExplainer section={section} />;
     case 'three-jobs':
       return <ThreeJobsExplainer section={section} />;
+    case 'five-decisions':
+      return <FiveDecisionsExplainer section={section} />;
     default:
       return null;
   }

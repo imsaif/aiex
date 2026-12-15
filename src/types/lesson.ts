@@ -165,7 +165,7 @@ export type LessonSection =
  * it like any other section. Only the drawing of the made-up product screen
  * lives in the component.
  */
-export type ExplainerId = 'four-ways-in' | 'six-parts' | 'three-jobs';
+export type ExplainerId = 'four-ways-in' | 'six-parts' | 'three-jobs' | 'five-decisions';
 
 export interface FourWaysExplainerSection {
   type: 'explainer';
@@ -194,7 +194,22 @@ export interface ThreeJobsExplainerSection {
   jobs: { id: string; words: string; job: string; why: string }[];
 }
 
-export type ExplainerSection = FourWaysExplainerSection | SixPartsExplainerSection | ThreeJobsExplainerSection;
+/** Lesson 3: a chat that gets every decision wrong; fix them one at a time. */
+export interface FiveDecisionsExplainerSection {
+  type: 'explainer';
+  explainer: 'five-decisions';
+  instruction: string;
+  title: string;
+  doneStatus: string;
+  /** `right` is the lesson's rule (the old table text); `wrong` names the broken version on screen. */
+  decisions: { id: 'side' | 'colour' | 'width' | 'spacing' | 'rich'; name: string; wrong: string; right: string }[];
+}
+
+export type ExplainerSection =
+  | FourWaysExplainerSection
+  | SixPartsExplainerSection
+  | ThreeJobsExplainerSection
+  | FiveDecisionsExplainerSection;
 
 export interface StructuredLesson {
   id: string;
