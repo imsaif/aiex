@@ -23,103 +23,45 @@
  */
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { SHIP_ROUNDS, type ShipNote, type ShipRoundData } from './ship-rounds';
+import { useEffect, useRef, useState } from 'react';
+import { SHIP_ROUNDS } from './ship-rounds';
+import type { ShipRoundData } from '@/components/ship/types';
+import { ShipPair } from '@/components/ship/ShipPair';
+import { trackAuditEvent } from '@/lib/audit/analytics';
 
 const FADE_MS = 160;
 
-function Mark({ good, small = false }: { good: boolean; small?: boolean }) {
+// Confetti for a perfect score: fixed spread so server and browser agree.
+const CONFETTI = Array.from({ length: 28 }, (_, k) => ({
+  left: `${(k * 37) % 100}%`,
+  dx: `${((k * 53) % 120) - 60}px`,
+  rot: `${((k * 97) % 540) - 270}deg`,
+  delay: `${(k * 71) % 400}ms`,
+  dur: `${1300 + ((k * 131) % 700)}ms`,
+  colour: ['bg-status-success', 'bg-status-warning', 'bg-demo-brand-border', 'bg-background-primary'][k % 4],
+  shape: k % 3 === 0 ? 'h-2 w-2 rounded-pill' : 'h-3 w-1.5',
+}));
+
+function Confetti() {
   return (
-    <span
-      aria-hidden
-      className={`flex flex-shrink-0 items-center justify-center rounded-pill text-text-primary ${small ? 'h-4 w-4' : 'mt-0.5 h-5 w-5'} ${
-        good ? 'bg-status-success/15' : 'bg-status-error/15'
-      }`}
-    >
-      <svg width={small ? 10 : 12} height={small ? 10 : 12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        {good ? <path d="M20 6 9 17l-5-5" /> : <path d="M18 6 6 18M6 6l12 12" />}
-      </svg>
+    <span data-testid="ship-confetti" aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {CONFETTI.map((c, k) => (
+        <span
+          key={k}
+          className={`ship-confetti-piece absolute top-0 ${c.shape} ${c.colour}`}
+          style={{
+            left: c.left,
+            ['--dx' as string]: c.dx,
+            ['--rot' as string]: c.rot,
+            ['--delay' as string]: c.delay,
+            ['--dur' as string]: c.dur,
+          }}
+        />
+      ))}
     </span>
   );
 }
 
-function Option({
-  letter,
-  screen,
-  label,
-  verdict,
-  notes,
-  picked,
-  revealed,
-  isGood,
-  onPick,
-}: {
-  letter: string;
-  screen: ReactNode;
-  label: string;
-  verdict: string;
-  notes: ShipNote[];
-  picked: boolean;
-  revealed: boolean;
-  isGood: boolean;
-  onPick: () => void;
-}) {
-  return (
-    <div className="flex flex-col">
-      <button
-        type="button"
-        onClick={onPick}
-        disabled={revealed}
-        aria-pressed={picked}
-        aria-label={`Option ${letter}: ${label}`}
-        className={`group relative flex h-full flex-col rounded-card border border-border-primary bg-demo-surface text-left transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none ${
-          revealed
-            ? isGood
-              ? 'shadow-card ring-2 ring-status-success'
-              : 'shadow-card ring-2 ring-status-error'
-            : 'cursor-pointer hover:-translate-y-0.5 hover:shadow-card-hover hover:ring-2 hover:ring-text-primary hover:ring-offset-4 focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-4 active:translate-y-0 active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100'
-        }`}
-      >
-        <span aria-hidden className="relative flex flex-1 flex-col overflow-hidden rounded-card">
-          {screen}
-          {/* The details that decide it, pinned on once a pick is made. */}
-          {notes.map((n, k) => (
-            <span
-              key={n.text}
-              data-cursor-point={revealed ? '' : undefined}
-              className={`absolute flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-border-primary bg-surface-primary py-0.5 pl-1 pr-snug text-sm font-medium text-text-primary shadow-card transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
-                revealed ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1 opacity-0'
-              }`}
-              style={{ left: n.x, top: n.y, transitionDelay: revealed ? `${150 + k * 200}ms` : '0ms' }}
-            >
-              <Mark good={isGood} small />
-              {n.text}
-            </span>
-          ))}
-        </span>
-        {/* Sits in the window's title bar, top right. */}
-        <span className="absolute right-snug top-1.5 flex items-center gap-tight">
-          {revealed && (
-            <span
-              className={`rounded-pill px-snug py-0.5 text-sm font-medium text-text-primary ${
-                isGood ? 'bg-status-success/20' : 'bg-status-error/20'
-              }`}
-            >
-              {isGood ? 'Ships' : 'Doesn’t ship'}
-              {picked ? ' · your pick' : ''}
-            </span>
-          )}
-          <span className="flex h-6 w-6 items-center justify-center rounded-pill bg-text-primary text-sm font-bold text-background-primary">
-            {letter}
-          </span>
-        </span>
-      </button>
-
-      {/* Verdict, for screen readers: on screen the pinned notes say it. */}
-      {revealed && <p className="sr-only">{verdict}</p>}
-    </div>
-  );
-}
 
 export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }) {
   const [index, setIndex] = useState(0);
@@ -127,6 +69,9 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   // (2026-12-09). Rounds answered badly or skipped are what the score screen
   // suggests learning first.
   const [answers, setAnswers] = useState<Record<string, 0 | 1>>({});
+  // Picks per round on this page view, so "right first time" can count only
+  // the first one (Change answer allows more).
+  const attempts = useRef<Record<string, number>>({});
   // The furthest round reached: the progress dots up to here are clickable.
   const [furthest, setFurthest] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -172,6 +117,9 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   const choose = (i: 0 | 1) => {
     if (revealed) return;
     setAnswers((a) => ({ ...a, [round.id]: i }));
+    const attempt = (attempts.current[round.id] ?? 0) + 1;
+    attempts.current[round.id] = attempt;
+    trackAuditEvent('ship_round_picked', { surface: 'home', round: round.id, correct: i === round.good, attempt });
   };
 
   const goTo = (i: number) => {
@@ -187,6 +135,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     });
 
   const next = () => {
+    if (!revealed) trackAuditEvent('ship_round_skipped', { surface: 'home', round: round.id });
     if (isLast) setHoldHeight(body.current?.offsetHeight);
     transition(() => {
       if (isLast) setFinished(true);
@@ -224,9 +173,10 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
       >
         {finished ? (
           <div
-            className="flex min-h-[20rem] flex-1 flex-col items-start justify-center gap-loose rounded-card bg-text-primary p-roomy text-background-primary sm:p-12"
+            className="relative flex min-h-[20rem] flex-1 flex-col items-start justify-center gap-loose overflow-hidden rounded-card bg-text-primary p-roomy text-background-primary sm:p-12"
             aria-live="polite"
           >
+            {score === rounds.length && <Confetti />}
             <p className="type-display font-black leading-none" data-testid="ship-score">
               <span className="sr-only">You picked the pattern </span>
               {score} of {rounds.length}
@@ -277,22 +227,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
         ) : (
           <>
             <p className="type-body mb-roomy text-center text-balance text-text-secondary">{round.setup}</p>
-            <div className="grid gap-loose md:grid-cols-2 lg:gap-roomy">
-              {round.screens.map((screen, i) => (
-                <Option
-                  key={`${round.id}-${i}`}
-                  letter={i === 0 ? 'A' : 'B'}
-                  screen={screen}
-                  label={round.labels[i]}
-                  verdict={round.verdicts[i]}
-                  notes={round.notes[i]}
-                  picked={pick === i}
-                  revealed={revealed}
-                  isGood={i === round.good}
-                  onPick={() => choose(i as 0 | 1)}
-                />
-              ))}
-            </div>
+            <ShipPair round={round} pick={pick} onPick={choose} />
 
             <div className="mt-roomy flex min-h-[2.75rem] flex-wrap items-center justify-between gap-snug">
               <div className="flex items-center gap-snug text-sm text-text-secondary">

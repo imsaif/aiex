@@ -21,6 +21,24 @@ import {
   LightBulbIcon,
   EyeIcon,
 } from '@heroicons/react/24/outline';
+import {
+  ArrowPathIcon,
+  ChatBubbleLeftRightIcon,
+  CursorArrowRaysIcon,
+  NumberedListIcon,
+} from '@heroicons/react/24/outline';
+import type { TableIcon } from '@/types/lesson';
+
+// Icons a table row may show beside its label; decorative, the label carries the meaning.
+const TABLE_ICONS: Record<TableIcon, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
+  click: CursorArrowRaysIcon,
+  command: CommandLineIcon,
+  steps: NumberedListIcon,
+  chat: ChatBubbleLeftRightIcon,
+  see: EyeIcon,
+  repeat: ArrowPathIcon,
+  risk: ExclamationTriangleIcon,
+};
 import Link from 'next/link';
 import {
   LessonSection,
@@ -183,6 +201,14 @@ function renderBoldAndPatterns(
 
 interface LessonRendererProps {
   sections: LessonSection[];
+  /** Shown straight after the opening intro, when the lesson starts with one. */
+  afterIntro?: React.ReactNode;
+  /**
+   * Gather every `code` section into one closed "For your developer" block
+   * after the rest of the lesson (practice-first courses, 2026-12-14), so the
+   * lesson reads as design and the code is still there to hand over.
+   */
+  collapseCode?: boolean;
 }
 
 // Restrained "outline" shell for the few blocks that are genuinely set apart
@@ -613,10 +639,11 @@ const renderSection = (
           key={index}
           className={`mb-6 ${BOX_PADDING} ${CARD_SHELL}`}
         >
-          <div className={`flex items-start ${BOX_GAP}`}>
+          <div className={`flex items-center ${BOX_GAP}`}>
             {/* Same marker column as a step's number, so every box's text
-                starts on one line; mt-px centres the icon on the first line. */}
-            <div className={`${BOX_MARKER} mt-px h-6 text-text-primary`}>
+                starts on one line. The icon is a size up and centred against
+                the whole callout (2026-12-14). */}
+            <div data-callout-icon className={`${BOX_MARKER} text-text-primary [&>svg]:h-8 [&>svg]:w-8`}>
               {getIcon(iconType)}
             </div>
             <div className="flex-1 min-w-0">
@@ -683,15 +710,28 @@ const renderSection = (
       return (
         <dl
           key={index}
-          className={`mb-8 overflow-hidden ${CARD_SHELL} divide-y divide-border-primary`}
+          // Tables with icons share one label column sized to their longest
+          // label (up to 26rem): short labels sit close to their descriptions,
+          // long ones get room, and every row's divider lines up.
+          className={`mb-8 overflow-hidden ${CARD_SHELL} divide-y divide-border-primary ${
+            section.rows.some((r) => r.icon) ? 'md:grid md:grid-cols-[fit-content(26rem)_minmax(0,1fr)]' : ''
+          }`}
         >
           {section.rows.map((row, i) => (
             <div
               key={i}
-              className="grid grid-cols-1 md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]"
+              className={`grid grid-cols-1 ${
+                section.rows.some((r) => r.icon)
+                  ? 'md:col-span-2 md:grid-cols-subgrid'
+                  : 'md:grid-cols-[minmax(180px,2fr)_minmax(0,3fr)]'
+              }`}
             >
-              <dt className="bg-background-secondary px-5 py-4 font-semibold text-text-primary text-base border-b md:border-b-0 md:border-r border-border-primary">
-                {row.label}
+              <dt className={`flex ${row.icon ? 'items-center' : 'items-start'} gap-tight bg-background-secondary px-5 py-4 font-semibold leading-relaxed text-text-primary text-base border-b md:border-b-0 md:border-r border-border-primary`}>
+                {row.icon && (() => {
+                  const Icon = TABLE_ICONS[row.icon];
+                  return <Icon aria-hidden="true" className="h-6 w-6 flex-none text-text-secondary" />;
+                })()}
+                <span>{row.label}</span>
               </dt>
               <dd className="m-0 px-5 py-4 text-text-secondary leading-relaxed">
                 {renderInline(row.content, `row-${index}-${row.label}`)}
@@ -866,7 +906,7 @@ const renderSection = (
   }
 };
 
-export default function LessonRenderer({ sections }: LessonRendererProps) {
+export default function LessonRenderer({ sections, afterIntro, collapseCode = false }: LessonRendererProps) {
   const headingIds = buildHeadingIdMap(sections);
   // No wrapper rhythm — each section carries its own margins (a larger gap
   // before an h2, tighter within a group) so content visually groups under
@@ -879,8 +919,25 @@ export default function LessonRenderer({ sections }: LessonRendererProps) {
   // remembered to add the class.
   return (
     <div className="lesson-prose">
-      {sections.map((section, index) =>
-        renderSection(section, index, headingIds)
+      {sections.flatMap((section, index) => collapseCode && section.type === 'code' ? [] : [
+        <React.Fragment key={`section-${index}`}>{renderSection(section, index, headingIds)}</React.Fragment>,
+        ...(index === 0 && section.type === 'intro' && afterIntro
+          ? [<React.Fragment key="after-intro">{afterIntro}</React.Fragment>]
+          : []),
+      ])}
+      {collapseCode && sections.some((x) => x.type === 'code') && (
+        <details className="group mb-8 rounded-card border border-border-primary">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-snug px-default py-snug text-base font-semibold text-text-primary">
+            For your developer
+            <span aria-hidden="true" className="text-text-secondary transition-transform duration-150 ease-out group-open:rotate-180 motion-reduce:transition-none">
+              ⌄
+            </span>
+          </summary>
+          <div className="dev-block-body px-default pb-default">
+            <p className="mb-default text-sm text-text-secondary">The code behind this lesson, ready to pass to whoever builds it.</p>
+            {sections.map((x, k) => (x.type === 'code' ? renderSection(x, k, headingIds) : null))}
+          </div>
+        </details>
       )}
     </div>
   );

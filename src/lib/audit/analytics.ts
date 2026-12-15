@@ -155,6 +155,16 @@ export const AUDIT_EVENT_NAMES = [
   'course_progress_seen',
   'course_continue_shown',
   'course_continue_clicked',
+  // "Which screen would you ship?" rounds (homepage and lessons, 2026-12-14).
+  // Fired on a tap, never on view. props: surface, round, course?, lesson?,
+  // correct, attempt (1 = first pick on that page view).
+  'ship_round_picked',
+  'ship_round_skipped',
+  // The "try the round first" link under a lesson's opening paragraph.
+  'ship_round_jump_clicked',
+  // "Your turn" at the end of a lesson: every question answered (once per
+  // page view). props: course, lesson, outcome. The reader's text is never sent.
+  'lesson_your_turn_completed',
   // Guidebot on /guides (2026-11-11). Questions themselves are logged
   // server-side as `guidebot_asked` by /api/guidebot; these two cover what the
   // server cannot see: the chat opened (reach) and a link in an answer

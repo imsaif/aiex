@@ -265,6 +265,8 @@ export default async function GrowthPage() {
                   <th className="py-tight text-right font-semibold">Readers</th>
                   <th className="py-tight text-right font-semibold">Lessons finished</th>
                   <th className="py-tight text-right font-semibold">Finished the course</th>
+                  <th className="py-tight text-right font-semibold">Played the round</th>
+                  <th className="py-tight text-right font-semibold">Did Your turn</th>
                 </tr>
               </thead>
               <tbody>
@@ -282,12 +284,24 @@ export default async function GrowthPage() {
                       {fmt(c.lessonsFinished)}
                     </td>
                     <td className="py-snug text-right font-bold text-text-primary">{fmt(c.finishedCourse)}</td>
+                    <td className="py-snug text-right text-text-primary">
+                      {fmt(c.roundPlayers)}
+                      {c.roundPlayers > 0 && (
+                        <span className="block text-text-secondary">({fmt(c.roundRightFirst)} right first time)</span>
+                      )}
+                    </td>
+                    <td className="py-snug text-right text-text-primary">{fmt(c.yourTurnDone)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
+        {/* The homepage game, for comparison with the lesson rounds above. */}
+        <p className="mt-default text-sm text-text-secondary">
+          Homepage game: {fmt(d.homeRounds.picks)} picks and {fmt(d.homeRounds.skips)} skips from{' '}
+          {fmt(d.homeRounds.players)} {d.homeRounds.players === 1 ? 'person' : 'people'}.
+        </p>
       </Card>
 
       <div className="grid grid-cols-1 gap-default lg:grid-cols-2">
