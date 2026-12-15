@@ -77,6 +77,10 @@ The text stays in `guides.ts`. A table or steps section gains an optional `expla
 
 Lesson 11 gets two explainers, not three: "who decides" (switch it) and "four moments" (play it out). Its "three checks" overlap its Your turn questions (undo, who it touches, preview), so they get the same treatment as lesson 1's three questions: a short list with a link down to Your turn.
 
+## Look: reuse the pattern pages' demos (Imran's pointer)
+
+The pattern pages' Implementation sections already have polished interactive demos (`src/components/examples/`, e.g. the Conversational UI guided chatbot with its header, bubbles, prompt chips and input bar). Explainers borrow those pieces and that look so the course and the pattern pages feel like one product. They don't embed a whole demo: a full demo teaches the pattern, an explainer teaches one point of one lesson. If a lesson's point is already exactly what a demo shows, the builder may embed it and say so.
+
 ## Left to the builder
 
 Exact copy inside the mock screens, marker placement, and the data shape of each kind, within the above.
