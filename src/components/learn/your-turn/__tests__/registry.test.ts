@@ -14,8 +14,11 @@ function combos(n: number): boolean[][] {
 }
 
 describe('Your turn data', () => {
-  it('covers lessons 1 to 11 of Conversational UI and not lesson 12', () => {
-    expect(Object.keys(YOUR_TURNS[COURSE]).sort()).toEqual(lessons.slice(0, 11).sort());
+  // Only where checking your own product decides something (2026-12-15):
+  // lesson 1 (button, steps or chat), 8 (voice at all?), 10 (ready to launch?)
+  // and 11 (safe to act on its own?). The rest repeated the lesson's rules.
+  it('covers only lessons 1, 8, 10 and 11 of Conversational UI', () => {
+    expect(Object.keys(YOUR_TURNS[COURSE]).sort()).toEqual([0, 7, 9, 10].map((i) => lessons[i]).sort());
   });
 
   it('keys every entry by a real lesson and names it course/lesson', () => {
