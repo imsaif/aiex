@@ -79,4 +79,10 @@ describe('YourTurn', () => {
     expect(screen.getAllByRole('button', { name: /^Yes/ })[0]).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getAllByRole('button', { name: /^No/ })[0]).toHaveAttribute('aria-pressed', 'false');
   });
+
+  // The Practice block carries the label now (2026-12-15).
+  it('has no Your turn label of its own', () => {
+    render(<YourTurn course="c" lesson="l" />);
+    expect(screen.queryByText('Your turn')).toBeNull();
+  });
 });

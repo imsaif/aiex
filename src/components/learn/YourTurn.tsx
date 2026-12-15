@@ -46,11 +46,11 @@ export function YourTurn({ course, lesson }: { course: string; lesson: string })
   return (
     <section
       ref={section}
+      id="your-turn"
       tabIndex={-1}
       aria-labelledby={`${id}-h`}
-      className="mb-12 rounded-modal focus:outline-none border border-border-primary bg-surface-primary p-default shadow-card sm:p-loose"
+      className="scroll-mt-24 rounded-modal focus:outline-none border border-border-primary bg-surface-primary p-default sm:p-loose"
     >
-      <p className="type-eyebrow mb-tight text-text-secondary">Your turn</p>
       <h2 id={`${id}-h`} className="type-h3 mb-loose text-text-primary">
         Check one of yours
       </h2>
