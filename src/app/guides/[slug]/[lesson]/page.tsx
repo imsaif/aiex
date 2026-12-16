@@ -16,7 +16,7 @@ import ScrollToTop from '@/components/ui/ScrollToTop';
 import LessonRenderer from '@/components/ui/LessonRenderer';
 import LearnSidebar from '@/components/learn/LearnSidebar';
 import LearnShell from '@/components/learn/LearnShell';
-import OnThisPage from '@/components/guides/OnThisPage';
+import FloatingOnThisPage from '@/components/guides/FloatingOnThisPage';
 import { InlineNewsletterSignup } from '@/components/newsletter/InlineNewsletterSignup';
 import GuidePDFCTA from '@/components/guides/GuidePDFCTA';
 import CallOfferBlock from '@/components/call/CallOfferBlock';
@@ -301,6 +301,15 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 </ol>
               </nav>
 
+              {/* "On this page" is a pill rather than a column, so the lesson
+                  uses the full width. It sits level with the lesson title, right
+                  edge in line with the widest lesson blocks, and scrolls away with the header.
+                  as you scroll. Zero height, so it moves nothing. */}
+              <div className="relative z-sticky hidden h-0 max-w-[1120px] justify-end lg:flex">
+                <div className="translate-y-[47px]">
+                  <FloatingOnThisPage headings={headings} />
+                </div>
+              </div>
               {/* Lesson header — accent divider, module + lesson counter chips,
                   H1, and iconified meta pill row */}
               <header className="mb-10">
@@ -318,7 +327,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                     Lesson {lessonIndex + 1} of {allLessons.length}
                   </span>
                 </div>
-                <h1 className="text-4xl md:text-5xl font-semibold mb-5 leading-tight">
+                <h1 className="text-4xl md:text-5xl font-semibold mb-5 leading-tight lg:pr-72">
                   {lesson.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-2">
@@ -344,9 +353,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 </div>
               </header>
 
-              {/* Body and TOC. The TOC starts under the header, so the lesson
-                  title and its meta get the full width. */}
-              <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_240px] xl:gap-12">
+              <div>
                 {/* The article fills its track; the measure is capped on the
                     text itself (see `.lesson-prose` in globals.css). Capping
                     the whole article instead meant figures could never be wider
@@ -522,15 +529,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 </div>
               )}
                 </article>
-
-                <aside className="hidden xl:block">
-                  <div
-                    className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto scrollbar-none border-l border-border-primary pl-6"
-                    data-course-chrome="scroll"
-                  >
-                    <OnThisPage headings={headings} />
-                  </div>
-                </aside>
               </div>
 
 
