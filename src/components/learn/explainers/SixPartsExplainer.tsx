@@ -94,7 +94,7 @@ export function SixPartsExplainer({ section }: { section: SixPartsExplainerSecti
   };
 
   return (
-    <ExplainerShell title={section.title} onReset={reset}>
+    <ExplainerShell wide title={section.title} onReset={reset}>
       <div className="flex flex-col gap-loose md:flex-row md:items-stretch">
         <div className="flex flex-col overflow-hidden rounded-card border border-demo-border bg-demo-surface text-demo-text md:w-[25rem] md:flex-none">
           {SCREEN.map(({ id, content }) => {

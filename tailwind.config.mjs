@@ -53,6 +53,7 @@ export default {
           muted: 'var(--demo-muted)',
           border: 'var(--demo-border)',
           bubble: 'var(--demo-bubble)',
+          sent: 'var(--demo-sent)',
           brand: 'var(--demo-brand)',
           'brand-strong': 'var(--demo-brand-strong)',
           'brand-subtle': 'var(--demo-brand-subtle)',

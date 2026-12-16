@@ -97,7 +97,7 @@ function Option({
             ? isGood
               ? 'shadow-card ring-2 ring-status-success'
               : 'shadow-card ring-2 ring-status-error'
-            : 'md:cursor-pointer md:hover:-translate-y-0.5 md:hover:shadow-card-hover md:hover:ring-2 md:hover:ring-text-primary md:hover:ring-offset-4 focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-4 md:active:translate-y-0 md:active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100'
+            : 'md:cursor-pointer md:hover:-translate-y-0.5 md:hover:shadow-card-hover focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-4 md:active:translate-y-0 md:active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100'
         }`}
       >
         <span aria-hidden className="relative flex flex-1 flex-col overflow-hidden rounded-card">

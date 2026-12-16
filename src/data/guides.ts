@@ -6039,8 +6039,8 @@ export const guides: Guide[] = [
             type: 'explainer',
             explainer: 'four-ways-in',
             instruction: 'Tap each way in and watch the same job change',
-            title: 'Job: book a meeting room for 2pm',
-            doneStatus: 'All 4 tried. Which would you build for booking a room?',
+            title: 'Job: book a cycling class for 6pm',
+            doneStatus: 'All 4 tried. Which would you build for booking a class?',
             modes: [
               { id: 'click', label: 'One click', effort: 'One tap. Nothing to type.', fit: 'They know what they want and there’s one way to do it.' },
               { id: 'command', label: 'Command', effort: 'One short line, if they know the words.', fit: 'They know the job, the details vary. They name it, the AI does it.' },
@@ -6049,7 +6049,7 @@ export const guides: Guide[] = [
                 id: 'chat',
                 label: 'Open chat',
                 effort: 'A whole sentence, then maybe a back-and-forth.',
-                fit: 'They’re exploring: writing, planning, working out a problem. Here chat earns its place. For booking a room, it’s the slowest way in.',
+                fit: 'They’re exploring: writing, planning, working out a problem. Here chat earns its place. For booking a class, it’s the slowest way in.',
               },
             ],
           },
@@ -6177,21 +6177,22 @@ export const guides: Guide[] = [
             content: 'Five decisions',
           },
           {
-            type: 'table',
-            rows: [
-              { label: 'Side', content: 'Their messages on the right, the assistant’s on the left. Everyone expects it, so don’t break it.' },
-              { label: 'Colour', content: 'Theirs filled with your brand colour, the assistant’s on a quiet neutral. Scanning becomes instant.' },
-              { label: 'Width', content: 'About 75% of the column at most, up to 85% on a phone. Full-width text is hard to read.' },
-              { label: 'Spacing', content: '8 to 12px between messages from the same sender, 16 to 20px when the speaker changes.' },
-              { label: 'Rich replies', content: 'Tables, lists and buttons inside a reply are designed pieces, not plain text poured into a box.' },
-            ],
+            type: 'text',
+            content: 'Five decisions make a chat easy to scan: which side, what colour, how wide, how far apart, and how richer replies are laid out. The chat below gets all five wrong. Fix them one at a time and watch the same words get easier to read.',
           },
           {
-            type: 'code-preview',
-            language: 'tsx',
-            label: 'ChatMessage component',
-            previewId: 'chat-message-bubbles',
-            code: 'function ChatMessage({ message }: { message: Message }) {\n  const isUser = message.role === \'user\';\n  \n  return (\n    <div className={`flex gap-2 ${isUser ? \'justify-end\' : \'justify-start\'}`}>\n      {!isUser && <Avatar role="assistant" />}\n      <div className={`max-w-[75%] rounded-2xl px-4 py-2 ${\n        isUser \n          ? \'bg-blue-500 text-white\' \n          : \'bg-gray-100 text-gray-900\'\n      }`}>\n        <div className="text-sm whitespace-pre-wrap">{message.content}</div>\n        <time className={`text-xs mt-1 block ${\n          isUser ? \'text-blue-200\' : \'text-gray-400\'\n        }`}>\n          {formatTime(message.timestamp)}\n        </time>\n      </div>\n      {isUser && <Avatar role="user" />}\n    </div>\n  );\n}',
+            type: 'explainer',
+            explainer: 'five-decisions',
+            instruction: 'Press Fix, or tap an icon to jump to a step',
+            title: 'Fix the chat',
+            doneStatus: 'All 5 fixed. Same words, much easier to read.',
+            decisions: [
+              { id: 'side', name: 'Side', wrong: 'Everyone’s messages are on the left. Who said what?', right: 'Their messages on the right, the assistant’s on the left. Everyone expects it, so don’t break it.' },
+              { id: 'colour', name: 'Colour', wrong: 'Both sides are the same grey, so you have to read to tell them apart.', right: 'Theirs filled with your brand colour, the assistant’s on a quiet neutral. Scanning becomes instant.' },
+              { id: 'width', name: 'Width', wrong: 'Bubbles run the full width, and long lines are hard to read.', right: 'About 75% of the column at most, up to 85% on a phone. Full-width text is hard to read.' },
+              { id: 'spacing', name: 'Spacing', wrong: 'The same gap everywhere, so turns blur together.', right: '8 to 12px between messages from the same sender, 16 to 20px when the speaker changes.' },
+              { id: 'rich', name: 'Rich replies', wrong: 'The class list is poured into one paragraph.', right: 'Tables, lists and buttons inside a reply are designed pieces, not plain text poured into a box.' },
+            ],
           },
           {
             type: 'heading',
@@ -6234,31 +6235,38 @@ export const guides: Guide[] = [
             content: 'Pick by how long the wait is',
           },
           {
-            type: 'steps',
-            steps: [
-              {
-                number: 1,
-                title: 'Typing dots',
-                content: 'For waits under about three seconds. Says “working on it” without promising anything else.',
-              },
-              {
-                number: 2,
-                title: 'Streaming text',
-                content: 'The default for answers. Words appear as they’re written, so there’s something to read straight away.',
-              },
-              {
-                number: 3,
-                title: 'Named steps',
-                content: 'For longer jobs, name each stage: “Searching…”, “Reading 3 documents…”, “Writing…”. Each one shows the progress is real.',
-              },
-            ],
+            type: 'text',
+            content: 'How you show a wait depends on how long it is. A quick question, a normal answer and a long job each need something different on screen. Play each one below and watch what the person sees.',
           },
           {
-            type: 'code-preview',
-            language: 'tsx',
-            label: 'Typing indicator (three bouncing dots)',
-            previewId: 'typing-indicator',
-            code: '<div className="flex gap-1.5 items-center">\n  <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce"\n       style={{ animationDelay: \'0ms\' }} />\n  <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce"\n       style={{ animationDelay: \'150ms\' }} />\n  <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce"\n       style={{ animationDelay: \'300ms\' }} />\n</div>',
+            type: 'explainer',
+            explainer: 'watch-the-wait',
+            instruction: 'Tap a wait to play it',
+            title: 'Watch the wait',
+            emptyNote: 'Pick a wait to watch it.',
+            waits: [
+              {
+                id: 'quick',
+                label: 'Quick question',
+                when: 'Under 3 seconds',
+                name: 'Typing dots',
+                rule: 'For waits under about three seconds. Says “working on it” without promising anything else.',
+              },
+              {
+                id: 'normal',
+                label: 'Normal answer',
+                when: 'Most replies',
+                name: 'Streaming text',
+                rule: 'The default for answers. Words appear as they’re written, so there’s something to read straight away.',
+              },
+              {
+                id: 'long',
+                label: 'Long job',
+                when: 'Many seconds',
+                name: 'Named steps',
+                rule: 'For longer jobs, name each stage: “Checking your bookings…”, “Reading the timetable…”, “Writing your plan…”. Each one shows the progress is real.',
+              },
+            ],
           },
           {
             type: 'heading',
@@ -6268,13 +6276,6 @@ export const guides: Guide[] = [
           {
             type: 'text',
             content: 'While an answer streams, end it with a blinking cursor. Without one, people take a pause mid-sentence for the end and start typing over it.',
-          },
-          {
-            type: 'code-preview',
-            language: 'tsx',
-            label: 'Streaming text with cursor',
-            previewId: 'streaming-text',
-            code: 'const [streamingContent, setStreamingContent] = useState(\'\');\n\nawait streamResponse(input, (token) => {\n  setStreamingContent(prev => prev + token);\n});\n\n// In JSX:\n<div className="text-sm">\n  {streamingContent}\n  {isStreaming && <span className="animate-pulse">▊</span>}\n</div>',
           },
           {
             type: 'callout',
@@ -6307,31 +6308,31 @@ export const guides: Guide[] = [
             content: 'Three kinds of suggestion',
           },
           {
-            type: 'steps',
-            steps: [
-              {
-                number: 1,
-                title: 'Starters',
-                content: 'When the chat is empty. Three or four that show its range: “Summarise this document”, “Help me write an email to my team”. More than four and people stall.',
-              },
-              {
-                number: 2,
-                title: 'Follow-ups',
-                content: 'After each reply, based on what was just said: “Go deeper on point 3”, “Turn this into bullet points”.',
-              },
-              {
-                number: 3,
-                title: 'Quick actions',
-                content: 'Always there: New conversation, Upload file. Plain buttons living inside the chat.',
-              },
-            ],
+            type: 'text',
+            content: 'Here are all three in one chat. Start it, keep going, and watch the suggestions change with the conversation.',
           },
           {
-            type: 'code-preview',
-            language: 'tsx',
-            label: 'Suggested prompts with input bar',
-            previewId: 'suggested-prompts',
-            code: 'function getSuggestions(lastAiMessage: string, conversationTopic: string): string[] {\n  // After a code response, suggest code-related follow-ups\n  if (lastAiMessage.includes(\'```\')) {\n    return ["Explain this code", "Optimize this", "Add error handling"];\n  }\n  // After a list, suggest drilling deeper\n  if (lastAiMessage.includes(\'1.\') || lastAiMessage.includes(\'•\')) {\n    return ["Tell me more about #1", "Compare these options", "Which do you recommend?"];\n  }\n  // Default follow-ups\n  return ["Can you elaborate?", "Give me an example", "What should I do next?"];\n}',
+            type: 'explainer',
+            explainer: 'suggestions-in-use',
+            instruction: 'Tap a starter, then keep going',
+            title: 'Suggestions in use',
+            kinds: [
+              {
+                id: 'starters',
+                name: 'Starters',
+                rule: 'When the chat is empty. Three or four that show its range: “Book a class”, “Pause my membership”. More than four and people stall.',
+              },
+              {
+                id: 'follow-ups',
+                name: 'Follow-ups',
+                rule: 'After each reply, based on what was just said: “Make it Thursday instead”, “Add it to my calendar”.',
+              },
+              {
+                id: 'quick-actions',
+                name: 'Quick actions',
+                rule: 'Always there: New conversation, My bookings. Plain buttons living inside the chat.',
+              },
+            ],
           },
           {
             type: 'heading',
@@ -6374,11 +6375,24 @@ export const guides: Guide[] = [
             content: 'What people expect it to follow',
           },
           {
-            type: 'table',
-            rows: [
-              { label: 'Pointing back', content: '“Now make it shorter” means the thing it just wrote.' },
-              { label: 'Changing course', content: '“Actually, I meant Python” changes the last request without starting over.' },
-              { label: 'Coming back', content: '“Going back to the budget question” picks up an earlier thread.' },
+            type: 'text',
+            content: 'People talk to a chat the way they talk to a person. They point back, change their mind and return to earlier topics, without repeating themselves.',
+          },
+          {
+            type: 'explainer',
+            explainer: 'follows-along',
+            instruction: 'Tap a follow-up and compare the two chats',
+            title: 'Follow along',
+            scenario: 'You’re chatting with your gym’s assistant. You’ve asked about pausing your membership, then about booking a cycling class. Now you carry on the way you’d talk to a person, without repeating yourself.',
+            modes: { remembers: 'Chat that remembers', forgets: 'Chat that forgets' },
+            chipsHint: 'Things people say next. Tap one to send it to both chats.',
+            card: {
+              idle: 'Each follow-up leans on something said earlier, without saying it again. Tap one and it goes to both chats at once.',
+            },
+            followUps: [
+              { id: 'back', name: 'Pointing back', say: 'Now make it shorter.', linksTo: 'the cycling answer it just gave',  word: 'it', points: '“it” = this answer', rule: '“Now make it shorter” means the thing it just wrote.', lost: 'It lost “it”. They have to paste the whole answer back in.' },
+              { id: 'course', name: 'Changing course', say: 'Actually, I meant Thursday.', linksTo: 'your cycling booking, moved to Thursday',  word: 'Thursday', points: '“Thursday” changes this', rule: '“Actually, I meant Thursday” changes the last request without starting over.', lost: 'It lost the request. They have to ask for the class all over again.' },
+              { id: 'return', name: 'Coming back', say: 'Going back to the pause, how do I start it?', linksTo: 'the pause answer from earlier',  word: 'the pause', points: '“the pause” = this topic', rule: '“Going back to the pause” picks up an earlier thread.', lost: 'It lost the earlier topic. They have to explain the pause from scratch.' },
             ],
           },
           {
@@ -6395,17 +6409,8 @@ export const guides: Guide[] = [
             content: 'People should always be able to answer three questions: what can it see right now, what is it keeping for later, and how do I see or change that? Say it on the screen, not in the terms of service. Remembering quietly feels like being watched, even when it’s meant to help.',
           },
           {
-            type: 'table',
-            rows: [
-              {
-                label: 'Notion AI meeting notes',
-                content: 'Shows a live waveform while it listens and a panel afterwards with the transcript and sources. People see what it keeps the whole time.',
-              },
-              {
-                label: 'Microsoft Copilot',
-                content: 'Kept context between sessions but only showed it while the chat was open. That hidden memory led to a feature rollback in March 2026.',
-              },
-            ],
+            type: 'text',
+            content: 'Notion AI meeting notes shows what it’s keeping the whole time it listens. Microsoft Copilot kept context between chats but only showed it while a chat was open, and that hidden memory led to a rollback in March 2026. Try it in the practice below.',
           },
           {
             type: 'text',

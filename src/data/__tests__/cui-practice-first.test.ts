@@ -1,7 +1,7 @@
 /**
  * Building Conversational UI, practice first (2026-12-14): each lesson keeps
  * to about 300 words of essentials. Counts every section except code, live
- * previews and further reading. Titles are pinned because lesson URLs and
+ * previews, bites and further reading. Titles are pinned because lesson URLs and
  * the round registry come from them.
  */
 import { getGuideBySlug } from '@/data/guides';
@@ -21,7 +21,8 @@ const TITLES = [
   'Next Step: Check Your Chat\'s Answers With Evals',
 ];
 
-const SKIP = new Set(['code', 'code-preview', 'further-reading']);
+// Bites (explainer) are left out too (2026-12-16): their text is labels and chat lines you tap, not reading.
+const SKIP = new Set(['code', 'code-preview', 'further-reading', 'explainer']);
 const SKIP_KEYS = new Set(['type', 'icon', 'code', 'calloutType', 'language']);
 
 function words(v: unknown): number {

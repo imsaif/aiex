@@ -64,7 +64,7 @@ export function Frame({
 
 export function UserBubble({ children }: { children: ReactNode }) {
   return (
-    <span className="self-end rounded-card rounded-br-md bg-demo-brand px-snug py-tight text-demo-on-brand">
+    <span className="self-end rounded-card rounded-br-md bg-demo-sent px-snug py-tight text-demo-text">
       {children}
     </span>
   );

@@ -274,7 +274,10 @@ export default function LearnShell({
             <Bars3Icon className="h-5 w-5" aria-hidden="true" />
             Menu
           </button>
-          {children}
+          {/* One centred column, as wide as the widest lesson block (1120px).
+              With the rail collapsed the spare room falls evenly on both
+              sides instead of all on the right (2026-12-16). */}
+          <div className="mx-auto max-w-[1120px]">{children}</div>
         </div>
 
         {aside && (

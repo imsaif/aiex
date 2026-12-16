@@ -6,9 +6,13 @@
  */
 
 import type { ExplainerSection } from '@/types/lesson';
+import { FiveDecisionsExplainer } from './FiveDecisionsExplainer';
+import { FollowsAlongExplainer } from './FollowsAlongExplainer';
 import { FourWaysExplainer } from './FourWaysExplainer';
 import { SixPartsExplainer } from './SixPartsExplainer';
+import { SuggestionsInUseExplainer } from './SuggestionsInUseExplainer';
 import { ThreeJobsExplainer } from './ThreeJobsExplainer';
+import { WatchTheWaitExplainer } from './WatchTheWaitExplainer';
 
 export function LessonExplainer({ section }: { section: ExplainerSection }) {
   switch (section.explainer) {
@@ -18,6 +22,14 @@ export function LessonExplainer({ section }: { section: ExplainerSection }) {
       return <SixPartsExplainer section={section} />;
     case 'three-jobs':
       return <ThreeJobsExplainer section={section} />;
+    case 'five-decisions':
+      return <FiveDecisionsExplainer section={section} />;
+    case 'watch-the-wait':
+      return <WatchTheWaitExplainer section={section} />;
+    case 'follows-along':
+      return <FollowsAlongExplainer section={section} />;
+    case 'suggestions-in-use':
+      return <SuggestionsInUseExplainer section={section} />;
     default:
       return null;
   }

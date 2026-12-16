@@ -101,8 +101,8 @@ export interface TableSection {
 export interface ResourceLink {
   title: string;
   url: string;
-  source?: string;        // e.g., "Medium", "Smashing Magazine"
-  description?: string;   // one-line summary shown under the title
+  source?: string; // e.g., "Medium", "Smashing Magazine"
+  description?: string; // one-line summary shown under the title
 }
 
 /** Clickable resource cards — the visual end-state for "further reading"
@@ -110,7 +110,7 @@ export interface ResourceLink {
  *  optional description + external-link affordance. */
 export interface FurtherReadingSection {
   type: 'further-reading';
-  title?: string;         // defaults to "Further reading"
+  title?: string; // defaults to "Further reading"
   links: ResourceLink[];
 }
 
@@ -165,7 +165,14 @@ export type LessonSection =
  * it like any other section. Only the drawing of the made-up product screen
  * lives in the component.
  */
-export type ExplainerId = 'four-ways-in' | 'six-parts' | 'three-jobs';
+export type ExplainerId =
+  | 'four-ways-in'
+  | 'six-parts'
+  | 'three-jobs'
+  | 'five-decisions'
+  | 'watch-the-wait'
+  | 'follows-along'
+  | 'suggestions-in-use';
 
 export interface FourWaysExplainerSection {
   type: 'explainer';
@@ -194,7 +201,76 @@ export interface ThreeJobsExplainerSection {
   jobs: { id: string; words: string; job: string; why: string }[];
 }
 
-export type ExplainerSection = FourWaysExplainerSection | SixPartsExplainerSection | ThreeJobsExplainerSection;
+/** Lesson 3: a chat that gets every decision wrong; fix them one at a time. */
+export interface FiveDecisionsExplainerSection {
+  type: 'explainer';
+  explainer: 'five-decisions';
+  instruction: string;
+  title: string;
+  doneStatus: string;
+  /** `right` is the lesson's rule (the old table text); `wrong` names the broken version on screen. */
+  decisions: { id: 'side' | 'colour' | 'width' | 'spacing' | 'rich'; name: string; wrong: string; right: string }[];
+}
+
+/** Lesson 4: pick how long the wait is and watch what the person sees. */
+export interface WatchTheWaitExplainerSection {
+  type: 'explainer';
+  explainer: 'watch-the-wait';
+  instruction: string;
+  title: string;
+  emptyNote: string;
+  /** `name` and `rule` are the lesson text (searchable); `label` and `when` are the picker. */
+  waits: { id: 'quick' | 'normal' | 'long'; label: string; when: string; name: string; rule: string }[];
+}
+
+/** Lesson 6: send a follow-up and see which earlier message it depends on. */
+export interface FollowsAlongExplainerSection {
+  type: 'explainer';
+  explainer: 'follows-along';
+  instruction: string;
+  title: string;
+  /** Labels for the two chats compared: one that keeps the thread, one that loses it. */
+  /** Sets the scene above the chat: who you are, what has happened, what to do. */
+  scenario: string;
+  modes: { remembers: string; forgets: string };
+  /** The card above the two chats: what to watch before a tap, what happened in each after one. */
+  card: { idle: string };
+  /** Line above the follow-up chips saying what they are and what to do. */
+  chipsHint: string;
+  /** `name`, `rule` and `lost` are the lesson text (searchable); `say` is what the person types. */
+  followUps: {
+    id: 'back' | 'course' | 'return';
+    name: string;
+    say: string;
+    /** The word in `say` that leans on an earlier message, marked in the chat. */
+    word: string;
+    /** What the chat that remembers connects the word to, for the side card. */
+    linksTo: string;
+    /** Label under the earlier message, naming the word: “it” = this answer. */
+    points: string;
+    rule: string;
+    lost: string;
+  }[];
+}
+
+/** Lesson 5: the three kinds of suggestion, live in one chat. */
+export interface SuggestionsInUseExplainerSection {
+  type: 'explainer';
+  explainer: 'suggestions-in-use';
+  instruction: string;
+  title: string;
+  /** `name` and `rule` are the lesson text (searchable). */
+  kinds: { id: 'starters' | 'follow-ups' | 'quick-actions'; name: string; rule: string }[];
+}
+
+export type ExplainerSection =
+  | FourWaysExplainerSection
+  | SixPartsExplainerSection
+  | ThreeJobsExplainerSection
+  | FiveDecisionsExplainerSection
+  | WatchTheWaitExplainerSection
+  | FollowsAlongExplainerSection
+  | SuggestionsInUseExplainerSection;
 
 export interface StructuredLesson {
   id: string;
