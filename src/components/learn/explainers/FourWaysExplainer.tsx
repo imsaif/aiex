@@ -33,20 +33,20 @@ function Screen({ mode }: { mode: ModeId }) {
       return (
         <div className="flex flex-col items-start gap-snug">
           <div className="w-full rounded-input border border-demo-border bg-demo-surface px-default py-snug">
-            <div className="font-bold">Room 4</div>
-            <div className="text-sm text-demo-muted">Free today at 2pm · 6 seats · screen</div>
+            <div className="font-bold">Cycling, Studio 2</div>
+            <div className="text-sm text-demo-muted">Today at 6pm · 45 min · 4 spots left</div>
           </div>
-          <span className="rounded-pill bg-demo-brand px-default py-tight font-medium text-demo-on-brand">Book Room 4 at 2pm</span>
+          <span className="rounded-pill bg-demo-brand px-default py-tight font-medium text-demo-on-brand">Book cycling at 6pm</span>
         </div>
       );
     case 'command':
       return (
         <div className="flex flex-col gap-tight">
           <div className="rounded-input border border-demo-border bg-demo-surface px-snug py-snug font-mono">
-            /book room 4 today 2pm<span className="text-demo-brand">|</span>
+            /book cycling today 6pm<span className="text-demo-brand">|</span>
           </div>
           <div className="rounded-input border border-demo-border bg-demo-surface px-snug py-tight text-sm text-demo-muted">
-            <span className="font-mono text-demo-brand">/book</span> book a room ·{' '}
+            <span className="font-mono text-demo-brand">/book</span> book a class ·{' '}
             <span className="font-mono text-demo-brand">/cancel</span> cancel a booking
           </div>
         </div>
@@ -56,13 +56,13 @@ function Screen({ mode }: { mode: ModeId }) {
         <div className="flex flex-col gap-snug">
           <div className="flex flex-wrap gap-tight">
             <span className={CHIP}>1 · Day: Today</span>
-            <span className={CHIP}>2 · Time: 2pm</span>
+            <span className={CHIP}>2 · Time: 6pm</span>
             <span className="rounded-pill border border-demo-brand bg-demo-brand-subtle px-snug py-1 text-sm font-medium text-demo-brand-strong">
-              3 · Pick a room
+              3 · Pick a class
             </span>
           </div>
           <div className="flex flex-wrap gap-tight">
-            {['Room 2 · 4 seats', 'Room 4 · 6 seats', 'Room 7 · 10 seats'].map((r) => (
+            {['Yoga · 8 spots', 'Cycling · 4 spots', 'HIIT · full'].map((r) => (
               <span key={r} className="rounded-input border border-demo-border bg-demo-surface px-default py-snug">
                 {r}
               </span>
@@ -122,7 +122,7 @@ export function FourWaysExplainer({ section }: { section: FourWaysExplainerSecti
         })}
       </div>
 
-      <ProductWindow product="Rooms">
+      <ProductWindow product="Gym help">
         {/* A picture of a screen: nothing inside is meant to be pressed. */}
         <div key={mode} className="explainer-fade pointer-events-none min-h-[12rem] bg-demo-bubble p-loose">
           <Screen mode={mode} />

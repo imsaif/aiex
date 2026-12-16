@@ -31,6 +31,9 @@ body {
   --demo-muted: #64748b;
   --demo-border: #e5e7eb;
   --demo-bubble: #f4f3f8;
+  /* Messages the person sends (2026-12-16): a lavender tint, not solid violet,
+     so solid violet is left for buttons and selected choices. Dark text on it is ~12:1. */
+  --demo-sent: #ede9fe;
   --demo-brand: #5b21b6;
   --demo-brand-strong: #4c1d95;
   --demo-brand-subtle: #f5f3ff;
@@ -1164,6 +1167,12 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   transition: max-width 200ms ease-out;
 }
 
+/* Touchable explainers may use the room the old On this page column took;
+   paragraphs keep their reading width (2026-12-16). */
+.lesson-prose > [data-lesson-wide] {
+  max-width: 1120px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lesson-prose > * { transition: none; }
 }
@@ -1445,15 +1454,15 @@ nav[aria-label='On this page']::-webkit-scrollbar,
 /* Lesson explainers (2026-12-15): a pulse on the control to try next, and a
    short fade when the screen or the note changes. */
 @media (prefers-reduced-motion: no-preference) {
-  .explainer-nudge { animation: explainer-nudge 1.6s ease-out infinite; }
+  .explainer-nudge { animation: explainer-nudge 2.4s ease-out 3; }
   .explainer-fade { animation: explainer-fade 160ms ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .explainer-nudge { box-shadow: 0 0 0 3px var(--demo-brand-border); }
+  .explainer-nudge { box-shadow: 0 0 0 2px var(--demo-brand-border); }
 }
 @keyframes explainer-nudge {
-  0% { box-shadow: 0 0 0 0 var(--demo-brand); }
-  70% { box-shadow: 0 0 0 10px transparent; }
+  0% { box-shadow: 0 0 0 0 var(--demo-brand-border); }
+  70% { box-shadow: 0 0 0 6px transparent; }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes explainer-fade {

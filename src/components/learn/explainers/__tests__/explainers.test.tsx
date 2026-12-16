@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, act } from '@testing-library/react';
 import { LessonExplainer } from '..';
 import { getGuideBySlug } from '@/data/guides';
 import type { ExplainerSection } from '@/types/lesson';
@@ -15,36 +15,51 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 3 carry the four explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'four-ways-in', 'six-parts', 'three-jobs']);
+  it('lessons 1 to 6 carry the seven explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'watch-the-wait']);
   });
 
-  it('five decisions: fixing one changes its card and the count, Fix all finishes, Reset breaks it again', () => {
+  it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
     const section = byId('five-decisions');
+    const n = section.decisions.length;
+    const [first, second, third] = section.decisions;
     render(<LessonExplainer section={section} />);
-    const [first, ...rest] = section.decisions;
-    expect(screen.getByText(`0 of ${section.decisions.length} fixed`)).toBeInTheDocument();
-    expect(screen.getByText(first.wrong)).toBeInTheDocument();
+    const back = screen.getByRole('button', { name: 'Back' });
+    const next = () => screen.getByRole('button', { name: /^Fix / });
 
-    const card = screen.getByRole('button', { name: new RegExp(`^${first.name}`) });
-    expect(card).toHaveAttribute('aria-pressed', 'false');
-    fireEvent.click(card);
-    expect(card).toHaveAttribute('aria-pressed', 'true');
+    // Start: nothing fixed, the first problem is shown, Back does nothing yet.
+    expect(screen.getByText(`0 of ${n} fixed`)).toBeInTheDocument();
+    expect(screen.getByText(first.wrong)).toBeInTheDocument();
+    expect(screen.queryByText(first.right)).toBeNull();
+    expect(back).toBeDisabled();
+    expect(next()).toHaveAccessibleName(`Fix ${first.name.toLowerCase()}`);
+
+    // Next: the first is fixed; the panel shows its problem and its rule.
+    fireEvent.click(next());
+    expect(screen.getByText(`1 of ${n} fixed`)).toBeInTheDocument();
     expect(screen.getByText(first.right)).toBeInTheDocument();
-    expect(screen.queryByText(first.wrong)).toBeNull();
-    expect(screen.getByText(`1 of ${section.decisions.length} fixed`)).toBeInTheDocument();
+    expect(next()).toHaveAccessibleName(`Fix ${second.name.toLowerCase()}`);
+    expect(back).toBeEnabled();
 
-    // Tapping a fixed card shows the problem again.
-    fireEvent.click(card);
-    expect(screen.getByText(first.wrong)).toBeInTheDocument();
+    // Back: undone.
+    fireEvent.click(back);
+    expect(screen.getByText(`0 of ${n} fixed`)).toBeInTheDocument();
+    expect(screen.queryByText(first.right)).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Fix all' }));
+    // Tapping an icon jumps there, fixing everything up to it.
+    fireEvent.click(screen.getByRole('button', { name: third.name }));
+    expect(screen.getByText(`3 of ${n} fixed`)).toBeInTheDocument();
+    expect(screen.getByText(third.right)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: third.name })).toHaveAttribute('aria-current', 'step');
+
+    // All the way through.
+    while (screen.queryByRole('button', { name: /^Fix / })) fireEvent.click(next());
     expect(screen.getByText(section.doneStatus)).toBeInTheDocument();
-    for (const d of rest) expect(screen.getByText(d.right)).toBeInTheDocument();
+    expect(screen.getByText(section.decisions[n - 1].right)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
-    expect(screen.getByText(`0 of ${section.decisions.length} fixed`)).toBeInTheDocument();
-    for (const d of section.decisions) expect(screen.getByText(d.wrong)).toBeInTheDocument();
+    expect(screen.getByText(`0 of ${n} fixed`)).toBeInTheDocument();
+    expect(back).toBeDisabled();
   });
 
   it('five decisions: the fixed card keeps the lesson text, so search still finds it', () => {
@@ -108,5 +123,140 @@ describe('Lesson explainers', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
     expect(screen.getByText(section.emptyNote)).toBeInTheDocument();
+  });
+  it('follows along: one tap sends to both chats; the one that remembers points back, the one that forgets loses the thread', () => {
+    const section = byId('follows-along');
+    const n = section.followUps.length;
+    render(<LessonExplainer section={section} />);
+    const chip = (say: string) =>
+      within(screen.getByRole('group', { name: 'Follow-ups' })).getByRole('button', { name: new RegExp(say.replace(/[.?]/g, '')) });
+    const good = screen.getByTestId('chat-remembers');
+    const bad = screen.getByTestId('chat-forgets');
+    expect(good).toHaveTextContent(section.modes.remembers);
+    expect(bad).toHaveTextContent(section.modes.forgets);
+    // No switch any more: both chats are always on screen.
+    expect(screen.queryByRole('button', { name: section.modes.forgets })).toBeNull();
+    expect(document.querySelector('[data-referred]')).toBeNull();
+    expect(screen.getByText(section.scenario)).toBeInTheDocument();
+    expect(screen.getByText(section.chipsHint)).toBeInTheDocument();
+    expect(screen.getByTestId('follow-card')).toHaveTextContent(section.card.idle);
+
+    section.followUps.forEach((f, i) => {
+      fireEvent.click(chip(f.say));
+      // Both chats get the same message.
+      expect(within(good).getByTestId('follow-up-sent')).toHaveTextContent(f.say);
+      expect(within(bad).getByTestId('follow-up-sent')).toHaveTextContent(f.say);
+      // Only the chat that remembers links the word to an earlier message.
+      expect(within(good).getByTestId('follow-up-sent').querySelector('mark')).toHaveTextContent(f.word);
+      expect(within(bad).getByTestId('follow-up-sent').querySelector('mark')).toBeNull();
+      expect(within(good).getAllByText(f.points)).toHaveLength(1);
+      expect(within(bad).queryByText(f.points)).toBeNull();
+      expect(bad.querySelector('[data-referred]')).toBeNull();
+      // The replies differ.
+      expect(within(good).getByTestId('follow-up-reply').textContent).not.toBe(within(bad).getByTestId('follow-up-reply').textContent);
+      // The card on top says what happened in each.
+      const card = screen.getByTestId('follow-card');
+      expect(card).toHaveTextContent(f.word);
+      expect(card).toHaveTextContent(f.linksTo);
+      expect(card).toHaveTextContent(f.lost);
+      expect(card).toHaveTextContent(f.rule);
+      expect(screen.getByText(`${i + 1} of ${n} tried`)).toBeInTheDocument();
+    });
+    const marked = section.followUps.map((f) => {
+      fireEvent.click(chip(f.say));
+      return good.querySelector('[data-referred="true"]')?.textContent;
+    });
+    expect(new Set(marked).size).toBe(n);
+
+    fireEvent.click(within(screen.getByTestId('follow-card')).getByRole('button', { name: 'Reset' }));
+    expect(screen.queryByTestId('follow-up-sent')).toBeNull();
+    expect(screen.getByTestId('follow-card')).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} tried`)).toBeInTheDocument();
+  });
+
+  it('suggestions in use: starters when empty, follow-ups that change, quick actions always there, Reset', () => {
+    const section = byId('suggestions-in-use');
+    render(<LessonExplainer section={section} />);
+    const showing = () => screen.getByText('Showing now').closest('[data-kind]')?.getAttribute('data-kind');
+
+    // Empty chat: starters, and the panel says starters are in play.
+    const starters = within(screen.getByRole('group', { name: 'Starters' })).getAllByRole('button');
+    expect(starters.length).toBeGreaterThanOrEqual(3);
+    expect(starters.length).toBeLessThanOrEqual(4);
+    expect(showing()).toBe('starters');
+    expect(screen.getByRole('button', { name: 'New conversation' })).toBeInTheDocument();
+
+    // A starter is sent and answered; starters give way to follow-ups.
+    fireEvent.click(starters[0]);
+    expect(screen.getAllByTestId('suggest-reply')).toHaveLength(1);
+    expect(screen.queryByRole('group', { name: 'Starters' })).toBeNull();
+    expect(showing()).toBe('follow-ups');
+    const first = within(screen.getByRole('group', { name: 'Follow-ups' })).getAllByRole('button').map((b) => b.textContent);
+
+    // A follow-up continues it, and the follow-ups change with the conversation.
+    fireEvent.click(within(screen.getByRole('group', { name: 'Follow-ups' })).getAllByRole('button')[0]);
+    expect(screen.getAllByTestId('suggest-reply')).toHaveLength(2);
+    const next = screen.queryByRole('group', { name: 'Follow-ups' });
+    if (next) expect(within(next).getAllByRole('button').map((b) => b.textContent)).not.toEqual(first);
+
+    // The quick action works at any point: back to an empty chat.
+    fireEvent.click(screen.getByRole('button', { name: 'New conversation' }));
+    expect(screen.queryAllByTestId('suggest-reply')).toHaveLength(0);
+    expect(showing()).toBe('starters');
+    expect(screen.getByText(`3 of 3 used`)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByText(`0 of 3 used`)).toBeInTheDocument();
+  });
+
+  describe('watch the wait', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+    const later = (ms: number) => act(() => { jest.advanceTimersByTime(ms); });
+
+    it('a quick question shows typing dots, then the answer', () => {
+      const section = byId('watch-the-wait');
+      const quick = section.waits.find((w) => w.id === 'quick')!;
+      render(<LessonExplainer section={section} />);
+      expect(screen.getByText(section.emptyNote)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(quick.label) }));
+      expect(screen.getByRole('status', { name: 'Assistant is typing' })).toBeInTheDocument();
+      expect(screen.getByText(quick.rule)).toBeInTheDocument();
+      later(5000);
+      expect(screen.queryByRole('status', { name: 'Assistant is typing' })).toBeNull();
+      expect(screen.getByTestId('wait-answer')).not.toBeEmptyDOMElement();
+    });
+
+    it('a normal answer streams with a Stop button that stops it part way', () => {
+      const section = byId('watch-the-wait');
+      const normal = section.waits.find((w) => w.id === 'normal')!;
+      render(<LessonExplainer section={section} />);
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(normal.label) }));
+      later(400);
+      const partial = screen.getByTestId('wait-answer').textContent ?? '';
+      expect(partial.length).toBeGreaterThan(0);
+      fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+      later(10000);
+      expect(screen.getByTestId('wait-answer').textContent).toBe(partial);
+      expect(screen.getByText('Stopped')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Stop' })).toBeNull();
+    });
+
+    it('a long job names each step before the answer, and Reset clears it', () => {
+      const section = byId('watch-the-wait');
+      const long = section.waits.find((w) => w.id === 'long')!;
+      render(<LessonExplainer section={section} />);
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(long.label) }));
+      expect(screen.getByText(/Checking your bookings/, { selector: 'li' })).toBeInTheDocument();
+      expect(screen.queryByTestId('wait-answer')).toBeNull();
+      later(20000);
+      expect(screen.getByText(/Writing your plan/, { selector: 'li' })).toBeInTheDocument();
+      expect(screen.getByTestId('wait-answer')).not.toBeEmptyDOMElement();
+      expect(screen.getByText(`1 of ${section.waits.length} watched`)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+      expect(screen.getByText(section.emptyNote)).toBeInTheDocument();
+    });
   });
 });

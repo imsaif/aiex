@@ -28,6 +28,8 @@ export function ExplainerShell({
   status,
   actions,
   onReset,
+  quiet = false,
+  wide = false,
   children,
 }: {
   title: string;
@@ -36,15 +38,21 @@ export function ExplainerShell({
   status?: string;
   /** Extra buttons beside Reset. */
   actions?: ReactNode;
-  onReset: () => void;
+  /** Leave out when the explainer places its own Reset next to where people act. */
+  onReset?: () => void;
+  /** Hide the title and status visually (screen readers still get them), when the explainer shows progress itself. */
+  quiet?: boolean;
+  /** Use the wider lesson width. Only for explainers with two things side by side. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
     <figure
       aria-label={title}
+      data-lesson-wide={wide ? '' : undefined}
       className="mb-8 flex flex-col gap-loose rounded-card border border-border-secondary bg-surface-elevated p-loose text-text-primary"
     >
-      <div className="flex flex-wrap items-start justify-between gap-snug">
+      <div className={`flex flex-wrap justify-between gap-snug ${quiet ? 'items-center' : 'items-start'}`}>
         <div className="flex flex-col gap-1">
           {instruction && (
             <p className="m-0 flex items-center gap-tight text-base font-medium text-explainer-cue">
@@ -52,18 +60,20 @@ export function ExplainerShell({
               {instruction}
             </p>
           )}
-          <p className="m-0 text-lg font-bold text-text-primary">{title}</p>
+          <p className={quiet ? 'sr-only' : 'm-0 text-lg font-bold text-text-primary'}>{title}</p>
           {status !== undefined && (
-            <p aria-live="polite" className="m-0 text-sm text-text-secondary">
+            <p aria-live="polite" className={quiet ? 'sr-only' : 'm-0 text-sm text-text-secondary'}>
               {status}
             </p>
           )}
         </div>
         <div className="flex flex-wrap gap-tight">
           {actions}
-          <button type="button" onClick={onReset} className={`${PILL_BUTTON} ${PILL_OFF} text-sm`}>
-            Reset
-          </button>
+          {onReset && (
+            <button type="button" onClick={onReset} className={`${PILL_BUTTON} ${PILL_OFF} text-sm`}>
+              Reset
+            </button>
+          )}
         </div>
       </div>
       {children}
