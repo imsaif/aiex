@@ -98,7 +98,7 @@ function Trail({ decisions, step, onPick }: { decisions: Decision[]; step: numbe
               >
                 {done ? <CheckIcon aria-hidden="true" className="h-5 w-5" /> : <Icon aria-hidden="true" className="h-5 w-5" />}
               </span>
-              <span className={`hidden text-center text-sm sm:block ${done ? 'font-bold text-text-primary' : 'text-text-secondary'}`}>
+              <span className={`sr-only text-center text-sm sm:not-sr-only sm:block ${done ? 'font-bold text-text-primary' : 'text-text-secondary'}`}>
                 {d.name}
               </span>
             </button>
