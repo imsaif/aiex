@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {
   AcademicCapIcon,
+  HomeIcon,
   NewspaperIcon,
   PuzzlePieceIcon,
   TagIcon,
@@ -36,12 +37,15 @@ import { CourseToolMark } from '@/components/skills/AgentMarks';
 /**
  * Explore is the one group whose ROWS carry marks.
  *
- * These four are destinations of different kinds — a map, a library, a thing
+ * These are destinations of different kinds — a map, a library, a thing
  * you install, a repo — and a mark tells them apart faster than reading four
  * similar-length words. Every other group is a list of one kind of thing, so
  * its mark belongs on the heading instead; see `GroupLabel`.
  */
 const EXPLORE = [
+  // Home first (2026-12-14): the logo was the only way back to the homepage,
+  // and session recordings showed people on /audit and lessons not finding it.
+  { label: 'Home', href: '/', Icon: HomeIcon },
   { label: 'Map', href: '/guides', Icon: MapIcon },
   { label: 'Patterns', href: '/patterns', Icon: Squares2X2Icon },
   { label: 'Skills', href: '/skills', Icon: PuzzlePieceIcon },
