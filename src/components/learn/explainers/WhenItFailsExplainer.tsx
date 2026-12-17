@@ -144,6 +144,13 @@ function Chat({ side, label, failure }: { side: Side; label: string; failure: Fa
                       </span>
                     )}
                   </div>
+                  {failure === 'wrong' && (
+                    // A note outside the chat, so learners can see the confident answer is false.
+                    <span data-testid="fail-truth" className="flex items-center gap-1 text-sm text-text-primary">
+                      <ExclamationCircleIcon aria-hidden="true" className="h-4 w-4 flex-none text-status-error" />
+                      Wrong: the pool actually closes at 9 pm.
+                    </span>
+                  )}
                 </div>
               </div>
             )}
