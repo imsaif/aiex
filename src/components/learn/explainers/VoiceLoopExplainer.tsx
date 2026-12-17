@@ -204,7 +204,7 @@ export function VoiceLoopExplainer({ section }: { section: VoiceLoopExplainerSec
                     onClick={() => go(current ? next.id : STEPS[0].id)}
                     className={`${PILL_BUTTON} ${PILL_ON} gap-tight text-sm`}
                   >
-                    {current ? `Next: ${next.name}` : `Start: ${STEPS[0].name}`}
+                    {current ? `Next: ${next.name}` : 'Begin'}
                     <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />
                   </button>
                 )}
