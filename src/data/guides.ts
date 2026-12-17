@@ -6244,6 +6244,7 @@ export const guides: Guide[] = [
             instruction: 'Tap a wait to play it',
             title: 'Watch the wait',
             emptyNote: 'Pick a wait to watch it.',
+            cardIdle: 'Each wait needs something different on screen. Pick one above to watch it.',
             waits: [
               {
                 id: 'quick',

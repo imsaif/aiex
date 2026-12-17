@@ -147,25 +147,25 @@ export function WatchTheWaitExplainer({ section }: { section: WatchTheWaitExplai
                 );
               })}
             </div>
-            {current && (
-              <div
-                key={current.id}
-                className="explainer-fade flex flex-col gap-tight rounded-card border border-border-secondary bg-surface-primary p-default"
-              >
-                <span className="font-bold text-text-primary">{current.name}</span>
-                <p className="m-0 text-base leading-relaxed text-text-primary">{current.rule}</p>
-                {(phase === 'done' || phase === 'stopped') && (
-                  <button
-                    type="button"
-                    onClick={() => play(current.id)}
-                    className={`${PILL_BUTTON} ${PILL_OFF} gap-tight self-start text-sm`}
-                  >
-                    <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
-                    Watch again
-                  </button>
-                )}
+            {/* Always on screen at one height, so picking a wait never makes the layout jump. */}
+            <div className="flex min-h-[12rem] flex-col gap-tight rounded-card border border-border-secondary bg-surface-primary p-default">
+              <div key={current?.id ?? 'idle'} aria-live="polite" className="explainer-fade flex flex-col gap-tight">
+                <span className="font-bold text-text-primary">{current ? current.name : 'What to look for'}</span>
+                <p className="m-0 text-base leading-relaxed text-text-primary">{current ? current.rule : section.cardIdle}</p>
               </div>
-            )}
+              <button
+                type="button"
+                onClick={() => current && play(current.id)}
+                tabIndex={current && (phase === 'done' || phase === 'stopped') ? undefined : -1}
+                aria-hidden={current && (phase === 'done' || phase === 'stopped') ? undefined : true}
+                className={`${PILL_BUTTON} ${PILL_OFF} mt-auto gap-tight self-start text-sm ${
+                  current && (phase === 'done' || phase === 'stopped') ? '' : 'invisible'
+                }`}
+              >
+                <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
+                Watch again
+              </button>
+            </div>
           </div>
 
           <div className="min-w-0 md:flex-[3]">

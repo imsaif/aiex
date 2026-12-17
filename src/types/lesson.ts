@@ -219,6 +219,8 @@ export interface WatchTheWaitExplainerSection {
   instruction: string;
   title: string;
   emptyNote: string;
+  /** Card text before a wait is picked, so the card is always there. */
+  cardIdle: string;
   /** `name` and `rule` are the lesson text (searchable); `label` and `when` are the picker. */
   waits: { id: 'quick' | 'normal' | 'long'; label: string; when: string; name: string; rule: string }[];
 }
