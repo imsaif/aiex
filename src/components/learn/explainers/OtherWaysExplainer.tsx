@@ -44,7 +44,7 @@ function ChatScreen({ view, stop }: { view: ViewId | null; stop: Stop | null }) 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none flex min-h-[22rem] flex-col gap-snug p-default transition-[filter] duration-200 ${view === 'colour' ? 'grayscale' : ''}`}
+      className={`pointer-events-none flex h-[26rem] flex-col gap-snug overflow-hidden p-default transition-[filter] duration-200 [&_*]:transition-[font-size,padding] [&_*]:duration-300 motion-reduce:[&_*]:transition-none ${view === 'colour' ? 'grayscale' : ''}`}
     >
       {/* Each message has a side and a name, so colour is never the only clue. */}
       <div className="flex flex-col items-end gap-1">
