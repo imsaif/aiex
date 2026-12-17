@@ -10,7 +10,7 @@
  */
 
 import { useState } from 'react';
-import { ArrowUturnUpIcon, CheckIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline';
+import { ArrowUturnUpIcon, CheckIcon, XMarkIcon } from '@heroicons/react/24/outline';
 
 import type { FollowsAlongExplainerSection } from '@/types/lesson';
 import { ExplainerShell, PILL_BUTTON, PILL_OFF, ProductWindow } from './ExplainerShell';
@@ -77,63 +77,67 @@ function ChatPanel({
   return (
     <div data-testid={`chat-${kind}`} className="flex min-w-0 flex-col gap-tight">
       <p className="m-0 flex items-center gap-tight text-base font-bold text-text-primary">
-        {remembers ? (
-          <ArrowUturnUpIcon aria-hidden="true" className="h-5 w-5 flex-none text-explainer-cue" />
-        ) : (
-          <ExclamationTriangleIcon aria-hidden="true" className="h-5 w-5 flex-none text-text-secondary" />
-        )}
+        {/* Same marks as the practice screens: green tick for the one that remembers, red cross for the one that forgets. */}
+        <span
+          aria-hidden="true"
+          className={`flex h-5 w-5 flex-none items-center justify-center rounded-pill text-text-primary ${remembers ? 'bg-status-success/15' : 'bg-status-error/15'}`}
+        >
+          {remembers ? <CheckIcon className="h-3 w-3" strokeWidth={3} /> : <XMarkIcon className="h-3 w-3" strokeWidth={3} />}
+        </span>
         {label}
       </p>
-      <ProductWindow product="Gym help">
-        <div className="flex flex-col p-snug">
-          {HISTORY.map((m, i) => {
-            const prev = HISTORY[i - 1];
-            const referred = referredIndex === i;
-            return (
-              <div
-                key={m.text}
-                className={`flex flex-col ${m.me ? 'items-end' : 'items-start'} ${!prev ? '' : prev.me === m.me ? 'mt-tight' : 'mt-default'}`}
-              >
+      <div className={`rounded-card ring-2 ${remembers ? 'ring-status-success' : 'ring-status-error'}`}>
+        <ProductWindow product="Gym help">
+          <div className="flex flex-col p-snug">
+            {HISTORY.map((m, i) => {
+              const prev = HISTORY[i - 1];
+              const referred = referredIndex === i;
+              return (
                 <div
-                  data-referred={referred ? 'true' : undefined}
-                  className={`max-w-[85%] rounded-card px-snug py-tight text-base leading-relaxed transition-shadow duration-200 ease-out motion-reduce:transition-none ${
-                    m.me ? 'bg-demo-sent text-demo-text' : 'bg-demo-bubble text-demo-text'
-                  } ${referred ? 'ring-2 ring-demo-brand ring-offset-2 ring-offset-demo-surface' : ''}`}
+                  key={m.text}
+                  className={`flex flex-col ${m.me ? 'items-end' : 'items-start'} ${!prev ? '' : prev.me === m.me ? 'mt-tight' : 'mt-default'}`}
                 >
-                  {m.text}
+                  <div
+                    data-referred={referred ? 'true' : undefined}
+                    className={`max-w-[85%] rounded-card px-snug py-tight text-base leading-relaxed transition-shadow duration-200 ease-out motion-reduce:transition-none ${
+                      m.me ? 'bg-demo-sent text-demo-text' : 'bg-demo-bubble text-demo-text'
+                    } ${referred ? 'ring-2 ring-demo-brand ring-offset-2 ring-offset-demo-surface' : ''}`}
+                  >
+                    {m.text}
+                  </div>
+                  {referred && sent && (
+                    <span className="explainer-fade mt-1 flex items-center gap-1 text-base font-medium text-demo-brand-strong">
+                      <ArrowUturnUpIcon aria-hidden="true" className="h-4 w-4" />
+                      {sent.points}
+                    </span>
+                  )}
                 </div>
-                {referred && sent && (
-                  <span className="explainer-fade mt-1 flex items-center gap-1 text-base font-medium text-demo-brand-strong">
-                    <ArrowUturnUpIcon aria-hidden="true" className="h-4 w-4" />
-                    {sent.points}
-                  </span>
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
 
-          {sent && script && (
-            <div key={sent.id} className="explainer-fade flex flex-col">
-              <div className="mt-default flex justify-end">
-                <div
-                  data-testid="follow-up-sent"
-                  className="max-w-[85%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text"
-                >
-                  {remembers ? <MarkWord text={sent.say} word={sent.word} /> : sent.say}
+            {sent && script && (
+              <div key={sent.id} className="explainer-fade flex flex-col">
+                <div className="mt-default flex justify-end">
+                  <div
+                    data-testid="follow-up-sent"
+                    className="max-w-[85%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text"
+                  >
+                    {remembers ? <MarkWord text={sent.say} word={sent.word} /> : sent.say}
+                  </div>
+                </div>
+                <div className="mt-default flex justify-start">
+                  <div
+                    data-testid="follow-up-reply"
+                    className="max-w-[85%] rounded-card bg-demo-bubble px-snug py-tight text-base leading-relaxed text-demo-text"
+                  >
+                    {script[kind]}
+                  </div>
                 </div>
               </div>
-              <div className="mt-default flex justify-start">
-                <div
-                  data-testid="follow-up-reply"
-                  className="max-w-[85%] rounded-card bg-demo-bubble px-snug py-tight text-base leading-relaxed text-demo-text"
-                >
-                  {script[kind]}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </ProductWindow>
+            )}
+          </div>
+        </ProductWindow>
+      </div>
     </div>
   );
 }
