@@ -353,6 +353,24 @@ export interface OtherWaysExplainerSection {
   views: { id: 'keyboard' | 'colour' | 'text' | 'motion'; name: string; rules: string[] }[];
 }
 
+/** Lesson 10: the launch checklist, each item lighting up its part of one finished chat. */
+export interface LaunchCheckExplainerSection {
+  type: 'explainer';
+  explainer: 'launch-check';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the checklist group, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` is the short checklist label, `rule` the lesson text; the chat is drawn in the component. */
+  items: {
+    id: 'sees' | 'wrong' | 'stream' | 'errors' | 'scroll' | 'starters' | 'access' | 'phone';
+    name: string;
+    rule: string;
+  }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -366,7 +384,8 @@ export type ExplainerSection =
   | VoiceLoopExplainerSection
   | FourMomentsExplainerSection
   | ReadAloudExplainerSection
-  | OtherWaysExplainerSection;
+  | OtherWaysExplainerSection
+  | LaunchCheckExplainerSection;
 
 export interface StructuredLesson {
   id: string;

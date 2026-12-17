@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 11 carry the thirteen explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'other-ways', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
+  it('lessons 1 to 11 carry the fourteen explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'launch-check', 'other-ways', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -448,5 +448,32 @@ describe('Lesson explainers', () => {
     fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
     expect(card()).toHaveTextContent(section.card.idle);
     expect(screen.getByText(`0 of ${n} tried`)).toBeInTheDocument();
+  });
+  it('launch check: ticking an item marks it, lights its part of the chat and shows its rule; Reset clears it', () => {
+    const section = byId('launch-check');
+    const n = section.items.length;
+    render(<LessonExplainer section={section} />);
+    const list = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('launch-card');
+    const chat = screen.getByTestId('launch-screen');
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} checked`)).toBeInTheDocument();
+
+    section.items.forEach((item, i) => {
+      const button = within(list).getByRole('button', { name: new RegExp(item.name) });
+      fireEvent.click(button);
+      expect(button).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(item.rule);
+      expect(chat).toHaveAttribute('data-lit', item.id);
+      expect(screen.getByText(`${i + 1} of ${n} checked`)).toBeInTheDocument();
+    });
+    // Picking a checked item again shows it without unchecking anything.
+    fireEvent.click(within(list).getByRole('button', { name: new RegExp(section.items[0].name) }));
+    expect(screen.getByText(`${n} of ${n} checked`)).toBeInTheDocument();
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(chat).toHaveAttribute('data-lit', 'none');
+    expect(screen.getByText(`0 of ${n} checked`)).toBeInTheDocument();
   });
 });
