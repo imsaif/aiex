@@ -89,7 +89,7 @@ export function SuggestionsInUseExplainer({ section }: { section: SuggestionsInU
     >
       <div className="flex flex-col gap-loose md:flex-row-reverse md:items-start">
         {/* The three kinds, with the one in play marked. On wide screens it sits right of the chat. */}
-        <ul className="m-0 flex min-w-0 list-none flex-col gap-tight p-0 md:flex-1">
+        <ul className="m-0 flex min-w-0 list-none flex-col gap-tight p-0 md:flex-[2]">
           {KINDS.map((k) => {
             const now = k.id === showing;
             return (
@@ -112,7 +112,7 @@ export function SuggestionsInUseExplainer({ section }: { section: SuggestionsInU
           })}
         </ul>
 
-        <div className="md:w-[26rem] md:flex-none">
+        <div className="min-w-0 md:flex-[3]">
           <ProductWindow product="Gym help">
             <div className="flex min-h-[24rem] flex-col">
               <div className="flex flex-1 flex-col gap-tight p-snug">
