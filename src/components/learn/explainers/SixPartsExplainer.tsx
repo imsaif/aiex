@@ -96,7 +96,7 @@ export function SixPartsExplainer({ section }: { section: SixPartsExplainerSecti
   return (
     <ExplainerShell wide title={section.title} onReset={reset}>
       <div className="flex flex-col gap-loose md:flex-row md:items-stretch">
-        <div className="flex flex-col overflow-hidden rounded-card border border-demo-border bg-demo-surface text-demo-text md:w-[25rem] md:flex-none">
+        <div className="flex flex-col overflow-hidden rounded-card border border-demo-border bg-demo-surface text-demo-text md:min-w-0 md:flex-[3]">
           {SCREEN.map(({ id, content }) => {
             const justFound = answered && !done && id === current.id;
             const wrong = !answered && tapped === id;
@@ -122,7 +122,7 @@ export function SixPartsExplainer({ section }: { section: SixPartsExplainerSecti
           })}
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col justify-between gap-default rounded-card border border-border-secondary bg-surface-primary p-loose">
+        <div className="flex min-w-0 flex-1 flex-col md:flex-[2] justify-between gap-default rounded-card border border-border-secondary bg-surface-primary p-loose">
           <div aria-live="polite" className="flex flex-col gap-default">
             <p className="m-0 flex items-start gap-tight text-lg font-bold leading-snug text-explainer-cue">
               <CursorArrowRaysIcon aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none text-explainer-cue" />
