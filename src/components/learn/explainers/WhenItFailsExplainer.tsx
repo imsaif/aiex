@@ -81,7 +81,7 @@ function Chat({ side, label, failure }: { side: Side; label: string; failure: Fa
       </p>
       <div className={`rounded-card ring-2 ${good ? 'ring-status-success' : 'ring-status-error'}`}>
         <ProductWindow product="Gym help">
-          <div className="flex min-h-48 flex-col gap-default p-snug">
+          <div className="flex min-h-[18rem] flex-col gap-default p-snug">
             {script && (
               <div key={failure} className="explainer-fade flex flex-col">
                 {/* What they asked. When sending failed, done well greys it and says so. */}
