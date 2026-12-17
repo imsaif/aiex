@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 6 carry the seven explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'watch-the-wait']);
+  it('lessons 1 to 12 carry the fifteen explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'launch-check', 'mark-answers', 'other-ways', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -258,5 +258,259 @@ describe('Lesson explainers', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
       expect(screen.getByText(section.emptyNote)).toBeInTheDocument();
     });
+  });
+  it('when it fails: pick a failure, see most chats next to done well, the card gives the rule, Reset clears it', () => {
+    const section = byId('when-it-fails');
+    const n = section.failures.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const pick = (name: string) => within(picker).getByRole('button', { name: new RegExp(name) });
+    const bad = screen.getByTestId('fail-bad');
+    const good = screen.getByTestId('fail-good');
+    expect(bad).toHaveTextContent(section.compare.bad);
+    expect(good).toHaveTextContent(section.compare.good);
+    expect(screen.getByTestId('fail-card')).toHaveTextContent(section.card.idle);
+    expect(screen.queryByTestId('fail-reply')).toBeNull();
+
+    const seenGood: string[] = [];
+    section.failures.forEach((f, i) => {
+      fireEvent.click(pick(f.name));
+      expect(pick(f.name)).toHaveAttribute('aria-pressed', 'true');
+      // Both chats show the same moment, handled differently.
+      const badReply = within(bad).getByTestId('fail-reply').textContent;
+      const goodReply = within(good).getByTestId('fail-reply').textContent;
+      expect(goodReply).not.toBe(badReply);
+      seenGood.push(goodReply ?? '');
+      // The card names the failure and gives the lesson's rule.
+      const card = screen.getByTestId('fail-card');
+      expect(card).toHaveTextContent(f.name);
+      expect(card).toHaveTextContent(f.rule);
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(seenGood).size).toBe(n);
+
+    // Something broke: done well keeps what they typed; most chats lose it.
+    fireEvent.click(pick(section.failures.find((f) => f.id === 'broke')!.name));
+    expect(within(good).getByTestId('fail-input')).not.toHaveTextContent(/^Message/);
+    expect(within(bad).getByTestId('fail-input')).toHaveTextContent(/^Message/);
+
+    fireEvent.click(within(screen.getByTestId('fail-card')).getByRole('button', { name: 'Reset' }));
+    expect(screen.queryByTestId('fail-reply')).toBeNull();
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('who decides: one request at three levels; at "acts alone" the three checks show in the chat; Reset clears it', () => {
+    const section = byId('who-decides');
+    const n = section.levels.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const pick = (name: string) => within(picker).getByRole('button', { name: new RegExp(name) });
+    const card = () => screen.getByTestId('decide-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.queryByTestId('decide-reply')).toBeNull();
+
+    const replies: string[] = [];
+    section.levels.forEach((l, i) => {
+      fireEvent.click(pick(l.name));
+      expect(pick(l.name)).toHaveAttribute('aria-pressed', 'true');
+      replies.push(screen.getByTestId('decide-reply').textContent ?? '');
+      expect(card()).toHaveTextContent(l.name);
+      expect(card()).toHaveTextContent(l.rule);
+      const checksShown = document.querySelectorAll('[data-check]').length;
+      if (l.id === 'acts') {
+        // The three checks are on screen in the chat, and named in the card.
+        expect(checksShown).toBe(section.checks.length);
+        for (const c of section.checks) {
+          expect(card()).toHaveTextContent(c.name);
+          expect(card()).toHaveTextContent(c.rule);
+        }
+        expect(screen.getByText('Undo')).toBeInTheDocument();
+      } else {
+        expect(checksShown).toBe(0);
+      }
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(replies).size).toBe(n);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(screen.queryByTestId('decide-reply')).toBeNull();
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('voice loop: step through the six moments; What it heard shows the mishearing; Reset clears it', () => {
+    const section = byId('voice-loop');
+    const n = section.steps.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('voice-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    const screens: string[] = [];
+    section.steps.forEach((st, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(st.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(st.name) })).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(st.name);
+      expect(card()).toHaveTextContent(st.rule);
+      screens.push(screen.getByTestId('voice-screen').textContent ?? '');
+      if (st.id === 'heard') expect(screen.getByTestId('voice-screen')).toHaveTextContent('Tuesday');
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(screens).size).toBe(n);
+
+    // Next in the card walks forward from the first step.
+    fireEvent.click(within(picker).getByRole('button', { name: new RegExp(section.steps[0].name) }));
+    fireEvent.click(within(card()).getByRole('button', { name: /Next/ }));
+    expect(card()).toHaveTextContent(section.steps[1].name);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('four moments: step through one action, Before to After; After shows Undo; Reset clears it', () => {
+    const section = byId('four-moments');
+    const n = section.moments.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('moments-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    const screens: string[] = [];
+    section.moments.forEach((m, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(m.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(m.name) })).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(m.name);
+      expect(card()).toHaveTextContent(m.rule);
+      screens.push(screen.getByTestId('moments-screen').textContent ?? '');
+      if (m.id === 'after') expect(screen.getByTestId('moments-screen')).toHaveTextContent('Undo');
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(screens).size).toBe(n);
+
+    fireEvent.click(within(picker).getByRole('button', { name: new RegExp(section.moments[0].name) }));
+    fireEvent.click(within(card()).getByRole('button', { name: /Next/ }));
+    expect(card()).toHaveTextContent(section.moments[1].name);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('read aloud: each moment shows what a screen reader says in both chats; the card gives the rule; Reset clears it', () => {
+    const section = byId('read-aloud');
+    const n = section.moments.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('aloud-card');
+    const bad = screen.getByTestId('aloud-bad');
+    const good = screen.getByTestId('aloud-good');
+    expect(bad).toHaveTextContent(section.compare.bad);
+    expect(good).toHaveTextContent(section.compare.good);
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    section.moments.forEach((m, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(m.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(m.name) })).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(m.name);
+      expect(card()).toHaveTextContent(m.rule);
+      const badSays = within(bad).getByTestId('aloud-says').textContent;
+      const goodSays = within(good).getByTestId('aloud-says').textContent;
+      expect(goodSays).not.toBe(badSays);
+      expect(screen.getByText(`${i + 1} of ${n} heard`)).toBeInTheDocument();
+    });
+    // Done well names who said each message.
+    fireEvent.click(within(picker).getByRole('button', { name: new RegExp(section.moments[0].name) }));
+    expect(within(good).getByTestId('aloud-says')).toHaveTextContent('You said');
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} heard`)).toBeInTheDocument();
+  });
+  it('other ways: each view shows its rules; Press Tab moves focus round the chat; Reset clears it', () => {
+    const section = byId('other-ways');
+    const n = section.views.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('ways-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    section.views.forEach((v, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(v.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(v.name) })).toHaveAttribute('aria-pressed', 'true');
+      for (const r of v.rules) expect(card()).toHaveTextContent(r);
+      expect(screen.getByTestId('ways-screen')).toHaveAttribute('data-view', v.id);
+      expect(screen.getByText(`${i + 1} of ${n} tried`)).toBeInTheDocument();
+    });
+
+    // Keyboard only: Press Tab walks the focus ring from the message box onwards.
+    fireEvent.click(within(picker).getByRole('button', { name: /Keyboard/ }));
+    const focus = () => screen.getByTestId('ways-focus').textContent;
+    const first = focus();
+    fireEvent.click(within(card()).getByRole('button', { name: /Press Tab/ }));
+    expect(focus()).not.toBe(first);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} tried`)).toBeInTheDocument();
+  });
+  it('launch check: ticking an item marks it, lights its part of the chat and shows its rule; Reset clears it', () => {
+    const section = byId('launch-check');
+    const n = section.items.length;
+    render(<LessonExplainer section={section} />);
+    const list = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('launch-card');
+    const chat = screen.getByTestId('launch-screen');
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} checked`)).toBeInTheDocument();
+
+    section.items.forEach((item, i) => {
+      const button = within(list).getByRole('button', { name: new RegExp(item.name) });
+      fireEvent.click(button);
+      expect(button).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(item.rule);
+      expect(chat).toHaveAttribute('data-lit', item.id);
+      expect(screen.getByText(`${i + 1} of ${n} checked`)).toBeInTheDocument();
+    });
+    // Picking a checked item again shows it without unchecking anything.
+    fireEvent.click(within(list).getByRole('button', { name: new RegExp(section.items[0].name) }));
+    expect(screen.getByText(`${n} of ${n} checked`)).toBeInTheDocument();
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(chat).toHaveAttribute('data-lit', 'none');
+    expect(screen.getByText(`0 of ${n} checked`)).toBeInTheDocument();
+  });
+  it('mark the answers: a wrong mark gives a hint, the right one fills the row, the end groups and counts; Reset starts over', () => {
+    const section = byId('mark-answers');
+    const n = section.answers.length;
+    render(<LessonExplainer section={section} />);
+    const marks = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('mark-card');
+    const row = (id: string) => screen.getByTestId(`mark-row-${id}`);
+    const label = (id: string) => (id === 'pass' ? section.passLabel : section.notes.find((x) => x.id === id)!.name);
+    // Everything needed to mark is on screen: the facts on top, the standard in the card.
+    for (const f of section.facts) expect(screen.getByTestId('mark-facts')).toHaveTextContent(f);
+    for (const r of section.card.rules) expect(card()).toHaveTextContent(r);
+    expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
+
+    section.answers.forEach((a, i) => {
+      expect(row(a.id)).toHaveAttribute('aria-current', 'true');
+      const wrong = a.verdict === 'pass' ? section.notes[0].id : 'pass';
+      fireEvent.click(within(marks).getByRole('button', { name: label(wrong) }));
+      expect(card()).toHaveTextContent(a.hint);
+      expect(screen.getByText(`${i} of ${n} marked`)).toBeInTheDocument();
+      fireEvent.click(within(marks).getByRole('button', { name: label(a.verdict) }));
+      expect(card()).toHaveTextContent(a.why);
+      expect(row(a.id)).toHaveTextContent(a.verdict === 'pass' ? 'Pass' : `Fail${label(a.verdict)}`);
+      expect(screen.getByText(`${i + 1} of ${n} marked`)).toBeInTheDocument();
+      fireEvent.click(within(card()).getByRole('button', { name: i < n - 1 ? 'Next' : 'Group the notes' }));
+    });
+
+    const counts = section.notes.map((x) => ({ x, c: section.answers.filter((a) => a.verdict === x.id).length }));
+    const top = counts.sort((p, q) => q.c - p.c)[0];
+    expect(card()).toHaveTextContent(section.card.tallyTitle);
+    expect(card()).toHaveTextContent(`${top.x.name}${top.c}`);
+    expect(card()).toHaveTextContent(section.card.fixFirst);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.rules[0]);
+    expect(row(section.answers[0].id)).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
   });
 });

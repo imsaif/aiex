@@ -167,7 +167,7 @@ export function FiveDecisionsExplainer({ section }: { section: FiveDecisionsExpl
 
         {/* Panel first for reading order; on wide screens it sits right of the chat so every change stays in view. */}
         <div className="flex flex-col gap-loose md:flex-row-reverse md:items-start">
-          <div className="flex min-w-0 flex-col gap-snug md:flex-1">
+          <div className="flex min-w-0 flex-col gap-snug md:flex-[2]">
             <StepPanel key={step} decision={shown} fixed={step > 0} position={Math.max(step, 1)} total={total} />
             <div className="flex justify-between gap-tight">
               <button
@@ -193,7 +193,7 @@ export function FiveDecisionsExplainer({ section }: { section: FiveDecisionsExpl
           </div>
 
           {/* The made-up chat: it only shows the result, so nothing in it is tappable. */}
-          <div className="pointer-events-none md:w-[24rem] md:flex-none">
+          <div className="pointer-events-none md:min-w-0 md:flex-[3]">
             <ProductWindow product="Gym help">
               <div className="flex min-h-[22rem] flex-col p-snug">
                 {MESSAGES.map((m, i) => {

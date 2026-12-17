@@ -125,7 +125,7 @@ const Navbar = ({
             {/* The audit is the product, and it had no entry in the bar at all
                 — /patterns was standing in for it. First position, ahead of the
                 learning material. */}
-            <Link prefetch={false} href="/audit" className={getLinkClasses('/audit')}>
+            <Link prefetch={false} href="/audit" aria-label="Tool" className={getLinkClasses('/audit')}>
               <AiuxMarkOutline className="w-5 h-5" />
               <span className="hidden sm:inline relative">
                 Tool
@@ -135,7 +135,7 @@ const Navbar = ({
               </span>
             </Link>
 
-            <Link prefetch={false} href="/guides" className={getLinkClasses('/guides')}>
+            <Link prefetch={false} href="/guides" aria-label="Courses" className={getLinkClasses('/guides')}>
               <AcademicCapIcon className="w-5 h-5" />
               <span className="hidden sm:inline relative">
                 Courses
@@ -145,7 +145,7 @@ const Navbar = ({
               </span>
             </Link>
 
-            <Link prefetch={false} href="/news" className={getLinkClasses('/news')}>
+            <Link prefetch={false} href="/news" aria-label="News" className={getLinkClasses('/news')}>
               <NewspaperIcon className="w-5 h-5" />
               <span className="hidden sm:inline relative">
                 News
@@ -156,7 +156,7 @@ const Navbar = ({
             </Link>
 
 
-            <Link prefetch={false} href="/dashboard" className={getLinkClasses('/dashboard')}>
+            <Link prefetch={false} href="/dashboard" aria-label="Saved" className={getLinkClasses('/dashboard')}>
               <span className="relative inline-flex">
                 <BookmarkIcon className="w-5 h-5" />
                 {showBadge && (

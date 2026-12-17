@@ -219,6 +219,8 @@ export interface WatchTheWaitExplainerSection {
   instruction: string;
   title: string;
   emptyNote: string;
+  /** Card text before a wait is picked, so the card is always there. */
+  cardIdle: string;
   /** `name` and `rule` are the lesson text (searchable); `label` and `when` are the picker. */
   waits: { id: 'quick' | 'normal' | 'long'; label: string; when: string; name: string; rule: string }[];
 }
@@ -263,6 +265,133 @@ export interface SuggestionsInUseExplainerSection {
   kinds: { id: 'starters' | 'follow-ups' | 'quick-actions'; name: string; rule: string }[];
 }
 
+/** Lesson 7: pick a way it fails and see most chats next to one done well. */
+export interface WhenItFailsExplainerSection {
+  type: 'explainer';
+  explainer: 'when-it-fails';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of failure buttons, read by screen readers. */
+  pickLabel: string;
+  compare: { bad: string; good: string };
+  /** The card under the chats before anything is picked. */
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); the chats are drawn in the component. */
+  failures: { id: 'understand' | 'cant' | 'broke' | 'wrong'; name: string; rule: string }[];
+}
+
+/** Lesson 11: one request at three levels of control; the three checks show at "acts alone". */
+export interface WhoDecidesExplainerSection {
+  type: 'explainer';
+  explainer: 'who-decides';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of level buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string; checksTitle: string };
+  /** `name` and `rule` are the lesson text (searchable); the chat is drawn in the component. */
+  levels: { id: 'people' | 'drafts' | 'acts'; name: string; rule: string }[];
+  checks: { id: 'scope' | 'stakes' | 'undo'; name: string; rule: string }[];
+}
+
+/** Lesson 8: step through one voice request, Start to Next, with each step's rule. */
+export interface VoiceLoopExplainerSection {
+  type: 'explainer';
+  explainer: 'voice-loop';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of step buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); the phone screen is drawn in the component. */
+  steps: { id: 'start' | 'listening' | 'heard' | 'thinking' | 'answer' | 'next'; name: string; rule: string }[];
+}
+
+/** Lesson 11: step through one action the assistant takes alone, at the four moments to speak up. */
+export interface FourMomentsExplainerSection {
+  type: 'explainer';
+  explainer: 'four-moments';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of moment buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); the screen is drawn in the component. */
+  moments: { id: 'before' | 'during' | 'controls' | 'after'; name: string; rule: string }[];
+}
+
+/** Lesson 9: what a screen reader says at each moment, in most chats and in one done well. */
+export interface ReadAloudExplainerSection {
+  type: 'explainer';
+  explainer: 'read-aloud';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of moment buttons, read by screen readers. */
+  pickLabel: string;
+  compare: { bad: string; good: string };
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); what is said is drawn in the component. */
+  moments: { id: 'sent' | 'typing' | 'reply' | 'buttons'; name: string; rule: string }[];
+}
+
+/** Lesson 9: the same chat used other ways (keyboard, no colour, bigger text, less motion). */
+export interface OtherWaysExplainerSection {
+  type: 'explainer';
+  explainer: 'other-ways';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of view buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` and `rules` are the lesson text (searchable); the chat is drawn in the component. */
+  views: { id: 'keyboard' | 'colour' | 'text' | 'motion'; name: string; rules: string[] }[];
+}
+
+/** Lesson 10: the launch checklist, each item lighting up its part of one finished chat. */
+export interface LaunchCheckExplainerSection {
+  type: 'explainer';
+  explainer: 'launch-check';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the checklist group, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` is the short checklist label, `rule` the lesson text; the chat is drawn in the component. */
+  items: {
+    id: 'sees' | 'wrong' | 'stream' | 'errors' | 'scroll' | 'starters' | 'access' | 'phone';
+    name: string;
+    rule: string;
+  }[];
+}
+
+/** Lesson 12: mark five gym answers against one written standard, then group and count the notes. */
+export interface MarkAnswersExplainerSection {
+  type: 'explainer';
+  explainer: 'mark-answers';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of mark buttons, read by screen readers. */
+  pickLabel: string;
+  passLabel: string;
+  /** The reasons an answer can fail. Each one is also a group when the notes are counted. */
+  notes: { id: string; name: string }[];
+  /** The written standard: one rule per way to fail, in the same order as `notes`. */
+  card: { standardTitle: string; rules: string[]; tallyTitle: string; fixFirst: string };
+  /** What is actually true at the gym: the answers are checked against this. */
+  factsTitle: string;
+  facts: string[];
+  /** `verdict` is 'pass' or a note id; `why` shows after the right mark, `hint` after a wrong one. */
+  answers: { id: string; ask: string; reply: string; verdict: string; why: string; hint: string }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -270,7 +399,15 @@ export type ExplainerSection =
   | FiveDecisionsExplainerSection
   | WatchTheWaitExplainerSection
   | FollowsAlongExplainerSection
-  | SuggestionsInUseExplainerSection;
+  | SuggestionsInUseExplainerSection
+  | WhenItFailsExplainerSection
+  | WhoDecidesExplainerSection
+  | VoiceLoopExplainerSection
+  | FourMomentsExplainerSection
+  | ReadAloudExplainerSection
+  | OtherWaysExplainerSection
+  | LaunchCheckExplainerSection
+  | MarkAnswersExplainerSection;
 
 export interface StructuredLesson {
   id: string;

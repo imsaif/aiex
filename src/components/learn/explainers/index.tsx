@@ -13,6 +13,14 @@ import { SixPartsExplainer } from './SixPartsExplainer';
 import { SuggestionsInUseExplainer } from './SuggestionsInUseExplainer';
 import { ThreeJobsExplainer } from './ThreeJobsExplainer';
 import { WatchTheWaitExplainer } from './WatchTheWaitExplainer';
+import { WhenItFailsExplainer } from './WhenItFailsExplainer';
+import { WhoDecidesExplainer } from './WhoDecidesExplainer';
+import { VoiceLoopExplainer } from './VoiceLoopExplainer';
+import { FourMomentsExplainer } from './FourMomentsExplainer';
+import { ReadAloudExplainer } from './ReadAloudExplainer';
+import { OtherWaysExplainer } from './OtherWaysExplainer';
+import { LaunchCheckExplainer } from './LaunchCheckExplainer';
+import { MarkAnswersExplainer } from './MarkAnswersExplainer';
 
 export function LessonExplainer({ section }: { section: ExplainerSection }) {
   switch (section.explainer) {
@@ -30,6 +38,22 @@ export function LessonExplainer({ section }: { section: ExplainerSection }) {
       return <FollowsAlongExplainer section={section} />;
     case 'suggestions-in-use':
       return <SuggestionsInUseExplainer section={section} />;
+    case 'when-it-fails':
+      return <WhenItFailsExplainer section={section} />;
+    case 'who-decides':
+      return <WhoDecidesExplainer section={section} />;
+    case 'voice-loop':
+      return <VoiceLoopExplainer section={section} />;
+    case 'four-moments':
+      return <FourMomentsExplainer section={section} />;
+    case 'read-aloud':
+      return <ReadAloudExplainer section={section} />;
+    case 'other-ways':
+      return <OtherWaysExplainer section={section} />;
+    case 'launch-check':
+      return <LaunchCheckExplainer section={section} />;
+    case 'mark-answers':
+      return <MarkAnswersExplainer section={section} />;
     default:
       return null;
   }
