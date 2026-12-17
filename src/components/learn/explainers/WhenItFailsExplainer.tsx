@@ -31,9 +31,9 @@ const PLACEHOLDER = 'Message Gym help…';
 /** What the person asked, and what each chat shows back. */
 const SCRIPT: Record<FailId, { ask: string; bad: string; good: string }> = {
   understand: {
-    ask: 'Is it on today?',
+    ask: 'When’s my class today?',
     bad: 'Sorry, I didn’t get that.',
-    good: 'Do you mean the pool or your cycling class?',
+    good: 'You have two today. Do you mean yoga at 9 am or cycling at 6 pm?',
   },
   cant: {
     ask: 'Add my cycling class to my calendar.',
@@ -124,8 +124,8 @@ function Chat({ side, label, failure }: { side: Side; label: string; failure: Fa
                     )}
                     {good && failure === 'understand' && (
                       <span className="flex flex-wrap gap-tight">
-                        <Inert>The pool</Inert>
-                        <Inert>My cycling class</Inert>
+                        <Inert>Yoga</Inert>
+                        <Inert>Cycling</Inert>
                       </span>
                     )}
                     {good && failure === 'cant' && (

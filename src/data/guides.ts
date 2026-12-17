@@ -6462,12 +6462,12 @@ export const guides: Guide[] = [
             failures: [
               {
                 id: 'understand',
-                name: 'It doesn’t understand',
-                rule: 'Ask one specific question: “Do you mean the pool or your cycling class?” Never a bare “I didn’t get that.”',
+                name: 'Doesn’t understand',
+                rule: 'Ask one specific question: “Do you mean yoga or cycling?” Never a bare “I didn’t get that.”',
               },
               {
                 id: 'cant',
-                name: 'It can’t do that',
+                name: 'Can’t do that',
                 rule: 'Say so plainly and offer what it can: “I can’t reach your calendar, but I can email you the booking.”',
               },
               {
