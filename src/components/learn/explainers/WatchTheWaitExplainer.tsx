@@ -122,7 +122,7 @@ export function WatchTheWaitExplainer({ section }: { section: WatchTheWaitExplai
         <div className="flex flex-col gap-loose md:flex-row-reverse md:items-start">
           {/* Picker, then the rule; on wide screens this column sits right of the chat. */}
           <div className="flex min-w-0 flex-col gap-snug md:flex-[2]">
-            <div role="group" aria-label="How long is the wait?" className="grid grid-cols-3 gap-tight md:grid-cols-1">
+            <div role="group" aria-label="How long is the wait?" className="grid grid-cols-3 gap-tight">
               {WAITS.map((w) => {
                 const on = wait === w.id;
                 const seen = watched.includes(w.id);
