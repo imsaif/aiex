@@ -124,87 +124,96 @@ export function WhoDecidesExplainer({ section }: { section: WhoDecidesExplainerS
       <div className="flex flex-col gap-loose">
         <p className="m-0 text-base leading-relaxed text-text-primary">{section.scenario}</p>
 
-        {/* The card on top: what to look for, then the rule; at "acts alone", the three checks. */}
-        <div
-          data-testid="decide-card"
-          className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default"
-        >
-          <div className="flex items-start justify-between gap-snug">
-            <div aria-live="polite" className="flex min-w-0 flex-col gap-tight">
-              {!current ? (
-                <>
-                  <span className="font-bold text-text-primary">What to look for</span>
-                  <p className="m-0 text-base leading-relaxed text-text-primary">{section.card.idle}</p>
-                </>
-              ) : (
-                <div key={current.id} className="explainer-fade flex flex-col gap-snug">
-                  <div className="flex flex-col gap-tight">
-                    <span className="font-bold text-text-primary">{current.name}</span>
-                    <p className="m-0 text-base leading-relaxed text-text-primary">{current.rule}</p>
-                  </div>
-                  {alone && (
-                    <div className="flex flex-col gap-tight border-t border-border-secondary pt-snug">
-                      <span className="font-bold text-text-primary">{section.card.checksTitle}</span>
-                      <ol className="m-0 flex list-none flex-col gap-tight p-0">
-                        {section.checks.map((c) => (
-                          <li key={c.id} className="flex items-start gap-tight text-base leading-relaxed text-text-primary">
-                            <CheckTag id={c.id} />
-                            <span>
-                              <span className="font-semibold">{c.name}.</span> {c.rule}
-                            </span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  )}
-                </div>
-              )}
+        <div className="flex flex-col gap-loose md:flex-row-reverse md:items-stretch">
+          {/* Choices, then the rule; on wide screens this column sits right of the chat. */}
+          <div className="flex min-w-0 flex-col gap-snug md:flex-[2]">
+            <div role="group" aria-label={section.pickLabel} className="flex flex-wrap gap-tight">
+              {LEVELS.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  aria-pressed={level === l.id}
+                  onClick={() => pick(l.id)}
+                  className={`${PILL_BUTTON} ${level === l.id ? PILL_ON : PILL_OFF} ${!level && l.id === 'people' ? 'explainer-nudge' : ''}`}
+                >
+                  {l.name}
+                  <CheckIcon aria-hidden="true" className={`ml-1 inline h-4 w-4 flex-none ${seen.includes(l.id) ? '' : 'invisible'}`} />
+                </button>
+              ))}
             </div>
-            <button type="button" onClick={reset} className={`${PILL_BUTTON} ${PILL_OFF} flex-none text-sm`}>
-              Reset
-            </button>
-          </div>
-        </div>
 
-        <div role="group" aria-label={section.pickLabel} className="flex flex-wrap gap-tight">
-          {LEVELS.map((l) => (
-            <button
-              key={l.id}
-              type="button"
-              aria-pressed={level === l.id}
-              onClick={() => pick(l.id)}
-              className={`${PILL_BUTTON} ${level === l.id ? PILL_ON : PILL_OFF} ${!level && l.id === 'people' ? 'explainer-nudge' : ''}`}
+            {/* Always on screen and stretched to the chat's height, so the two columns end level. */}
+            <div
+              data-testid="decide-card"
+              className="flex min-h-[12rem] flex-1 flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default"
             >
-              {l.name}
-              <CheckIcon aria-hidden="true" className={`ml-1 inline h-4 w-4 flex-none ${seen.includes(l.id) ? '' : 'invisible'}`} />
-            </button>
-          ))}
-        </div>
-
-        <ProductWindow product="Gym help">
-          <div className="flex min-h-48 flex-col gap-default p-snug">
-            {alone && (
-              <span data-check="scope" className="explainer-fade flex items-center gap-tight self-center text-sm text-demo-muted">
-                <CheckTag id="scope" />
-                Can change: only your bookings
-              </span>
-            )}
-            <div className="flex justify-end">
-              <div className="max-w-[85%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text">{ASK}</div>
-            </div>
-            {level ? (
-              <div
-                key={level}
-                data-testid="decide-reply"
-                className="explainer-fade flex max-w-[85%] flex-col gap-snug self-start rounded-card bg-demo-bubble px-snug py-tight text-base leading-relaxed text-demo-text"
-              >
-                <Reply level={level} />
+              <div aria-live="polite" className="flex min-w-0 flex-col gap-tight">
+                {!current ? (
+                  <>
+                    <span className="font-bold text-text-primary">What to look for</span>
+                    <p className="m-0 text-base leading-relaxed text-text-primary">{section.card.idle}</p>
+                  </>
+                ) : (
+                  <div key={current.id} className="explainer-fade flex flex-col gap-snug">
+                    <div className="flex flex-col gap-tight">
+                      <span className="font-bold text-text-primary">{current.name}</span>
+                      <p className="m-0 text-base leading-relaxed text-text-primary">{current.rule}</p>
+                    </div>
+                    {alone && (
+                      <div className="flex flex-col gap-tight border-t border-border-secondary pt-snug">
+                        <span className="font-bold text-text-primary">{section.card.checksTitle}</span>
+                        <ol className="m-0 flex list-none flex-col gap-tight p-0">
+                          {section.checks.map((c) => (
+                            <li key={c.id} className="flex items-start gap-tight text-base leading-relaxed text-text-primary">
+                              <CheckTag id={c.id} />
+                              <span>
+                                <span className="font-semibold">{c.name}.</span> {c.rule}
+                              </span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            ) : (
-              <p className="m-0 self-center text-sm text-demo-muted">Pick who decides to see the reply.</p>
-            )}
+              <div className="mt-auto pt-snug">
+                <button type="button" onClick={reset} className={`${PILL_BUTTON} ${PILL_OFF} text-sm`}>
+                  Reset
+                </button>
+              </div>
+            </div>
           </div>
-        </ProductWindow>
+
+          <div className="flex min-w-0 flex-col md:flex-[3]">
+            <ProductWindow product="Gym help">
+              <div className="flex min-h-[28rem] flex-col gap-default p-default">
+                {alone && (
+                  <span data-check="scope" className="explainer-fade flex items-center gap-tight self-center text-sm text-demo-muted">
+                    <CheckTag id="scope" />
+                    Can change: only your bookings
+                  </span>
+                )}
+                <div className="flex justify-end">
+                  <div className="max-w-[85%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text">
+                    {ASK}
+                  </div>
+                </div>
+                {level ? (
+                  <div
+                    key={level}
+                    data-testid="decide-reply"
+                    className="explainer-fade flex max-w-[85%] flex-col gap-snug self-start rounded-card bg-demo-bubble px-snug py-tight text-base leading-relaxed text-demo-text"
+                  >
+                    <Reply level={level} />
+                  </div>
+                ) : (
+                  <p className="m-0 self-center text-sm text-demo-muted">Pick who decides to see the reply.</p>
+                )}
+              </div>
+            </ProductWindow>
+          </div>
+        </div>
       </div>
     </ExplainerShell>
   );
