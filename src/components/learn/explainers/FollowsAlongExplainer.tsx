@@ -86,7 +86,7 @@ function ChatPanel({
         </span>
         {label}
       </p>
-      <div className={`rounded-card ring-2 ${remembers ? 'ring-status-success' : 'ring-status-error'}`}>
+      <div className={`flex flex-1 flex-col rounded-card ring-2 [&>div]:flex-1 ${remembers ? 'ring-status-success' : 'ring-status-error'}`}>
         <ProductWindow product="Gym help">
           <div className="flex flex-col p-snug">
             {HISTORY.map((m, i) => {
@@ -188,13 +188,13 @@ export function FollowsAlongExplainer({ section }: { section: FollowsAlongExplai
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-start lg:grid-cols-[1fr_1fr_16rem]">
+        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 lg:grid-cols-[1fr_1fr_16rem]">
           <ChatPanel kind="remembers" label={section.modes.remembers} sent={current} />
           <ChatPanel kind="forgets" label={section.modes.forgets} sent={current} />
           {/* The card beside the chats (under them on smaller screens): what to watch, then what happened in each chat. Reset sits here, in reach. */}
           <div
             data-testid="follow-card"
-            className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default md:col-span-2 lg:col-span-1 lg:mt-loose"
+            className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default md:col-span-2 lg:col-span-1 lg:mt-roomy"
           >
             <div className="flex flex-col items-start gap-default">
               <div aria-live="polite" className="flex w-full min-w-0 flex-col gap-snug">
