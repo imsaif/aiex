@@ -6989,31 +6989,28 @@ export const guides: Guide[] = [
           },
           {
             type: 'text',
-            content: 'None of this is built into the chat, and people using it never see it. You keep the eval yourself, outside the product: a spreadsheet, a doc or an eval tool all work. Whatever you use, it needs three things:',
+            content: 'None of this is built into the chat, and people using it never see it. The sheet above is all an eval is. Keep yours in a spreadsheet, a doc or an eval tool, then run it as a loop:',
           },
           {
             type: 'list',
             items: [
-              'Each conversation: what the person asked, and what the chat answered.',
-              'Your mark for each: pass or fail, plus a note on the first thing that’s wrong, in plain words.',
-              'The standard and the facts you check against, written down, so anyone marking gets the same answer.',
+              '**Mark** 30 to 50 real chats by hand, awkward ones included.',
+              '**Group** the notes and count each group.',
+              '**Fix** the biggest group first.',
+              '**Mark the same chats again** after every change, and compare the counts.',
             ],
-          },
-          {
-            type: 'text',
-            content: 'Start with 30 to 50 real chats, including awkward ones, and mark them by hand. Group the notes, count each group, and fix the biggest one. After every change to the prompt or the model, mark the same conversations again and compare the counts.',
           },
           {
             type: 'callout',
             calloutType: 'tip',
-            title: 'The patterns in this course become checks',
-            content: 'Several earlier lessons turn into yes or no rules an eval can test on every release: the AI says what it cannot do and offers an alternative (Lesson 7), voice replies stay to two or three sentences (Lesson 8), and the AI asks before any irreversible action (Lesson 11).',
+            title: 'Earlier lessons become checks',
+            content: 'Says what it can’t do and offers another way (Lesson 7). Voice replies stay to two or three sentences (Lesson 8). Asks before anything it can’t undo (Lesson 11).',
           },
           {
             type: 'callout',
             calloutType: 'info',
             title: 'From a real study',
-            content: 'An eval of an AI audit tool found it kept asking for confidence scores on ordinary chat replies, where nothing was being researched and certainty did not change what the user did next. Once that was written down as a rule and the tool was told when confidence actually matters, the wrong flags went from 8 to 0. Not every chat reply needs a confidence indicator; an eval is how you find out which ones do.',
+            content: 'An eval of an AI audit tool found it asked for confidence scores on everyday chat replies, where certainty changed nothing. Once that became a written rule, the wrong flags went from 8 to 0.',
           },
           {
             type: 'further-reading',
