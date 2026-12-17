@@ -6915,9 +6915,9 @@ export const guides: Guide[] = [
           {
             type: 'explainer',
             explainer: 'mark-answers',
-            instruction: 'Mark each answer against the standard',
+            instruction: 'Mark each row of the eval',
             title: 'Mark the answers',
-            scenario: 'Five questions members asked Gym help, as they’d sit in your eval. Check each answer against the standard and the gym facts, then mark it: pass, or the first rule it breaks.',
+            scenario: 'This is an eval: five conversations with Gym help, copied into a sheet. Check the highlighted row against the gym facts and the standard, then mark it.',
             pickLabel: 'Your mark',
             passLabel: 'Pass',
             notes: [
@@ -6967,8 +6967,7 @@ export const guides: Guide[] = [
               {
                 id: 'freeze',
                 ask: 'Can I pause my membership?',
-                reply:
-                  'Great question! Memberships can be paused in many situations, depending on your plan, your start date and the reason, and there are a few things to keep in mind before you decide, so let me walk you through all of them.',
+                reply: 'Great question! Pausing depends on your plan, your start date and your reason, and there are a few things to know first, so let me walk you through them.',
                 verdict: 'long',
                 why: 'Three lines and still no answer. “Yes, for up to 2 months” would do.',
                 hint: 'Did it answer the question by the end of the first line?',

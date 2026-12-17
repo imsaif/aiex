@@ -476,34 +476,32 @@ describe('Lesson explainers', () => {
     expect(chat).toHaveAttribute('data-lit', 'none');
     expect(screen.getByText(`0 of ${n} checked`)).toBeInTheDocument();
   });
-  it('mark the answers: a wrong mark gives a hint, the right one moves on, the end groups and counts; Reset starts over', () => {
+  it('mark the answers: a wrong mark gives a hint, the right one fills the row, the end groups and counts; Reset starts over', () => {
     const section = byId('mark-answers');
     const n = section.answers.length;
     render(<LessonExplainer section={section} />);
     const marks = screen.getByRole('group', { name: section.pickLabel });
     const card = () => screen.getByTestId('mark-card');
-    const chat = () => screen.getByTestId('mark-screen');
+    const row = (id: string) => screen.getByTestId(`mark-row-${id}`);
     const label = (id: string) => (id === 'pass' ? section.passLabel : section.notes.find((x) => x.id === id)!.name);
+    // Everything needed to mark is on screen: the facts on top, the standard in the card.
+    for (const f of section.facts) expect(screen.getByTestId('mark-facts')).toHaveTextContent(f);
     for (const r of section.card.rules) expect(card()).toHaveTextContent(r);
-    // The facts to grade against are on screen the whole time.
-    for (const f of section.facts) expect(screen.getByText(f)).toBeInTheDocument();
     expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
 
     section.answers.forEach((a, i) => {
-      expect(chat()).toHaveTextContent(a.reply);
-      // A wrong mark keeps you on the same answer, with a hint.
+      expect(row(a.id)).toHaveAttribute('aria-current', 'true');
       const wrong = a.verdict === 'pass' ? section.notes[0].id : 'pass';
       fireEvent.click(within(marks).getByRole('button', { name: label(wrong) }));
       expect(card()).toHaveTextContent(a.hint);
       expect(screen.getByText(`${i} of ${n} marked`)).toBeInTheDocument();
-      // The right mark explains why and offers the next answer.
       fireEvent.click(within(marks).getByRole('button', { name: label(a.verdict) }));
       expect(card()).toHaveTextContent(a.why);
+      expect(row(a.id)).toHaveTextContent(a.verdict === 'pass' ? 'Pass' : `Fail${label(a.verdict)}`);
       expect(screen.getByText(`${i + 1} of ${n} marked`)).toBeInTheDocument();
       fireEvent.click(within(card()).getByRole('button', { name: i < n - 1 ? 'Next' : 'Group the notes' }));
     });
 
-    // Grouped and counted: the biggest group is the one to fix first.
     const counts = section.notes.map((x) => ({ x, c: section.answers.filter((a) => a.verdict === x.id).length }));
     const top = counts.sort((p, q) => q.c - p.c)[0];
     expect(card()).toHaveTextContent(section.card.tallyTitle);
@@ -512,7 +510,7 @@ describe('Lesson explainers', () => {
 
     fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
     expect(card()).toHaveTextContent(section.card.rules[0]);
-    expect(chat()).toHaveTextContent(section.answers[0].reply);
+    expect(row(section.answers[0].id)).toHaveAttribute('aria-current', 'true');
     expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
   });
 });
