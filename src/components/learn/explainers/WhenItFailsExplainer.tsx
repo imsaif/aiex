@@ -3,7 +3,7 @@
 /**
  * Lesson 7, "Four ways it fails" (2026-12-16). Replaces the table of four.
  * Pick a failure and see the same moment in two gym chats: how most chats
- * handle it, and how it looks done well. A card under the chats gives the
+ * handle it, and how it looks done well. A card above the pills gives the
  * lesson's rule. Same layout as lesson 6, so the two read alike.
  *
  * The wording lives in guides.ts; the chat script is drawn here.
@@ -185,27 +185,7 @@ export function WhenItFailsExplainer({ section }: { section: WhenItFailsExplaine
       <div className="flex flex-col gap-loose">
         <p className="m-0 text-base leading-relaxed text-text-primary">{section.scenario}</p>
 
-        <div role="group" aria-label={section.pickLabel} className="flex flex-wrap gap-tight">
-          {FAILS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              aria-pressed={failure === f.id}
-              onClick={() => pick(f.id)}
-              className={`${PILL_BUTTON} ${failure === f.id ? PILL_ON : PILL_OFF} ${!failure && f.id === 'understand' ? 'explainer-nudge' : ''}`}
-            >
-              {f.name}
-              {seen.includes(f.id) && failure !== f.id && <CheckIcon aria-hidden="true" className="ml-1 inline h-4 w-4" />}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-stretch">
-          <Chat side="bad" label={section.compare.bad} failure={failure} />
-          <Chat side="good" label={section.compare.good} failure={failure} />
-        </div>
-
-        {/* The card under the chats: what to look for, then the rule. Reset sits here, in reach. */}
+        {/* The card above the pills: what to look for, then the rule. Reset sits here, in reach. */}
         <div
           data-testid="fail-card"
           className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default"
@@ -228,6 +208,26 @@ export function WhenItFailsExplainer({ section }: { section: WhenItFailsExplaine
               Reset
             </button>
           </div>
+        </div>
+
+        <div role="group" aria-label={section.pickLabel} className="flex flex-wrap gap-tight">
+          {FAILS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={failure === f.id}
+              onClick={() => pick(f.id)}
+              className={`${PILL_BUTTON} ${failure === f.id ? PILL_ON : PILL_OFF} ${!failure && f.id === 'understand' ? 'explainer-nudge' : ''}`}
+            >
+              {f.name}
+              {seen.includes(f.id) && failure !== f.id && <CheckIcon aria-hidden="true" className="ml-1 inline h-4 w-4" />}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-stretch">
+          <Chat side="bad" label={section.compare.bad} failure={failure} />
+          <Chat side="good" label={section.compare.good} failure={failure} />
         </div>
       </div>
     </ExplainerShell>
