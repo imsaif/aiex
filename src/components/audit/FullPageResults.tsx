@@ -733,7 +733,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             pattern from the parent section) shows through. The laptop mockup
             lives INSIDE this section; SocialProof's white bg starts directly
             below. */}
-        <section className="relative pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 md:pb-20 overflow-hidden">
+        <section className="hero-fold relative pb-12 sm:pb-16 md:pb-20 overflow-hidden">
           <HomeHero
             toolMark={<CyclingToolMark />}
             logos={
@@ -774,7 +774,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
                 names its pattern. Replaced the laptop + phone audit mockup,
                 which showed what an audit finds rather than what the skills
                 make. */}
-            <div data-cursor-stop className="relative mt-12 sm:mt-16 md:mt-20">
+            <div data-cursor-stop className="hero-fold-showcase relative">
               <PatternShowcase />
             </div>
 

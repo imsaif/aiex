@@ -316,25 +316,25 @@ export function HomeHero({
   logos: ReactNode;
 }) {
   return (
-    <div className="relative" data-cursor-hero>
+    <div className="hero-fold-body relative flex flex-col" data-cursor-hero>
       <HeroSketches />
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-roomy pt-default text-center sm:px-6 md:pt-12 xl:pb-24 xl:pt-12">
-        <p className="mb-loose inline-flex items-center gap-snug text-base font-medium text-text-secondary before:h-px before:w-8 before:bg-border-primary before:content-[''] after:h-px after:w-8 after:bg-border-primary after:content-['']">
+      <div className="hero-fold-text relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
+        <p className="hero-fold-eyebrow inline-flex items-center gap-snug text-base font-medium text-text-secondary before:h-px before:w-8 before:bg-border-primary before:content-[''] after:h-px after:w-8 after:bg-border-primary after:content-['']">
           Stop shipping slop
         </p>
         <h1
-          className="text-5xl font-black leading-[0.98] tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+          className="hero-fold-title text-5xl font-black leading-[0.98] tracking-[-0.045em] text-balance sm:text-6xl"
           style={{ color: "var(--text-hero)" }}
         >
           {/* The face leaves a wide gap between I and U at this weight; close it. */}
           AI<span style={{ marginLeft: "-0.06em" }}>UX</span> skills <br className="hidden sm:block" />
           for your AI tool
         </h1>
-        <p className="mt-loose max-w-2xl text-lg text-text-secondary text-balance md:mt-roomy md:text-xl xl:mt-10">
+        <p className="hero-fold-sub max-w-2xl text-lg text-text-secondary text-balance md:text-xl">
           {PATTERN_COUNT} AI design patterns that help {toolMark} build features
           people trust.
         </p>
-        <div className="mt-roomy flex w-full max-w-xl flex-col items-center xl:mt-12">
+        <div className="hero-fold-cta flex w-full max-w-xl flex-col items-center">
           {cta}
         </div>
       </div>
