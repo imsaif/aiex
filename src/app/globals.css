@@ -617,10 +617,21 @@ p {
     linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+/* Dark variants follow the site's real switches: the device setting (unless the
+   toggle forces light) and the toggle's data-theme. `.dark` is kept for safety
+   but is never set on this site (QA finding on PR #212). */
+html[data-theme="dark"] .bg-canvas-grid,
 .dark .bg-canvas-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .bg-canvas-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
 }
 
 /* Dot pattern background — subtle dot grid, light & dark variants.
@@ -629,8 +640,14 @@ p {
   background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+html[data-theme="dark"] .bg-dot-pattern,
 .dark .bg-dot-pattern {
   background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .bg-dot-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+  }
 }
 
 /* Custom pattern backgrounds */
