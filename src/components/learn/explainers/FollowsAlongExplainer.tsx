@@ -4,7 +4,7 @@
  * Lesson 6, "What people expect it to follow" (rebuilt 2026-12-16). The same
  * three follow-ups go to a chat that remembers and one that forgets, side by
  * side, with one tap, so the reader sees what losing the thread costs. A
- * card above the follow-ups says what happened in each.
+ * card under the chats says what happened in each.
  *
  * The wording lives in guides.ts; the chat script is drawn here.
  */
@@ -163,7 +163,37 @@ export function FollowsAlongExplainer({ section }: { section: FollowsAlongExplai
       <div className="flex flex-col gap-loose">
         <p className="m-0 text-base leading-relaxed text-text-primary">{section.scenario}</p>
 
-        {/* The card on top: what to watch, then what happened in each chat. Reset sits here, in reach. */}
+        {/* One row of follow-ups: a tap sends to both chats at once. */}
+        <div className="flex flex-col gap-tight">
+          <p id="follow-ups-hint" className="m-0 text-sm font-medium text-text-secondary">
+            {section.chipsHint}
+          </p>
+          <div role="group" aria-label="Follow-ups" aria-describedby="follow-ups-hint" className="flex flex-wrap gap-tight">
+            {FOLLOW.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={sent === f.id}
+                onClick={() => send(f.id)}
+                className={`inline-flex cursor-pointer items-center gap-1 rounded-pill border px-snug py-1 text-base transition-colors duration-150 ease-out motion-reduce:transition-none ${
+                  sent === f.id
+                    ? 'border-demo-brand bg-demo-brand text-demo-on-brand'
+                    : 'border-demo-border bg-demo-surface text-demo-text hover:border-demo-brand-border'
+                } ${!sent && f.id === 'back' ? 'explainer-nudge' : ''}`}
+              >
+                {f.say}
+                {tried.includes(f.id) && <CheckIcon aria-hidden="true" className="h-4 w-4" />}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-start">
+          <ChatPanel kind="remembers" label={section.modes.remembers} sent={current} />
+          <ChatPanel kind="forgets" label={section.modes.forgets} sent={current} />
+        </div>
+
+        {/* The card under the chats: what to watch, then what happened in each chat. Reset sits here, in reach. */}
         <div
           data-testid="follow-card"
           className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default"
@@ -194,36 +224,6 @@ export function FollowsAlongExplainer({ section }: { section: FollowsAlongExplai
               Reset
             </button>
           </div>
-        </div>
-
-        {/* One row of follow-ups: a tap sends to both chats at once. */}
-        <div className="flex flex-col gap-tight">
-          <p id="follow-ups-hint" className="m-0 text-sm font-medium text-text-secondary">
-            {section.chipsHint}
-          </p>
-          <div role="group" aria-label="Follow-ups" aria-describedby="follow-ups-hint" className="flex flex-wrap gap-tight">
-            {FOLLOW.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={sent === f.id}
-                onClick={() => send(f.id)}
-                className={`inline-flex cursor-pointer items-center gap-1 rounded-pill border px-snug py-1 text-base transition-colors duration-150 ease-out motion-reduce:transition-none ${
-                  sent === f.id
-                    ? 'border-demo-brand bg-demo-brand text-demo-on-brand'
-                    : 'border-demo-border bg-demo-surface text-demo-text hover:border-demo-brand-border'
-                } ${!sent && f.id === 'back' ? 'explainer-nudge' : ''}`}
-              >
-                {f.say}
-                {tried.includes(f.id) && <CheckIcon aria-hidden="true" className="h-4 w-4" />}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-start">
-          <ChatPanel kind="remembers" label={section.modes.remembers} sent={current} />
-          <ChatPanel kind="forgets" label={section.modes.forgets} sent={current} />
         </div>
       </div>
     </ExplainerShell>
