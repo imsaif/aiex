@@ -14,7 +14,7 @@ export function LessonPractice({ children }: { children: ReactNode }) {
   return (
     <section
       aria-labelledby="practice-label"
-      className="mb-12 flex flex-col gap-loose rounded-modal bg-surface-secondary p-default sm:p-loose"
+      className="mb-12 flex flex-col gap-loose rounded-modal bg-surface-secondary bg-dot-pattern p-default sm:p-loose"
     >
       <p id="practice-label" className="type-eyebrow text-text-secondary">
         Practice
