@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 7 carry the eight explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'watch-the-wait', 'when-it-fails']);
+  it('lessons 1 to 11 carry the nine explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -296,6 +296,43 @@ describe('Lesson explainers', () => {
 
     fireEvent.click(within(screen.getByTestId('fail-card')).getByRole('button', { name: 'Reset' }));
     expect(screen.queryByTestId('fail-reply')).toBeNull();
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('who decides: one request at three levels; at "acts alone" the three checks show in the chat; Reset clears it', () => {
+    const section = byId('who-decides');
+    const n = section.levels.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const pick = (name: string) => within(picker).getByRole('button', { name: new RegExp(name) });
+    const card = () => screen.getByTestId('decide-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.queryByTestId('decide-reply')).toBeNull();
+
+    const replies: string[] = [];
+    section.levels.forEach((l, i) => {
+      fireEvent.click(pick(l.name));
+      expect(pick(l.name)).toHaveAttribute('aria-pressed', 'true');
+      replies.push(screen.getByTestId('decide-reply').textContent ?? '');
+      expect(card()).toHaveTextContent(l.name);
+      expect(card()).toHaveTextContent(l.rule);
+      const checksShown = document.querySelectorAll('[data-check]').length;
+      if (l.id === 'acts') {
+        // The three checks are on screen in the chat, and named in the card.
+        expect(checksShown).toBe(section.checks.length);
+        for (const c of section.checks) {
+          expect(card()).toHaveTextContent(c.name);
+          expect(card()).toHaveTextContent(c.rule);
+        }
+        expect(screen.getByText('Undo')).toBeInTheDocument();
+      } else {
+        expect(checksShown).toBe(0);
+      }
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(replies).size).toBe(n);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(screen.queryByTestId('decide-reply')).toBeNull();
     expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
   });
 });

@@ -279,6 +279,21 @@ export interface WhenItFailsExplainerSection {
   failures: { id: 'understand' | 'cant' | 'broke' | 'wrong'; name: string; rule: string }[];
 }
 
+/** Lesson 11: one request at three levels of control; the three checks show at "acts alone". */
+export interface WhoDecidesExplainerSection {
+  type: 'explainer';
+  explainer: 'who-decides';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of level buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string; checksTitle: string };
+  /** `name` and `rule` are the lesson text (searchable); the chat is drawn in the component. */
+  levels: { id: 'people' | 'drafts' | 'acts'; name: string; rule: string }[];
+  checks: { id: 'scope' | 'stakes' | 'undo'; name: string; rule: string }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -287,7 +302,8 @@ export type ExplainerSection =
   | WatchTheWaitExplainerSection
   | FollowsAlongExplainerSection
   | SuggestionsInUseExplainerSection
-  | WhenItFailsExplainerSection;
+  | WhenItFailsExplainerSection
+  | WhoDecidesExplainerSection;
 
 export interface StructuredLesson {
   id: string;

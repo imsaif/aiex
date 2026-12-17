@@ -14,6 +14,7 @@ import { SuggestionsInUseExplainer } from './SuggestionsInUseExplainer';
 import { ThreeJobsExplainer } from './ThreeJobsExplainer';
 import { WatchTheWaitExplainer } from './WatchTheWaitExplainer';
 import { WhenItFailsExplainer } from './WhenItFailsExplainer';
+import { WhoDecidesExplainer } from './WhoDecidesExplainer';
 
 export function LessonExplainer({ section }: { section: ExplainerSection }) {
   switch (section.explainer) {
@@ -33,6 +34,8 @@ export function LessonExplainer({ section }: { section: ExplainerSection }) {
       return <SuggestionsInUseExplainer section={section} />;
     case 'when-it-fails':
       return <WhenItFailsExplainer section={section} />;
+    case 'who-decides':
+      return <WhoDecidesExplainer section={section} />;
     default:
       return null;
   }

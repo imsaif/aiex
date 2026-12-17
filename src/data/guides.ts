@@ -6744,30 +6744,33 @@ export const guides: Guide[] = [
             content: 'Who decides',
           },
           {
-            type: 'table',
-            rows: [
-              { label: 'People decide', content: 'It suggests, they choose. Safest, and slowest.' },
+            type: 'explainer',
+            explainer: 'who-decides',
+            instruction: 'Pick who decides and watch the chat change',
+            title: 'Who decides',
+            scenario: 'You’re away next week and ask the gym assistant to cancel your classes. Here is the same request at three levels of control.',
+            pickLabel: 'Who decides',
+            card: {
+              idle: 'The same request can end three ways, depending on how much the assistant does alone. Pick one below.',
+              checksTitle: 'Three checks before it acts alone',
+            },
+            levels: [
+              { id: 'people', name: 'People decide', rule: 'It suggests, they choose. Safest, and slowest.' },
               {
-                label: 'It drafts, they approve',
-                content: 'The middle ground, and the one most products skip, jumping from “suggests” straight to “acts”.',
+                id: 'drafts',
+                name: 'It drafts, they approve',
+                rule: 'The middle ground, and the one most products skip, jumping from “suggests” straight to “acts”.',
               },
               {
-                label: 'It acts alone',
-                content: 'Inside a clear limit, like one project folder. Only safe when the three checks below hold.',
+                id: 'acts',
+                name: 'It acts alone',
+                rule: 'Inside a clear limit, like your own bookings. Only safe when the three checks below hold.',
               },
             ],
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Three checks before it acts alone',
-          },
-          {
-            type: 'table',
-            rows: [
-              { label: 'Scope', content: 'Can people see what it can touch? “Only files in this project”, not “anything you can open”.' },
-              { label: 'Stakes', content: 'Do they know what a wrong move costs? Sending, spending and sharing need a preview.' },
-              { label: 'Undo', content: 'Can it be reversed, and is the undo on screen? If not, ask first.' },
+            checks: [
+              { id: 'scope', name: 'Scope', rule: 'Can people see what it can touch? “Only your bookings”, not “anything on your account”.' },
+              { id: 'stakes', name: 'Stakes', rule: 'Do they know what a wrong move costs? Sending, spending and sharing need a preview.' },
+              { id: 'undo', name: 'Undo', rule: 'Can it be reversed, and is the undo on screen? If not, ask first.' },
             ],
           },
           {
