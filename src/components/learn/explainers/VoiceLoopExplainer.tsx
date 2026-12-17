@@ -167,7 +167,7 @@ export function VoiceLoopExplainer({ section }: { section: VoiceLoopExplainerSec
       <div className="flex flex-col gap-loose">
         <p className="m-0 text-base leading-relaxed text-text-primary">{section.scenario}</p>
 
-        <div className="flex flex-col gap-loose md:flex-row-reverse md:items-start">
+        <div className="flex flex-col gap-loose md:flex-row-reverse md:items-stretch">
           {/* Steps, then the rule; on wide screens this column sits right of the phone. */}
           <div className="flex min-w-0 flex-col gap-snug md:flex-[2]">
             <div role="group" aria-label={section.pickLabel} className="grid grid-cols-3 gap-tight">
@@ -192,7 +192,7 @@ export function VoiceLoopExplainer({ section }: { section: VoiceLoopExplainerSec
             {/* Always on screen at one height, so stepping never makes the layout jump. */}
             <div
               data-testid="voice-card"
-              className="flex min-h-[12rem] flex-col gap-tight rounded-card border border-border-secondary bg-surface-primary p-default"
+              className="flex min-h-[12rem] flex-1 flex-col gap-tight rounded-card border border-border-secondary bg-surface-primary p-default"
             >
               <div key={current?.id ?? 'idle'} aria-live="polite" className="explainer-fade flex flex-col gap-tight">
                 <span className="font-bold text-text-primary">{current ? `${index + 1}. ${current.name}` : 'What to look for'}</span>
