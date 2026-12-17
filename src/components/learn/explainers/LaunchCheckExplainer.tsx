@@ -21,7 +21,7 @@ type ItemId = LaunchCheckExplainerSection['items'][number]['id'];
 
 /** The highlight that shows where an item lives. */
 function lit(on: boolean) {
-  return on ? 'ring-2 ring-demo-brand ring-offset-2 ring-offset-demo-surface' : '';
+  return on ? 'ring-2 ring-status-success ring-offset-2 ring-offset-demo-surface' : '';
 }
 
 function LaunchScreen({ on }: { on: ItemId | null }) {
@@ -137,7 +137,7 @@ export function LaunchCheckExplainer({ section }: { section: LaunchCheckExplaine
                     onClick={() => pick(item.id)}
                     className={`flex items-center gap-tight rounded-input border px-tight py-1 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-explainer-cue ${
                       active
-                        ? 'border-text-primary bg-surface-secondary font-semibold text-text-primary'
+                        ? 'border-status-success bg-surface-primary ring-1 ring-status-success font-semibold text-text-primary'
                         : 'border-border-secondary text-text-primary hover:bg-surface-secondary'
                     } ${!on && i === 0 ? 'explainer-nudge' : ''}`}
                   >
@@ -145,10 +145,10 @@ export function LaunchCheckExplainer({ section }: { section: LaunchCheckExplaine
                     <span
                       aria-hidden="true"
                       className={`flex h-4 w-4 flex-none items-center justify-center rounded-input border ${
-                        done ? 'border-status-success bg-status-success text-demo-on-brand' : 'border-border-primary'
+                        done ? 'border-transparent bg-status-success/15 text-text-primary' : 'border-border-primary'
                       }`}
                     >
-                      <CheckIcon className={`h-3 w-3 ${done ? '' : 'invisible'}`} strokeWidth={3} />
+                      <CheckIcon className={`h-3 w-3 ${done ? '' : 'invisible'}`} strokeWidth={2.5} />
                     </span>
                     {item.name}
                   </button>
