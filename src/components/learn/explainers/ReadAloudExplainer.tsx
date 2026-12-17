@@ -112,7 +112,7 @@ function Chat({ side, label, moment }: { side: Side; label: string; moment: Mome
           {/* What the screen reader says. */}
           <div
             data-testid="aloud-says"
-            className="flex min-h-[4.5rem] items-start gap-tight border-t border-demo-border bg-demo-bubble px-snug py-tight"
+            className="flex min-h-[6rem] items-start gap-tight border-t border-demo-border bg-demo-bubble px-snug py-tight"
           >
             {moment && !says ? (
               <SpeakerXMarkIcon aria-hidden="true" className="mt-1 h-5 w-5 flex-none text-demo-muted" />
