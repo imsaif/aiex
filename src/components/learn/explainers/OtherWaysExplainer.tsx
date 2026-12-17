@@ -180,7 +180,21 @@ export function OtherWaysExplainer({ section }: { section: OtherWaysExplainerSec
                   <p className="m-0 text-base leading-relaxed text-text-primary">{section.card.idle}</p>
                 )}
               </div>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-tight pt-snug">
+              <p className="m-0 mt-auto min-h-[1.5rem] border-t border-border-secondary pt-snug text-sm text-text-secondary">
+                {view === 'keyboard' ? (
+                  <>
+                    Focus on:{' '}
+                    <span data-testid="ways-focus" className="font-semibold text-text-primary">
+                      {stop.name}
+                    </span>
+                  </>
+                ) : view ? (
+                  CAPTION[view]
+                ) : (
+                  'Pick a way to use the chat.'
+                )}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-tight pt-snug">
                 <button type="button" onClick={reset} className={`${PILL_BUTTON} ${PILL_OFF} text-sm`}>
                   Reset
                 </button>
@@ -204,20 +218,6 @@ export function OtherWaysExplainer({ section }: { section: OtherWaysExplainerSec
                 <ChatScreen view={view} stop={view === 'keyboard' ? stop.id : null} />
               </div>
             </ProductWindow>
-            <p className="m-0 min-h-[1.5rem] text-sm text-text-secondary">
-              {view === 'keyboard' ? (
-                <>
-                  Focus on:{' '}
-                  <span data-testid="ways-focus" className="font-semibold text-text-primary">
-                    {stop.name}
-                  </span>
-                </>
-              ) : view ? (
-                CAPTION[view]
-              ) : (
-                'Pick a way to use the chat.'
-              )}
-            </p>
           </div>
         </div>
       </div>
