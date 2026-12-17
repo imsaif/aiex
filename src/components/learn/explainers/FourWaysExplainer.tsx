@@ -6,12 +6,7 @@
  */
 
 import { useState } from 'react';
-import {
-  ChatBubbleOvalLeftEllipsisIcon,
-  CommandLineIcon,
-  CursorArrowRaysIcon,
-  NumberedListIcon,
-} from '@heroicons/react/24/outline';
+import { ChatBubbleOvalLeftEllipsisIcon, CheckIcon, CommandLineIcon, CursorArrowRaysIcon, NumberedListIcon } from '@heroicons/react/24/outline';
 
 import type { FourWaysExplainerSection } from '@/types/lesson';
 import { ExplainerShell, PILL_BUTTON, PILL_OFF, PILL_ON, ProductWindow } from './ExplainerShell';
@@ -76,7 +71,9 @@ function Screen({ mode }: { mode: ModeId }) {
           <span className="max-w-[80%] self-start rounded-card border border-demo-border bg-demo-surface px-snug py-tight">
             Hi! What can I help you with today?
           </span>
-          <span className="rounded-pill border border-demo-border bg-demo-surface px-default py-tight text-demo-muted">Type a message…</span>
+          <span className="rounded-pill border border-demo-border bg-demo-surface px-default py-tight text-demo-muted">
+            Type a message…
+          </span>
         </div>
       );
   }
@@ -94,47 +91,70 @@ export function FourWaysExplainer({ section }: { section: FourWaysExplainerSecti
     setSeen((s) => (s.includes(id) ? s : [...s, id]));
   };
 
+  const reset = () => {
+    setMode('click');
+    setSeen(['click']);
+  };
+
   return (
     <ExplainerShell
+      wide
+      quiet
       instruction={section.instruction}
       title={section.title}
       status={seen.length === MODES.length ? section.doneStatus : `${seen.length} of ${MODES.length} tried`}
-      onReset={() => {
-        setMode('click');
-        setSeen(['click']);
-      }}
     >
-      <div role="group" aria-label="Pick a way in" className="flex flex-wrap gap-tight">
-        {MODES.map(({ id, label }) => {
-          const Icon = ICONS[id];
-          return (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === mode}
-            onClick={() => pick(id)}
-            className={`${PILL_BUTTON} ${id === mode ? PILL_ON : PILL_OFF} ${nextUp?.id === id ? 'explainer-nudge' : ''}`}
-          >
-            <Icon aria-hidden="true" className="h-5 w-5" />
-            {label}
-          </button>
-          );
-        })}
-      </div>
+      {/* Same layout as the other single-screen bites: screen left, choices and card right. */}
+      <div className="flex flex-col gap-loose md:flex-row-reverse md:items-stretch">
+        <div className="flex min-w-0 flex-col gap-snug md:flex-[2]">
+          <div role="group" aria-label="Pick a way in" className="grid grid-cols-2 gap-tight">
+            {MODES.map(({ id, label }) => {
+              const Icon = ICONS[id];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={id === mode}
+                  onClick={() => pick(id)}
+                  className={`${PILL_BUTTON} ${id === mode ? PILL_ON : PILL_OFF} justify-center whitespace-nowrap px-tight ${nextUp?.id === id ? 'explainer-nudge' : ''}`}
+                >
+                  <Icon aria-hidden="true" className="h-5 w-5 flex-none" />
+                  {label}
+                  {/* Space for the tick is always kept, so a pill never changes size when it gets one. */}
+                  <CheckIcon aria-hidden="true" className={`h-4 w-4 flex-none ${seen.includes(id) ? '' : 'invisible'}`} />
+                </button>
+              );
+            })}
+          </div>
 
-      <ProductWindow product="Gym help">
-        {/* A picture of a screen: nothing inside is meant to be pressed. */}
-        <div key={mode} className="explainer-fade pointer-events-none min-h-[12rem] bg-demo-bubble p-loose">
-          <Screen mode={mode} />
+          {/* Always on screen and stretched to the screen's height, so the two columns end level. */}
+          <div className="flex min-h-[12rem] flex-1 flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default">
+            <dl key={mode} aria-live="polite" className="explainer-fade m-0 flex flex-col gap-tight leading-relaxed">
+              <dt className="font-bold text-text-primary">Their effort</dt>
+              <dd className="m-0 text-base text-text-primary">{current.effort}</dd>
+              <dt className="mt-tight font-bold text-text-primary">Fits when</dt>
+              <dd className="m-0 text-base text-text-primary">{current.fit}</dd>
+            </dl>
+            <div className="mt-auto pt-snug">
+              <button type="button" onClick={reset} className={`${PILL_BUTTON} ${PILL_OFF} text-sm`}>
+                Reset
+              </button>
+            </div>
+          </div>
         </div>
-      </ProductWindow>
 
-      <dl aria-live="polite" className="m-0 grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-default gap-y-tight leading-relaxed">
-        <dt className="font-bold">Their effort</dt>
-        <dd className="m-0 text-text-secondary">{current.effort}</dd>
-        <dt className="font-bold">Fits when</dt>
-        <dd className="m-0 text-text-secondary">{current.fit}</dd>
-      </dl>
+        <div className="flex min-w-0 flex-col md:flex-[3]">
+          <ProductWindow product="Gym help">
+            {/* A picture of a screen: nothing inside is meant to be pressed. */}
+            <div
+              key={mode}
+              className="explainer-fade pointer-events-none flex min-h-[22rem] flex-col justify-center bg-demo-bubble p-loose"
+            >
+              <Screen mode={mode} />
+            </div>
+          </ProductWindow>
+        </div>
+      </div>
     </ExplainerShell>
   );
 }
