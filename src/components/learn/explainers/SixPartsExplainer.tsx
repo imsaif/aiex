@@ -170,7 +170,7 @@ export function SixPartsExplainer({ section }: { section: SixPartsExplainerSecti
                     setTapped(null);
                   }
                 }}
-                className={`${PILL_BUTTON} ${PILL_ON} explainer-nudge justify-center`}
+                className={`${PILL_BUTTON} ${PILL_ON} explainer-nudge self-start`}
               >
                 {done ? 'Start again' : found.length === QUESTIONS.length ? 'Finish' : 'Next question'}
               </button>
