@@ -6781,26 +6781,26 @@ export const guides: Guide[] = [
             scenario: 'You’re away next week and ask the gym assistant to cancel your classes. Here is the same request at three levels of control.',
             pickLabel: 'Who decides',
             card: {
-              idle: 'The same request can end three ways, depending on how much the assistant does alone. Pick one below.',
-              checksTitle: 'Three checks before it acts alone',
+              idle: 'The same request can end three ways. Pick one above.',
+              checksTitle: 'Three checks first',
             },
             levels: [
               { id: 'people', name: 'People decide', rule: 'It suggests, they choose. Safest, and slowest.' },
               {
                 id: 'drafts',
                 name: 'It drafts, they approve',
-                rule: 'The middle ground, and the one most products skip, jumping from “suggests” straight to “acts”.',
+                rule: 'The middle ground most products skip.',
               },
               {
                 id: 'acts',
                 name: 'It acts alone',
-                rule: 'Inside a clear limit, like your own bookings. Only safe when the three checks below hold.',
+                rule: 'Only inside a clear limit, when all three checks hold.',
               },
             ],
             checks: [
-              { id: 'scope', name: 'Scope', rule: 'Can people see what it can touch? “Only your bookings”, not “anything on your account”.' },
-              { id: 'stakes', name: 'Stakes', rule: 'Do they know what a wrong move costs? Sending, spending and sharing need a preview.' },
-              { id: 'undo', name: 'Undo', rule: 'Can it be reversed, and is the undo on screen? If not, ask first.' },
+              { id: 'scope', name: 'Scope', rule: 'It says what it can touch.' },
+              { id: 'stakes', name: 'Stakes', rule: 'It says what a mistake costs.' },
+              { id: 'undo', name: 'Undo', rule: 'Undo is on screen. If not, ask first.' },
             ],
           },
           {

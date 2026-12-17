@@ -127,14 +127,14 @@ export function WhoDecidesExplainer({ section }: { section: WhoDecidesExplainerS
         <div className="flex flex-col gap-loose md:flex-row-reverse md:items-stretch">
           {/* Choices, then the rule; on wide screens this column sits right of the chat. */}
           <div className="flex min-w-0 flex-col gap-snug md:flex-[2]">
-            <div role="group" aria-label={section.pickLabel} className="flex flex-wrap gap-tight">
+            <div role="group" aria-label={section.pickLabel} className="flex flex-col gap-tight">
               {LEVELS.map((l) => (
                 <button
                   key={l.id}
                   type="button"
                   aria-pressed={level === l.id}
                   onClick={() => pick(l.id)}
-                  className={`${PILL_BUTTON} ${level === l.id ? PILL_ON : PILL_OFF} ${!level && l.id === 'people' ? 'explainer-nudge' : ''}`}
+                  className={`${PILL_BUTTON} ${level === l.id ? PILL_ON : PILL_OFF} justify-between whitespace-nowrap ${!level && l.id === 'people' ? 'explainer-nudge' : ''}`}
                 >
                   {l.name}
                   <CheckIcon aria-hidden="true" className={`ml-1 inline h-4 w-4 flex-none ${seen.includes(l.id) ? '' : 'invisible'}`} />
@@ -187,7 +187,7 @@ export function WhoDecidesExplainer({ section }: { section: WhoDecidesExplainerS
 
           <div className="flex min-w-0 flex-col md:flex-[3]">
             <ProductWindow product="Gym help">
-              <div className="flex min-h-[28rem] flex-col gap-default p-default">
+              <div className="flex h-[30rem] flex-col gap-default p-default">
                 {alone && (
                   <span data-check="scope" className="explainer-fade flex items-center gap-tight self-center text-sm text-demo-muted">
                     <CheckTag id="scope" />
