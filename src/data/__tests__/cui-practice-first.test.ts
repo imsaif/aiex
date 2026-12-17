@@ -60,5 +60,5 @@ describe('Conversational UI lessons stay short', () => {
 });
 
 // 415 until 2026-12-17: the three-step list became the Mark the answers bite (335), then
-// "Your eval is a spreadsheet" was added so it's clear the sheet lives outside the product (asked for in review).
-const LESSON_12_WORDS = 465;
+// "Your eval lives outside the app" was added so nobody thinks the eval is part of the product (asked for in review).
+const LESSON_12_WORDS = 473;

@@ -6917,7 +6917,7 @@ export const guides: Guide[] = [
             explainer: 'mark-answers',
             instruction: 'Mark each answer against the standard',
             title: 'Mark the answers',
-            scenario: 'Five questions members asked Gym help, as they’d sit in your eval sheet. Check each answer against the standard and the gym facts, then mark it: pass, or the first rule it breaks.',
+            scenario: 'Five questions members asked Gym help, as they’d sit in your eval. Check each answer against the standard and the gym facts, then mark it: pass, or the first rule it breaks.',
             pickLabel: 'Your mark',
             passLabel: 'Pass',
             notes: [
@@ -6986,23 +6986,23 @@ export const guides: Guide[] = [
           {
             type: 'heading',
             level: 'h3',
-            content: 'Your eval is a spreadsheet',
+            content: 'Your eval lives outside the app',
           },
           {
             type: 'text',
-            content: 'None of this is built into the chat, and nobody ships an eval button. You make the sheet yourself, outside the product. A spreadsheet is all it needs.',
+            content: 'None of this is built into the chat, and people using it never see it. You keep the eval yourself, outside the product: a spreadsheet, a doc or an eval tool all work. Whatever you use, it needs three things:',
           },
           {
             type: 'list',
             items: [
-              'One row per conversation: what the person asked, and what the chat answered.',
-              'A Pass or Fail column, and a Note column for the first thing that’s wrong, in plain words.',
-              'A second tab with the standard and the facts you check against, so anyone marking gets the same answer.',
+              'Each conversation: what the person asked, and what the chat answered.',
+              'Your mark for each: pass or fail, plus a note on the first thing that’s wrong, in plain words.',
+              'The standard and the facts you check against, written down, so anyone marking gets the same answer.',
             ],
           },
           {
             type: 'text',
-            content: 'Start with 30 to 50 real chats, including awkward ones, and mark them by hand. Sort by the Note column, count each group, and fix the biggest one. After every change to the prompt or the model, mark the same rows again and compare the counts.',
+            content: 'Start with 30 to 50 real chats, including awkward ones, and mark them by hand. Group the notes, count each group, and fix the biggest one. After every change to the prompt or the model, mark the same conversations again and compare the counts.',
           },
           {
             type: 'callout',
