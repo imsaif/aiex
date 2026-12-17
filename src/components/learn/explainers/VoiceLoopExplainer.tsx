@@ -183,7 +183,7 @@ export function VoiceLoopExplainer({ section }: { section: VoiceLoopExplainerSec
                   {/* Space for the tick is always kept, so a chip never changes size when it gets one. */}
                   <CheckIcon
                     aria-hidden="true"
-                    className={`ml-1 inline h-4 w-4 flex-none ${seen.includes(s.id) && step !== s.id ? '' : 'invisible'}`}
+                    className={`ml-1 inline h-4 w-4 flex-none ${seen.includes(s.id) ? '' : 'invisible'}`}
                   />
                 </button>
               ))}
