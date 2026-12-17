@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 11 carry the ten explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
+  it('lessons 1 to 11 carry the eleven explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -359,6 +359,34 @@ describe('Lesson explainers', () => {
     fireEvent.click(within(picker).getByRole('button', { name: new RegExp(section.steps[0].name) }));
     fireEvent.click(within(card()).getByRole('button', { name: /Next/ }));
     expect(card()).toHaveTextContent(section.steps[1].name);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('four moments: step through one action, Before to After; After shows Undo; Reset clears it', () => {
+    const section = byId('four-moments');
+    const n = section.moments.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('moments-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    const screens: string[] = [];
+    section.moments.forEach((m, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(m.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(m.name) })).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(m.name);
+      expect(card()).toHaveTextContent(m.rule);
+      screens.push(screen.getByTestId('moments-screen').textContent ?? '');
+      if (m.id === 'after') expect(screen.getByTestId('moments-screen')).toHaveTextContent('Undo');
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(screens).size).toBe(n);
+
+    fireEvent.click(within(picker).getByRole('button', { name: new RegExp(section.moments[0].name) }));
+    fireEvent.click(within(card()).getByRole('button', { name: /Next/ }));
+    expect(card()).toHaveTextContent(section.moments[1].name);
 
     fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
     expect(card()).toHaveTextContent(section.card.idle);

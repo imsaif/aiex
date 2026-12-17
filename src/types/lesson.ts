@@ -310,6 +310,20 @@ export interface VoiceLoopExplainerSection {
   steps: { id: 'start' | 'listening' | 'heard' | 'thinking' | 'answer' | 'next'; name: string; rule: string }[];
 }
 
+/** Lesson 11: step through one action the assistant takes alone, at the four moments to speak up. */
+export interface FourMomentsExplainerSection {
+  type: 'explainer';
+  explainer: 'four-moments';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of moment buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); the screen is drawn in the component. */
+  moments: { id: 'before' | 'during' | 'controls' | 'after'; name: string; rule: string }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -320,7 +334,8 @@ export type ExplainerSection =
   | SuggestionsInUseExplainerSection
   | WhenItFailsExplainerSection
   | WhoDecidesExplainerSection
-  | VoiceLoopExplainerSection;
+  | VoiceLoopExplainerSection
+  | FourMomentsExplainerSection;
 
 export interface StructuredLesson {
   id: string;

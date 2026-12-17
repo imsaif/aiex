@@ -6821,12 +6821,18 @@ export const guides: Guide[] = [
             content: 'Say what it’s doing at four moments',
           },
           {
-            type: 'table',
-            rows: [
-              { label: 'Before', content: 'What it will do and read, asked each time: “Record this meeting?”' },
-              { label: 'During', content: 'A visible sign it’s working, like a waveform or a working badge.' },
-              { label: 'Controls', content: 'What it can see and do, changeable where people are, not deep in settings.' },
-              { label: 'After', content: 'What it did, what it used and how to undo it, under each action as “View details”.' },
+            type: 'explainer',
+            explainer: 'four-moments',
+            instruction: 'Step through one action, start to finish',
+            title: 'Four moments',
+            scenario: 'Gym help noticed you’re away next week and offers to cancel your classes. Here is what it should say at each of the four moments.',
+            pickLabel: 'Moments to speak up',
+            card: { idle: 'When it acts for people, there are four moments to tell them what’s going on. Pick one, or press Begin.' },
+            moments: [
+              { id: 'before', name: 'Before', rule: 'What it will do and read, asked each time: “Cancel your 3 classes next week?”' },
+              { id: 'during', name: 'During', rule: 'A visible sign it’s working, like a progress line or a working badge.' },
+              { id: 'controls', name: 'Controls', rule: 'What it can see and do, changeable where people are, not deep in settings.' },
+              { id: 'after', name: 'After', rule: 'What it did, what it used and how to undo it, under each action as “View details”.' },
             ],
           },
           {
