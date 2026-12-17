@@ -4,7 +4,7 @@
  * Lesson 6, "What people expect it to follow" (rebuilt 2026-12-16). The same
  * three follow-ups go to a chat that remembers and one that forgets, side by
  * side, with one tap, so the reader sees what losing the thread costs. A
- * card under the chats says what happened in each.
+ * card under the follow-ups says what happened in each.
  *
  * The wording lives in guides.ts; the chat script is drawn here.
  */
@@ -188,12 +188,7 @@ export function FollowsAlongExplainer({ section }: { section: FollowsAlongExplai
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-start">
-          <ChatPanel kind="remembers" label={section.modes.remembers} sent={current} />
-          <ChatPanel kind="forgets" label={section.modes.forgets} sent={current} />
-        </div>
-
-        {/* The card under the chats: what to watch, then what happened in each chat. Reset sits here, in reach. */}
+        {/* The card under the follow-ups: what to watch, then what happened in each chat. Reset sits here, in reach. */}
         <div
           data-testid="follow-card"
           className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default"
@@ -224,6 +219,11 @@ export function FollowsAlongExplainer({ section }: { section: FollowsAlongExplai
               Reset
             </button>
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-start">
+          <ChatPanel kind="remembers" label={section.modes.remembers} sent={current} />
+          <ChatPanel kind="forgets" label={section.modes.forgets} sent={current} />
         </div>
       </div>
     </ExplainerShell>
