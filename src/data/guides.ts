@@ -6478,7 +6478,7 @@ export const guides: Guide[] = [
               {
                 id: 'wrong',
                 name: 'The answer is wrong',
-                rule: 'Put Try again and a thumbs up or down on every reply, and let people edit and resend.',
+                rule: 'People often find out later. When they say it’s wrong, believe them, give the right answer and say where the mistake came from.',
               },
             ],
           },

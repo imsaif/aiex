@@ -16,7 +16,6 @@ import {
   ExclamationCircleIcon,
   HandThumbDownIcon,
   HandThumbUpIcon,
-  PencilIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 
@@ -28,8 +27,11 @@ type Side = 'bad' | 'good';
 
 const PLACEHOLDER = 'Message Gym help…';
 
-/** What the person asked, and what each chat shows back. */
-const SCRIPT: Record<FailId, { ask: string; bad: string; good: string }> = {
+/**
+ * What the person asked, and what each chat shows back. `before` is an earlier
+ * exchange both chats share: for a wrong answer, the person only finds out later.
+ */
+const SCRIPT: Record<FailId, { ask: string; before?: { reply: string; followUp: string }; bad: string; good: string }> = {
   understand: {
     ask: 'When’s my class today?',
     bad: 'Sorry, I didn’t get that.',
@@ -47,8 +49,9 @@ const SCRIPT: Record<FailId, { ask: string; bad: string; good: string }> = {
   },
   wrong: {
     ask: 'When does the pool close tonight?',
+    before: { reply: 'The pool closes at 10 pm.', followUp: 'I went at 9:30 and it was closed.' },
     bad: 'The pool closes at 10 pm.',
-    good: 'The pool closes at 10 pm.',
+    good: 'Sorry, I gave you the summer hours. It closes at 9 pm in winter. Thanks for telling me.',
   },
 };
 
@@ -81,17 +84,11 @@ function Chat({ side, label, failure }: { side: Side; label: string; failure: Fa
       </p>
       <div className={`rounded-card ring-2 ${good ? 'ring-status-success' : 'ring-status-error'}`}>
         <ProductWindow product="Gym help">
-          <div className="flex min-h-[18rem] flex-col gap-default p-snug">
+          <div className="flex min-h-[24rem] flex-col gap-default p-snug">
             {script && (
               <div key={failure} className="explainer-fade flex flex-col">
                 {/* What they asked. When sending failed, done well greys it and says so. */}
                 <div className="flex items-center justify-end gap-tight">
-                  {good && failure === 'wrong' && (
-                    <span className="pointer-events-none inline-flex items-center gap-1 text-sm text-demo-muted">
-                      <PencilIcon aria-hidden="true" className="h-4 w-4" />
-                      Edit
-                    </span>
-                  )}
                   <div
                     className={`max-w-[85%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text ${
                       sentFailed && good ? 'opacity-60' : ''
@@ -100,6 +97,17 @@ function Chat({ side, label, failure }: { side: Side; label: string; failure: Fa
                     {script.ask}
                   </div>
                 </div>
+
+                {script.before && (
+                  <>
+                    <div className="mt-default max-w-[85%] self-start rounded-card bg-demo-bubble px-snug py-tight text-base leading-relaxed text-demo-text">
+                      {script.before.reply}
+                    </div>
+                    <div className="mt-default max-w-[85%] self-end rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text">
+                      {script.before.followUp}
+                    </div>
+                  </>
+                )}
 
                 <div className="mt-default flex flex-col items-start gap-tight">
                   <div
@@ -135,22 +143,11 @@ function Chat({ side, label, failure }: { side: Side; label: string; failure: Fa
                     )}
                     {good && failure === 'wrong' && (
                       <span className="pointer-events-none flex items-center gap-snug text-sm text-demo-muted">
-                        <span className="inline-flex items-center gap-1">
-                          <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
-                          Try again
-                        </span>
                         <HandThumbUpIcon role="img" aria-label="Good answer" className="h-4 w-4" />
                         <HandThumbDownIcon role="img" aria-label="Bad answer" className="h-4 w-4" />
                       </span>
                     )}
                   </div>
-                  {failure === 'wrong' && (
-                    // A note outside the chat, so learners can see the confident answer is false.
-                    <span data-testid="fail-truth" className="flex items-center gap-1 text-sm text-text-primary">
-                      <ExclamationCircleIcon aria-hidden="true" className="h-4 w-4 flex-none text-status-error" />
-                      Wrong: the pool actually closes at 9 pm.
-                    </span>
-                  )}
                 </div>
               </div>
             )}
