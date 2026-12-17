@@ -54,9 +54,10 @@ describe('Conversational UI lessons stay short', () => {
     });
   }
 
-  it('leaves lesson 12 as it is', () => {
+  it('keeps lesson 12 at its reviewed length', () => {
     expect(essentials(11)).toBe(LESSON_12_WORDS);
   });
 });
 
-const LESSON_12_WORDS = 415;
+// 415 until 2026-12-17, when the three-step list became the Mark the answers bite (asked for in review).
+const LESSON_12_WORDS = 335;

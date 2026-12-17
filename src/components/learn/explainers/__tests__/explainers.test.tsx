@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 11 carry the fourteen explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'launch-check', 'other-ways', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
+  it('lessons 1 to 12 carry the fifteen explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'launch-check', 'mark-answers', 'other-ways', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -475,5 +475,42 @@ describe('Lesson explainers', () => {
     expect(card()).toHaveTextContent(section.card.idle);
     expect(chat).toHaveAttribute('data-lit', 'none');
     expect(screen.getByText(`0 of ${n} checked`)).toBeInTheDocument();
+  });
+  it('mark the answers: a wrong mark gives a hint, the right one moves on, the end groups and counts; Reset starts over', () => {
+    const section = byId('mark-answers');
+    const n = section.answers.length;
+    render(<LessonExplainer section={section} />);
+    const marks = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('mark-card');
+    const chat = () => screen.getByTestId('mark-screen');
+    const label = (id: string) => (id === 'pass' ? section.passLabel : section.notes.find((x) => x.id === id)!.name);
+    expect(card()).toHaveTextContent(section.card.standard);
+    expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
+
+    section.answers.forEach((a, i) => {
+      expect(chat()).toHaveTextContent(a.reply);
+      // A wrong mark keeps you on the same answer, with a hint.
+      const wrong = a.verdict === 'pass' ? section.notes[0].id : 'pass';
+      fireEvent.click(within(marks).getByRole('button', { name: label(wrong) }));
+      expect(card()).toHaveTextContent(a.hint);
+      expect(screen.getByText(`${i} of ${n} marked`)).toBeInTheDocument();
+      // The right mark explains why and offers the next answer.
+      fireEvent.click(within(marks).getByRole('button', { name: label(a.verdict) }));
+      expect(card()).toHaveTextContent(a.why);
+      expect(screen.getByText(`${i + 1} of ${n} marked`)).toBeInTheDocument();
+      fireEvent.click(within(card()).getByRole('button', { name: i < n - 1 ? 'Next answer' : 'Group the notes' }));
+    });
+
+    // Grouped and counted: the biggest group is the one to fix first.
+    const counts = section.notes.map((x) => ({ x, c: section.answers.filter((a) => a.verdict === x.id).length }));
+    const top = counts.sort((p, q) => q.c - p.c)[0];
+    expect(card()).toHaveTextContent(section.card.tallyTitle);
+    expect(card()).toHaveTextContent(`${top.x.name}${top.c}`);
+    expect(card()).toHaveTextContent(section.card.fixFirst);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.standard);
+    expect(chat()).toHaveTextContent(section.answers[0].reply);
+    expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
   });
 });

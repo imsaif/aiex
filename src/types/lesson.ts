@@ -371,6 +371,23 @@ export interface LaunchCheckExplainerSection {
   }[];
 }
 
+/** Lesson 12: mark five gym answers against one written standard, then group and count the notes. */
+export interface MarkAnswersExplainerSection {
+  type: 'explainer';
+  explainer: 'mark-answers';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of mark buttons, read by screen readers. */
+  pickLabel: string;
+  passLabel: string;
+  /** The reasons an answer can fail. Each one is also a group when the notes are counted. */
+  notes: { id: string; name: string }[];
+  card: { standard: string; tallyTitle: string; fixFirst: string };
+  /** `verdict` is 'pass' or a note id; `why` shows after the right mark, `hint` after a wrong one. */
+  answers: { id: string; ask: string; reply: string; verdict: string; why: string; hint: string }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -385,7 +402,8 @@ export type ExplainerSection =
   | FourMomentsExplainerSection
   | ReadAloudExplainerSection
   | OtherWaysExplainerSection
-  | LaunchCheckExplainerSection;
+  | LaunchCheckExplainerSection
+  | MarkAnswersExplainerSection;
 
 export interface StructuredLesson {
   id: string;

@@ -20,6 +20,7 @@ import { FourMomentsExplainer } from './FourMomentsExplainer';
 import { ReadAloudExplainer } from './ReadAloudExplainer';
 import { OtherWaysExplainer } from './OtherWaysExplainer';
 import { LaunchCheckExplainer } from './LaunchCheckExplainer';
+import { MarkAnswersExplainer } from './MarkAnswersExplainer';
 
 export function LessonExplainer({ section }: { section: ExplainerSection }) {
   switch (section.explainer) {
@@ -51,6 +52,8 @@ export function LessonExplainer({ section }: { section: ExplainerSection }) {
       return <OtherWaysExplainer section={section} />;
     case 'launch-check':
       return <LaunchCheckExplainer section={section} />;
+    case 'mark-answers':
+      return <MarkAnswersExplainer section={section} />;
     default:
       return null;
   }
