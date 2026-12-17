@@ -37,6 +37,10 @@ export default function AuditPage() {
           of a page floating on a dotted background. */}
       <Navbar inConsole />
       <LearnShell sidebar={<LearnSidebar active="audit" />}>
+        {/* The page's main heading, for screen readers: the visible "Audit your
+            design" title inside the tool is an h2, and the page had no h1.
+            (QA finding on PR #212.) */}
+        <h1 className="sr-only">AI UX audit</h1>
         {/* initialStep="screenshot" drops straight into upload. The demo step
             is the homepage's marketing view and has no place here. */}
         <AuditClient initialStep="screenshot" showSocialProof={false} layout="console" />
