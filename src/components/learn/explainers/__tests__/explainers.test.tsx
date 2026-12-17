@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 11 carry the twelve explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
+  it('lessons 1 to 11 carry the thirteen explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'other-ways', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -421,5 +421,32 @@ describe('Lesson explainers', () => {
     fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
     expect(card()).toHaveTextContent(section.card.idle);
     expect(screen.getByText(`0 of ${n} heard`)).toBeInTheDocument();
+  });
+  it('other ways: each view shows its rules; Press Tab moves focus round the chat; Reset clears it', () => {
+    const section = byId('other-ways');
+    const n = section.views.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('ways-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    section.views.forEach((v, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(v.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(v.name) })).toHaveAttribute('aria-pressed', 'true');
+      for (const r of v.rules) expect(card()).toHaveTextContent(r);
+      expect(screen.getByTestId('ways-screen')).toHaveAttribute('data-view', v.id);
+      expect(screen.getByText(`${i + 1} of ${n} tried`)).toBeInTheDocument();
+    });
+
+    // Keyboard only: Press Tab walks the focus ring from the message box onwards.
+    fireEvent.click(within(picker).getByRole('button', { name: /Keyboard/ }));
+    const focus = () => screen.getByTestId('ways-focus').textContent;
+    const first = focus();
+    fireEvent.click(within(card()).getByRole('button', { name: /Press Tab/ }));
+    expect(focus()).not.toBe(first);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} tried`)).toBeInTheDocument();
   });
 });

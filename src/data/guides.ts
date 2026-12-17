@@ -6611,28 +6611,36 @@ export const guides: Guide[] = [
           {
             type: 'heading',
             level: 'h3',
-            content: 'Using it without a mouse',
+            content: 'Try it the way others use it',
           },
           {
-            type: 'list',
-            items: [
-              'The cursor starts in the input, and goes back there after sending.',
-              'Enter sends, Shift+Enter adds a new line.',
-              'Suggested prompts and message actions like Copy and Try again can be reached with Tab and used with Enter.',
-            ],
-          },
-          {
-            type: 'heading',
-            level: 'h3',
-            content: 'Seeing it clearly',
-          },
-          {
-            type: 'list',
-            items: [
-              'Text in bubbles meets WCAG AA contrast, 4.5 to 1. White on light blue fails.',
-              'Tell speakers apart by side and label as well as colour.',
-              'Chat text at least 14px, timestamps no smaller than 12px.',
-              'Turn off slide-ins and bouncing dots for people who ask for less motion.',
+            type: 'explainer',
+            explainer: 'other-ways',
+            instruction: 'Pick a way to use the chat',
+            title: 'Other ways in',
+            scenario: 'Not everyone uses Gym help with a mouse, full colour and small text. Try the same chat four other ways.',
+            pickLabel: 'Ways to use the chat',
+            card: { idle: 'The same chat has to work for everyone. Pick a way above and see what has to hold.' },
+            views: [
+              {
+                id: 'keyboard',
+                name: 'Keyboard only',
+                rules: [
+                  'The cursor starts in the input, and goes back there after sending.',
+                  'Enter sends, Shift+Enter adds a new line.',
+                  'Suggested prompts and message actions like Copy and Try again can be reached with Tab and used with Enter.',
+                ],
+              },
+              {
+                id: 'colour',
+                name: 'Without colour',
+                rules: [
+                  'Tell speakers apart by side and label as well as colour.',
+                  'Text in bubbles meets WCAG AA contrast, 4.5 to 1. White on light blue fails.',
+                ],
+              },
+              { id: 'text', name: 'Bigger text', rules: ['Chat text at least 14px, timestamps no smaller than 12px. Bubbles grow, nothing is cut off.'] },
+              { id: 'motion', name: 'Less motion', rules: ['Turn off slide-ins and bouncing dots for people who ask for less motion.'] },
             ],
           },
           {

@@ -339,6 +339,20 @@ export interface ReadAloudExplainerSection {
   moments: { id: 'sent' | 'typing' | 'reply' | 'buttons'; name: string; rule: string }[];
 }
 
+/** Lesson 9: the same chat used other ways (keyboard, no colour, bigger text, less motion). */
+export interface OtherWaysExplainerSection {
+  type: 'explainer';
+  explainer: 'other-ways';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of view buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` and `rules` are the lesson text (searchable); the chat is drawn in the component. */
+  views: { id: 'keyboard' | 'colour' | 'text' | 'motion'; name: string; rules: string[] }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -351,7 +365,8 @@ export type ExplainerSection =
   | WhoDecidesExplainerSection
   | VoiceLoopExplainerSection
   | FourMomentsExplainerSection
-  | ReadAloudExplainerSection;
+  | ReadAloudExplainerSection
+  | OtherWaysExplainerSection;
 
 export interface StructuredLesson {
   id: string;
