@@ -1363,6 +1363,40 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   .canvas-follow { transition: none; }
 }
 
+/* ── Homepage hero fits the window ───────────────────────────────────────────
+ *
+ * Session recordings (Dec 2026) showed visitors stopping at the logo strip.
+ * The demo card below it started 826px down on every laptop whatever the
+ * window height, so on a 1366x768 or 13" screen nothing hinted there was more.
+ * The hero is now sized to the window instead of fixed pixels: the top of the
+ * demo card always shows (--hero-peek), gaps shrink first on short screens,
+ * and tall screens give the spare room to the space around the headline.
+ * Used by HomeHero.tsx and the hero section in FullPageResults.tsx.
+ */
+.hero-fold {
+  --hero-nav: 61px; /* sticky Navbar height */
+  --hero-peek: clamp(6rem, 16svh, 9rem); /* how much of the demo card shows */
+  --hero-gap: clamp(1rem, 3svh, 2.5rem); /* logo strip to demo card */
+}
+.hero-fold-body {
+  min-height: calc(100svh - var(--hero-nav) - var(--hero-gap) - var(--hero-peek));
+}
+.hero-fold-text {
+  padding-top: clamp(1rem, 4svh, 3rem);
+  padding-bottom: clamp(1.25rem, 4svh, 3.5rem);
+}
+.hero-fold-eyebrow { margin-bottom: clamp(0.75rem, 2.5svh, 1.5rem); }
+.hero-fold-sub { margin-top: clamp(0.75rem, 3svh, 2.5rem); }
+.hero-fold-cta { margin-top: clamp(1rem, 4svh, 3rem); }
+.hero-fold-showcase { margin-top: var(--hero-gap); }
+/* The headline also gives way on short laptop windows (two lines at 10svh). */
+@media (min-width: 1024px) {
+  .hero-fold-title { font-size: min(4.5rem, 10svh); }
+}
+@media (min-width: 1280px) {
+  .hero-fold-title { font-size: min(5.25rem, 10.5svh); }
+}
+
 /* ── Homepage hero sketches ──────────────────────────────────────────────────
  *
  * Four small AI pattern moments in the hero corners
