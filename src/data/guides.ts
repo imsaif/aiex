@@ -6482,15 +6482,8 @@ export const guides: Guide[] = [
             ],
           },
           {
-            type: 'code-preview',
-            language: 'tsx',
-            label: 'Error message with retry button',
-            previewId: 'error-message-retry',
-            code: 'function ErrorMessage({ error, onRetry, originalMessage }: {\n  error: string;\n  onRetry: () => void;\n  originalMessage: string;\n}) {\n  return (\n    <div className="flex gap-2 items-start">\n      <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 max-w-[75%]">\n        <p className="text-sm text-red-800">{error}</p>\n        <button\n          onClick={onRetry}\n          className="mt-2 text-sm text-red-600 hover:underline"\n        >\n          ↻ Try again\n        </button>\n      </div>\n    </div>\n  );\n}',
-          },
-          {
             type: 'text',
-            content: 'Errors should read as part of the conversation, not a crash, so style them as messages rather than pop-ups. And never stay silent: a message that vanishes with no reply is the worst outcome of all.',
+            content: 'Never stay silent: a message that vanishes with no reply is the worst outcome of all.',
           },
           {
             type: 'heading',
@@ -6682,17 +6675,12 @@ export const guides: Guide[] = [
             content: 'Two questions most launches miss',
           },
           {
-            type: 'table',
-            rows: [
-              {
-                label: 'What may it do on its own?',
-                content: 'Decide whether people choose, approve, or let it act. Build that limit in from the start: a Cancel button added after a review feels like a speed bump.',
-              },
-              {
-                label: 'Who else does it touch?',
-                content: 'If it acts for one person on someone else’s data or inbox, that person needs to know too.',
-              },
-            ],
+            type: 'text',
+            content: '**What may it do on its own?** Decide whether people choose, approve, or let it act. Build that limit in from the start: a Cancel button added after a review feels like a speed bump.',
+          },
+          {
+            type: 'text',
+            content: '**Who else does it touch?** If it acts for one person on someone else’s data or inbox, that person needs to know too.',
           },
           {
             type: 'text',
