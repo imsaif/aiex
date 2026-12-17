@@ -176,7 +176,7 @@ export function WhoDecidesExplainer({ section }: { section: WhoDecidesExplainerS
               className={`${PILL_BUTTON} ${level === l.id ? PILL_ON : PILL_OFF} ${!level && l.id === 'people' ? 'explainer-nudge' : ''}`}
             >
               {l.name}
-              {seen.includes(l.id) && level !== l.id && <CheckIcon aria-hidden="true" className="ml-1 inline h-4 w-4" />}
+              <CheckIcon aria-hidden="true" className={`ml-1 inline h-4 w-4 flex-none ${seen.includes(l.id) ? '' : 'invisible'}`} />
             </button>
           ))}
         </div>

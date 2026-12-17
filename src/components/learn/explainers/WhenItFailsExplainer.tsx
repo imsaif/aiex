@@ -224,7 +224,7 @@ export function WhenItFailsExplainer({ section }: { section: WhenItFailsExplaine
               className={`${PILL_BUTTON} ${failure === f.id ? PILL_ON : PILL_OFF} ${!failure && f.id === 'understand' ? 'explainer-nudge' : ''}`}
             >
               {f.name}
-              {seen.includes(f.id) && failure !== f.id && <CheckIcon aria-hidden="true" className="ml-1 inline h-4 w-4" />}
+              <CheckIcon aria-hidden="true" className={`ml-1 inline h-4 w-4 flex-none ${seen.includes(f.id) ? '' : 'invisible'}`} />
             </button>
           ))}
         </div>
