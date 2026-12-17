@@ -7001,6 +7001,10 @@ export const guides: Guide[] = [
             ],
           },
           {
+            type: 'text',
+            content: 'Our free course [AI Evals for Designers](/guides/ai-evals-for-designers) walks through the whole loop on one real study, step by step.',
+          },
+          {
             type: 'callout',
             calloutType: 'tip',
             title: 'Earlier lessons become checks',
@@ -7029,6 +7033,24 @@ export const guides: Guide[] = [
                 source: 'hamel.dev',
                 description:
                   'The method the course follows, answered question by question.',
+              },
+              {
+                title: 'A Field Guide to Rapidly Improving AI Products',
+                url: 'https://hamel.dev/blog/posts/field-guide/',
+                source: 'hamel.dev',
+                description: 'Why reading real answers and grouping what goes wrong beats any tool, and how to make it a habit.',
+              },
+              {
+                title: 'Your AI Product Needs Evals',
+                url: 'https://hamel.dev/blog/posts/evals/',
+                source: 'hamel.dev',
+                description: 'The case for evals, with a worked example from a real product team.',
+              },
+              {
+                title: 'Define success criteria and build evaluations',
+                url: 'https://platform.claude.com/docs/en/test-and-evaluate/develop-tests',
+                source: 'Anthropic',
+                description: 'How to write a standard specific enough to check, then test answers against it.',
               },
             ],
           },

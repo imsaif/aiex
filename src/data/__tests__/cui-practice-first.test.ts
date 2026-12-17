@@ -61,5 +61,5 @@ describe('Conversational UI lessons stay short', () => {
 
 // 415 until 2026-12-17: the three-step list became the Mark the answers bite (335), then
 // "Your eval lives outside the app" was added so nobody thinks the eval is part of the product, then the
-// lesson was trimmed to a four-step loop and two short callouts (473 -> 353, asked for in review), and the study callout now names our own AI UX Audit (357).
-const LESSON_12_WORDS = 357;
+// lesson was trimmed to a four-step loop and two short callouts (473 -> 353, asked for in review), and the study callout now names our own AI UX Audit (357), plus a line pointing to the AI Evals course (376).
+const LESSON_12_WORDS = 376;
