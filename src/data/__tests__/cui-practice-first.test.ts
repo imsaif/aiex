@@ -59,5 +59,6 @@ describe('Conversational UI lessons stay short', () => {
   });
 });
 
-// 415 until 2026-12-17, when the three-step list became the Mark the answers bite (asked for in review).
-const LESSON_12_WORDS = 335;
+// 415 until 2026-12-17: the three-step list became the Mark the answers bite (335), then
+// "Your eval is a spreadsheet" was added so it's clear the sheet lives outside the product (asked for in review).
+const LESSON_12_WORDS = 465;

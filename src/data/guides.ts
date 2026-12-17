@@ -6917,7 +6917,7 @@ export const guides: Guide[] = [
             explainer: 'mark-answers',
             instruction: 'Mark each answer against the standard',
             title: 'Mark the answers',
-            scenario: 'Five questions members asked Gym help. Check each answer against the standard and the gym facts, then mark it: pass, or the first rule it breaks.',
+            scenario: 'Five questions members asked Gym help, as they’d sit in your eval sheet. Check each answer against the standard and the gym facts, then mark it: pass, or the first rule it breaks.',
             pickLabel: 'Your mark',
             passLabel: 'Pass',
             notes: [
@@ -6982,6 +6982,27 @@ export const guides: Guide[] = [
                 hint: 'Tomorrow at 7 am is less than a day away. What do the gym facts say that costs?',
               },
             ],
+          },
+          {
+            type: 'heading',
+            level: 'h3',
+            content: 'Your eval is a spreadsheet',
+          },
+          {
+            type: 'text',
+            content: 'None of this is built into the chat, and nobody ships an eval button. You make the sheet yourself, outside the product. A spreadsheet is all it needs.',
+          },
+          {
+            type: 'list',
+            items: [
+              'One row per conversation: what the person asked, and what the chat answered.',
+              'A Pass or Fail column, and a Note column for the first thing that’s wrong, in plain words.',
+              'A second tab with the standard and the facts you check against, so anyone marking gets the same answer.',
+            ],
+          },
+          {
+            type: 'text',
+            content: 'Start with 30 to 50 real chats, including awkward ones, and mark them by hand. Sort by the Note column, count each group, and fix the biggest one. After every change to the prompt or the model, mark the same rows again and compare the counts.',
           },
           {
             type: 'callout',
