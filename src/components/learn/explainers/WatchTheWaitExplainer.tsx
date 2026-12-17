@@ -110,7 +110,8 @@ export function WatchTheWaitExplainer({ section }: { section: WatchTheWaitExplai
   const showAnswer = phase === 'stream' || phase === 'done' || phase === 'stopped';
 
   return (
-    <ExplainerShell wide
+    <ExplainerShell
+      wide
       instruction={section.instruction}
       title={section.title}
       status={`${watched.length} of ${WAITS.length} watched`}
@@ -118,35 +119,34 @@ export function WatchTheWaitExplainer({ section }: { section: WatchTheWaitExplai
       quiet
     >
       <div className="flex flex-col gap-loose">
-        <div role="group" aria-label="How long is the wait?" className="grid grid-cols-3 gap-tight">
-          {WAITS.map((w) => {
-            const on = wait === w.id;
-            const seen = watched.includes(w.id);
-            return (
-              <button
-                key={w.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => play(w.id)}
-                className={`flex cursor-pointer flex-col items-start gap-0.5 rounded-card border px-snug py-tight text-left transition-colors duration-150 ease-out motion-reduce:transition-none ${
-                  on
-                    ? 'border-accent-primary bg-accent-primary text-text-on-accent'
-                    : 'border-border-secondary bg-surface-primary text-text-primary hover:border-demo-brand-border'
-                } ${!wait && w.id === 'quick' ? 'explainer-nudge' : ''}`}
-              >
-                <span className="flex items-center gap-1 font-bold">
-                  {w.label}
-                  {seen && <CheckIcon aria-hidden="true" className="h-4 w-4" />}
-                </span>
-                <span className={`text-sm ${on ? 'text-text-on-accent' : 'text-text-secondary'}`}>{w.when}</span>
-              </button>
-            );
-          })}
-        </div>
-
         <div className="flex flex-col gap-loose md:flex-row-reverse md:items-start">
-          {/* Rule first for reading order; on wide screens it sits right of the chat. */}
-          <div className="flex min-w-0 flex-col gap-snug md:flex-1">
+          {/* Picker, then the rule; on wide screens this column sits right of the chat. */}
+          <div className="flex min-w-0 flex-col gap-snug md:flex-[2]">
+            <div role="group" aria-label="How long is the wait?" className="grid grid-cols-3 gap-tight md:grid-cols-1">
+              {WAITS.map((w) => {
+                const on = wait === w.id;
+                const seen = watched.includes(w.id);
+                return (
+                  <button
+                    key={w.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => play(w.id)}
+                    className={`flex cursor-pointer flex-col items-start gap-0.5 rounded-card border px-snug py-tight text-left transition-colors duration-150 ease-out motion-reduce:transition-none ${
+                      on
+                        ? 'border-accent-primary bg-accent-primary text-text-on-accent'
+                        : 'border-border-secondary bg-surface-primary text-text-primary hover:border-demo-brand-border'
+                    } ${!wait && w.id === 'quick' ? 'explainer-nudge' : ''}`}
+                  >
+                    <span className="flex items-center gap-1 font-bold">
+                      {w.label}
+                      {seen && <CheckIcon aria-hidden="true" className="h-4 w-4" />}
+                    </span>
+                    <span className={`text-sm ${on ? 'text-text-on-accent' : 'text-text-secondary'}`}>{w.when}</span>
+                  </button>
+                );
+              })}
+            </div>
             {current && (
               <div
                 key={current.id}
@@ -168,14 +168,14 @@ export function WatchTheWaitExplainer({ section }: { section: WatchTheWaitExplai
             )}
           </div>
 
-          <div className="md:w-[24rem] md:flex-none">
+          <div className="min-w-0 md:flex-[3]">
             <ProductWindow product="Gym help">
-              <div className="flex min-h-[18rem] flex-col gap-tight p-snug">
+              <div className="flex min-h-[22rem] flex-col gap-snug p-default">
                 {!script && <p className="m-auto text-sm text-demo-muted">{section.emptyNote}</p>}
                 {script && (
                   <>
                     <div className="flex justify-end">
-                      <div className="max-w-[75%] rounded-card bg-demo-sent px-snug py-tight text-sm leading-relaxed text-demo-text">
+                      <div className="max-w-[75%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text">
                         {script.question}
                       </div>
                     </div>
@@ -197,7 +197,7 @@ export function WatchTheWaitExplainer({ section }: { section: WatchTheWaitExplai
                     )}
 
                     {wait === 'long' && phase !== 'idle' && (
-                      <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
+                      <ul className="m-0 flex list-none flex-col gap-1 p-0 text-base">
                         {LONG_STEPS.slice(0, Math.min(stepsDone + 1, LONG_STEPS.length)).map((s, i) => {
                           const done = i < stepsDone;
                           return (
@@ -219,7 +219,7 @@ export function WatchTheWaitExplainer({ section }: { section: WatchTheWaitExplai
 
                     {showAnswer && (
                       <div className="flex flex-col items-start gap-tight">
-                        <div className="max-w-[75%] rounded-card bg-demo-bubble px-snug py-tight text-sm leading-relaxed text-demo-text">
+                        <div className="max-w-[75%] rounded-card bg-demo-bubble px-snug py-tight text-base leading-relaxed text-demo-text">
                           <span data-testid="wait-answer">{answerWords.slice(0, words).join(' ')}</span>
                           {phase === 'stream' && (
                             <span
