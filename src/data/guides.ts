@@ -6448,23 +6448,36 @@ export const guides: Guide[] = [
             content: 'Four ways it fails',
           },
           {
-            type: 'table',
-            rows: [
+            type: 'explainer',
+            explainer: 'when-it-fails',
+            instruction: 'Pick a way it fails and compare the two chats',
+            title: 'When it fails',
+            scenario: 'You’re asking your gym’s assistant for help. Here are four ways it can go wrong, and how each looks when it’s handled well.',
+            pickLabel: 'Ways it fails',
+            compare: { bad: 'Most chats', good: 'Done well' },
+            card: {
+              idle: 'Every chat fails sometimes. What matters is what the person can do next. Pick one above.',
+            },
+            failures: [
               {
-                label: 'It doesn’t understand',
-                content: 'Ask one specific question: “Do you mean this month’s bill or last month’s?” Never a bare “I didn’t get that.”',
+                id: 'understand',
+                name: 'It doesn’t understand',
+                rule: 'Ask one specific question: “Do you mean the pool or your cycling class?” Never a bare “I didn’t get that.”',
               },
               {
-                label: 'It can’t do that',
-                content: 'Say so plainly and offer what it can: “I can’t see your calendar, but I can draft the invite.”',
+                id: 'cant',
+                name: 'It can’t do that',
+                rule: 'Say so plainly and offer what it can: “I can’t reach your calendar, but I can email you the booking.”',
               },
               {
-                label: 'Something broke',
-                content: 'Show the error as a message with Try again, and keep their text in the input.',
+                id: 'broke',
+                name: 'Something broke',
+                rule: 'Show the error as a message with Try again, and keep their text in the input.',
               },
               {
-                label: 'The answer is wrong',
-                content: 'Put Try again and a thumbs up or down on every reply, and let people edit and resend.',
+                id: 'wrong',
+                name: 'The answer is wrong',
+                rule: 'Put Try again and a thumbs up or down on every reply, and let people edit and resend.',
               },
             ],
           },

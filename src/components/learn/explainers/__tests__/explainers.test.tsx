@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 6 carry the seven explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'watch-the-wait']);
+  it('lessons 1 to 7 carry the eight explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'watch-the-wait', 'when-it-fails']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -258,5 +258,44 @@ describe('Lesson explainers', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
       expect(screen.getByText(section.emptyNote)).toBeInTheDocument();
     });
+  });
+  it('when it fails: pick a failure, see most chats next to done well, the card gives the rule, Reset clears it', () => {
+    const section = byId('when-it-fails');
+    const n = section.failures.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const pick = (name: string) => within(picker).getByRole('button', { name: new RegExp(name) });
+    const bad = screen.getByTestId('fail-bad');
+    const good = screen.getByTestId('fail-good');
+    expect(bad).toHaveTextContent(section.compare.bad);
+    expect(good).toHaveTextContent(section.compare.good);
+    expect(screen.getByTestId('fail-card')).toHaveTextContent(section.card.idle);
+    expect(screen.queryByTestId('fail-reply')).toBeNull();
+
+    const seenGood: string[] = [];
+    section.failures.forEach((f, i) => {
+      fireEvent.click(pick(f.name));
+      expect(pick(f.name)).toHaveAttribute('aria-pressed', 'true');
+      // Both chats show the same moment, handled differently.
+      const badReply = within(bad).getByTestId('fail-reply').textContent;
+      const goodReply = within(good).getByTestId('fail-reply').textContent;
+      expect(goodReply).not.toBe(badReply);
+      seenGood.push(goodReply ?? '');
+      // The card names the failure and gives the lesson's rule.
+      const card = screen.getByTestId('fail-card');
+      expect(card).toHaveTextContent(f.name);
+      expect(card).toHaveTextContent(f.rule);
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(seenGood).size).toBe(n);
+
+    // Something broke: done well keeps what they typed; most chats lose it.
+    fireEvent.click(pick(section.failures.find((f) => f.id === 'broke')!.name));
+    expect(within(good).getByTestId('fail-input')).not.toHaveTextContent(/^Message/);
+    expect(within(bad).getByTestId('fail-input')).toHaveTextContent(/^Message/);
+
+    fireEvent.click(within(screen.getByTestId('fail-card')).getByRole('button', { name: 'Reset' }));
+    expect(screen.queryByTestId('fail-reply')).toBeNull();
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
   });
 });

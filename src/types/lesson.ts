@@ -263,6 +263,22 @@ export interface SuggestionsInUseExplainerSection {
   kinds: { id: 'starters' | 'follow-ups' | 'quick-actions'; name: string; rule: string }[];
 }
 
+/** Lesson 7: pick a way it fails and see most chats next to one done well. */
+export interface WhenItFailsExplainerSection {
+  type: 'explainer';
+  explainer: 'when-it-fails';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of failure buttons, read by screen readers. */
+  pickLabel: string;
+  compare: { bad: string; good: string };
+  /** The card under the chats before anything is picked. */
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); the chats are drawn in the component. */
+  failures: { id: 'understand' | 'cant' | 'broke' | 'wrong'; name: string; rule: string }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -270,7 +286,8 @@ export type ExplainerSection =
   | FiveDecisionsExplainerSection
   | WatchTheWaitExplainerSection
   | FollowsAlongExplainerSection
-  | SuggestionsInUseExplainerSection;
+  | SuggestionsInUseExplainerSection
+  | WhenItFailsExplainerSection;
 
 export interface StructuredLesson {
   id: string;
