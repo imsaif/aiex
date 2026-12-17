@@ -7009,8 +7009,8 @@ export const guides: Guide[] = [
           {
             type: 'callout',
             calloutType: 'info',
-            title: 'From a real study',
-            content: 'An eval of an AI audit tool found it asked for confidence scores on everyday chat replies, where certainty changed nothing. Once that became a written rule, the wrong flags went from 8 to 0.',
+            title: 'From our own eval',
+            content: 'When we ran an eval on our own [AI UX Audit](/audit), it kept asking for confidence scores on everyday chat replies, where certainty changed nothing. Once that became a written rule, the wrong flags went from 8 to 0.',
           },
           {
             type: 'further-reading',
