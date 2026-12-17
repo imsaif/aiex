@@ -383,7 +383,11 @@ export interface MarkAnswersExplainerSection {
   passLabel: string;
   /** The reasons an answer can fail. Each one is also a group when the notes are counted. */
   notes: { id: string; name: string }[];
-  card: { standard: string; tallyTitle: string; fixFirst: string };
+  /** The written standard: one rule per way to fail, in the same order as `notes`. */
+  card: { standardTitle: string; rules: string[]; tallyTitle: string; fixFirst: string };
+  /** What is actually true at the gym: the answers are checked against this. */
+  factsTitle: string;
+  facts: string[];
   /** `verdict` is 'pass' or a note id; `why` shows after the right mark, `hint` after a wrong one. */
   answers: { id: string; ask: string; reply: string; verdict: string; why: string; hint: string }[];
 }

@@ -484,7 +484,9 @@ describe('Lesson explainers', () => {
     const card = () => screen.getByTestId('mark-card');
     const chat = () => screen.getByTestId('mark-screen');
     const label = (id: string) => (id === 'pass' ? section.passLabel : section.notes.find((x) => x.id === id)!.name);
-    expect(card()).toHaveTextContent(section.card.standard);
+    for (const r of section.card.rules) expect(card()).toHaveTextContent(r);
+    // The facts to grade against are on screen the whole time.
+    for (const f of section.facts) expect(screen.getByText(f)).toBeInTheDocument();
     expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
 
     section.answers.forEach((a, i) => {
@@ -498,7 +500,7 @@ describe('Lesson explainers', () => {
       fireEvent.click(within(marks).getByRole('button', { name: label(a.verdict) }));
       expect(card()).toHaveTextContent(a.why);
       expect(screen.getByText(`${i + 1} of ${n} marked`)).toBeInTheDocument();
-      fireEvent.click(within(card()).getByRole('button', { name: i < n - 1 ? 'Next answer' : 'Group the notes' }));
+      fireEvent.click(within(card()).getByRole('button', { name: i < n - 1 ? 'Next' : 'Group the notes' }));
     });
 
     // Grouped and counted: the biggest group is the one to fix first.
@@ -509,7 +511,7 @@ describe('Lesson explainers', () => {
     expect(card()).toHaveTextContent(section.card.fixFirst);
 
     fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
-    expect(card()).toHaveTextContent(section.card.standard);
+    expect(card()).toHaveTextContent(section.card.rules[0]);
     expect(chat()).toHaveTextContent(section.answers[0].reply);
     expect(screen.getByText(`0 of ${n} marked`)).toBeInTheDocument();
   });

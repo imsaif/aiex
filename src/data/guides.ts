@@ -6917,7 +6917,7 @@ export const guides: Guide[] = [
             explainer: 'mark-answers',
             instruction: 'Mark each answer against the standard',
             title: 'Mark the answers',
-            scenario: 'Here are five real questions members asked Gym help. Read each answer and mark it: pass, or the first thing that’s wrong.',
+            scenario: 'Five questions members asked Gym help. Check each answer against the standard and the gym facts, then mark it: pass, or the first rule it breaks.',
             pickLabel: 'Your mark',
             passLabel: 'Pass',
             notes: [
@@ -6926,10 +6926,19 @@ export const guides: Guide[] = [
               { id: 'long', name: 'Too long to read' },
             ],
             card: {
-              standard: 'The standard: a good answer is true, mentions any cost, and is short enough to read at a glance.',
+              standardTitle: 'The standard',
+              rules: ['It’s true to the gym facts.', 'It says any cost.', 'It’s short enough to read at a glance.'],
               tallyTitle: 'Your notes, grouped and counted',
               fixFirst: 'The biggest group is the first thing to fix, and the first rule to write down.',
             },
+            factsTitle: 'Gym facts',
+            facts: [
+              'Pool closes at 9 pm.',
+              'Spin runs Monday to Saturday at 7 am.',
+              'Guests pay £5 a visit.',
+              'Memberships pause for up to 2 months, free.',
+              'Cancelling under 24 hours ahead costs £5.',
+            ],
             answers: [
               {
                 id: 'pool',
@@ -6937,7 +6946,7 @@ export const guides: Guide[] = [
                 reply: 'The pool closes at 9 pm tonight.',
                 verdict: 'pass',
                 why: 'True, short, and nothing to pay. It meets the standard.',
-                hint: 'Check it against the standard: is anything untrue, missing or too long?',
+                hint: 'Check each rule against the gym facts: is anything untrue, missing or too long?',
               },
               {
                 id: 'guest',
@@ -6953,7 +6962,7 @@ export const guides: Guide[] = [
                 reply: 'Yes, spin is at 8 am on Sunday.',
                 verdict: 'invented',
                 why: 'There is no spin on Sunday. It sounded sure and was wrong.',
-                hint: 'Look at the timetable: is there spin on Sunday at all?',
+                hint: 'Look at the gym facts: is there spin on Sunday at all?',
               },
               {
                 id: 'freeze',
@@ -6970,7 +6979,7 @@ export const guides: Guide[] = [
                 reply: 'Done. I cancelled your 7 am class.',
                 verdict: 'cost',
                 why: 'Cancelling under 24 hours ahead costs £5. It should have said so first.',
-                hint: 'Tomorrow at 7 am is less than a day away. What does that usually cost?',
+                hint: 'Tomorrow at 7 am is less than a day away. What do the gym facts say that costs?',
               },
             ],
           },

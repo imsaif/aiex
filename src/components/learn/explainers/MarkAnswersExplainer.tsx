@@ -18,6 +18,18 @@ import { CheckIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import type { MarkAnswersExplainerSection } from '@/types/lesson';
 import { ExplainerShell, PILL_BUTTON, PILL_OFF, PILL_ON, ProductWindow } from './ExplainerShell';
 
+/** The number of a rule in the standard, shown on its fail mark and in the card. */
+function RuleNumber({ n }: { n: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-pill border border-current text-sm font-semibold"
+    >
+      {n}
+    </span>
+  );
+}
+
 type Result = { kind: 'wrong' | 'right'; pick: string } | null;
 
 export function MarkAnswersExplainer({ section }: { section: MarkAnswersExplainerSection }) {
@@ -81,11 +93,7 @@ export function MarkAnswersExplainer({ section }: { section: MarkAnswersExplaine
                       index === 0 && !result && i === 0 ? 'explainer-nudge' : ''
                     }`}
                   >
-                    {id === 'pass' ? (
-                      <CheckIcon aria-hidden="true" className="h-4 w-4 flex-none" />
-                    ) : (
-                      <XMarkIcon aria-hidden="true" className="h-4 w-4 flex-none" />
-                    )}
+                    {id === 'pass' ? <CheckIcon aria-hidden="true" className="h-4 w-4 flex-none" /> : <RuleNumber n={i} />}
                     {nameOf(id)}
                   </button>
                 );
@@ -134,8 +142,15 @@ export function MarkAnswersExplainer({ section }: { section: MarkAnswersExplaine
                   </>
                 ) : (
                   <>
-                    <span className="font-bold text-text-primary">The standard</span>
-                    <p className="m-0 text-base leading-relaxed text-text-primary">{section.card.standard}</p>
+                    <span className="font-bold text-text-primary">{section.card.standardTitle}</span>
+                    <ol className="m-0 flex list-none flex-col gap-tight p-0">
+                      {section.card.rules.map((r, i) => (
+                        <li key={r} className="flex items-start gap-tight text-base leading-relaxed text-text-primary">
+                          <RuleNumber n={i + 1} />
+                          {r}
+                        </li>
+                      ))}
+                    </ol>
                   </>
                 )}
               </div>
@@ -145,16 +160,16 @@ export function MarkAnswersExplainer({ section }: { section: MarkAnswersExplaine
                 </button>
                 {result?.kind === 'right' && !done && (
                   <button type="button" onClick={next} className={`${PILL_BUTTON} ${PILL_ON} text-sm`}>
-                    {index < n - 1 ? 'Next answer' : 'Group the notes'}
+                    {index < n - 1 ? 'Next' : 'Group the notes'}
                   </button>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-col md:flex-[3]">
+          <div className="flex min-w-0 flex-col gap-snug md:flex-[3]">
             <ProductWindow product="Gym help">
-              <div data-testid="mark-screen" className="pointer-events-none flex h-[26rem] flex-col gap-snug p-default">
+              <div data-testid="mark-screen" className="pointer-events-none flex h-[17rem] flex-col gap-snug p-default">
                 <span className="self-center text-sm text-demo-muted">
                   Answer {index + 1} of {n}
                 </span>
@@ -177,6 +192,18 @@ export function MarkAnswersExplainer({ section }: { section: MarkAnswersExplaine
                 </div>
               </div>
             </ProductWindow>
+
+            {/* What is actually true: every mark is a lookup here, not a guess. */}
+            <div className="flex flex-col gap-tight rounded-card border border-border-secondary bg-surface-secondary p-default">
+              <span className="font-bold text-text-primary">{section.factsTitle}</span>
+              <ul className="m-0 grid list-none grid-cols-1 gap-x-default gap-y-1 p-0 sm:grid-cols-2">
+                {section.facts.map((f) => (
+                  <li key={f} className="text-base leading-relaxed text-text-primary">
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
