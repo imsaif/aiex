@@ -51,7 +51,7 @@ const SCRIPT: Record<FailId, { ask: string; before?: { reply: string; followUp: 
     ask: 'When does the pool close tonight?',
     before: { reply: 'The pool closes at 10 pm.', followUp: 'I went at 9:30 and it was closed.' },
     bad: 'The pool closes at 10 pm.',
-    good: 'Sorry, I gave you the summer hours. It closes at 9 pm in winter. Thanks for telling me.',
+    good: 'Sorry, I gave you the summer hours. It closes at 9 pm in winter. I’ve reported the wrong hours so they get fixed for everyone.',
   },
 };
 
