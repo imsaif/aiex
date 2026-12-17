@@ -296,6 +296,20 @@ export interface WhoDecidesExplainerSection {
   checks: { id: 'scope' | 'stakes' | 'undo'; name: string; rule: string }[];
 }
 
+/** Lesson 8: step through one voice request, Start to Next, with each step's rule. */
+export interface VoiceLoopExplainerSection {
+  type: 'explainer';
+  explainer: 'voice-loop';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of step buttons, read by screen readers. */
+  pickLabel: string;
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); the phone screen is drawn in the component. */
+  steps: { id: 'start' | 'listening' | 'heard' | 'thinking' | 'answer' | 'next'; name: string; rule: string }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -305,7 +319,8 @@ export type ExplainerSection =
   | FollowsAlongExplainerSection
   | SuggestionsInUseExplainerSection
   | WhenItFailsExplainerSection
-  | WhoDecidesExplainerSection;
+  | WhoDecidesExplainerSection
+  | VoiceLoopExplainerSection;
 
 export interface StructuredLesson {
   id: string;

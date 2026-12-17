@@ -15,6 +15,7 @@ import { ThreeJobsExplainer } from './ThreeJobsExplainer';
 import { WatchTheWaitExplainer } from './WatchTheWaitExplainer';
 import { WhenItFailsExplainer } from './WhenItFailsExplainer';
 import { WhoDecidesExplainer } from './WhoDecidesExplainer';
+import { VoiceLoopExplainer } from './VoiceLoopExplainer';
 
 export function LessonExplainer({ section }: { section: ExplainerSection }) {
   switch (section.explainer) {
@@ -36,6 +37,8 @@ export function LessonExplainer({ section }: { section: ExplainerSection }) {
       return <WhenItFailsExplainer section={section} />;
     case 'who-decides':
       return <WhoDecidesExplainer section={section} />;
+    case 'voice-loop':
+      return <VoiceLoopExplainer section={section} />;
     default:
       return null;
   }

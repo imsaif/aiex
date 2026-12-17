@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 11 carry the nine explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'watch-the-wait', 'when-it-fails', 'who-decides']);
+  it('lessons 1 to 11 carry the ten explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -333,6 +333,35 @@ describe('Lesson explainers', () => {
 
     fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
     expect(screen.queryByTestId('decide-reply')).toBeNull();
+    expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('voice loop: step through the six moments; What it heard shows the mishearing; Reset clears it', () => {
+    const section = byId('voice-loop');
+    const n = section.steps.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('voice-card');
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    const screens: string[] = [];
+    section.steps.forEach((st, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(st.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(st.name) })).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(st.name);
+      expect(card()).toHaveTextContent(st.rule);
+      screens.push(screen.getByTestId('voice-screen').textContent ?? '');
+      if (st.id === 'heard') expect(screen.getByTestId('voice-screen')).toHaveTextContent('Tuesday');
+      expect(screen.getByText(`${i + 1} of ${n} seen`)).toBeInTheDocument();
+    });
+    expect(new Set(screens).size).toBe(n);
+
+    // Next in the card walks forward from the first step.
+    fireEvent.click(within(picker).getByRole('button', { name: new RegExp(section.steps[0].name) }));
+    fireEvent.click(within(card()).getByRole('button', { name: /Next/ }));
+    expect(card()).toHaveTextContent(section.steps[1].name);
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
     expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
   });
 });
