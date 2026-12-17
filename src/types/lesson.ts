@@ -324,6 +324,21 @@ export interface FourMomentsExplainerSection {
   moments: { id: 'before' | 'during' | 'controls' | 'after'; name: string; rule: string }[];
 }
 
+/** Lesson 9: what a screen reader says at each moment, in most chats and in one done well. */
+export interface ReadAloudExplainerSection {
+  type: 'explainer';
+  explainer: 'read-aloud';
+  instruction: string;
+  title: string;
+  scenario: string;
+  /** Name of the group of moment buttons, read by screen readers. */
+  pickLabel: string;
+  compare: { bad: string; good: string };
+  card: { idle: string };
+  /** `name` and `rule` are the lesson text (searchable); what is said is drawn in the component. */
+  moments: { id: 'sent' | 'typing' | 'reply' | 'buttons'; name: string; rule: string }[];
+}
+
 export type ExplainerSection =
   | FourWaysExplainerSection
   | SixPartsExplainerSection
@@ -335,7 +350,8 @@ export type ExplainerSection =
   | WhenItFailsExplainerSection
   | WhoDecidesExplainerSection
   | VoiceLoopExplainerSection
-  | FourMomentsExplainerSection;
+  | FourMomentsExplainerSection
+  | ReadAloudExplainerSection;
 
 export interface StructuredLesson {
   id: string;

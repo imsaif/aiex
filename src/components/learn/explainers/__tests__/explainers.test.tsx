@@ -15,8 +15,8 @@ const byId = <K extends ExplainerSection['explainer']>(id: K) => {
 };
 
 describe('Lesson explainers', () => {
-  it('lessons 1 to 11 carry the eleven explainers', () => {
-    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
+  it('lessons 1 to 11 carry the twelve explainers', () => {
+    expect(explainers.map((e) => e.explainer).sort()).toEqual(['five-decisions', 'follows-along', 'four-moments', 'four-ways-in', 'read-aloud', 'six-parts', 'suggestions-in-use', 'three-jobs', 'voice-loop', 'watch-the-wait', 'when-it-fails', 'who-decides']);
   });
 
   it('five decisions: Next fixes one step at a time, Back undoes it, an icon jumps, Reset starts over', () => {
@@ -391,5 +391,35 @@ describe('Lesson explainers', () => {
     fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
     expect(card()).toHaveTextContent(section.card.idle);
     expect(screen.getByText(`0 of ${n} seen`)).toBeInTheDocument();
+  });
+  it('read aloud: each moment shows what a screen reader says in both chats; the card gives the rule; Reset clears it', () => {
+    const section = byId('read-aloud');
+    const n = section.moments.length;
+    render(<LessonExplainer section={section} />);
+    const picker = screen.getByRole('group', { name: section.pickLabel });
+    const card = () => screen.getByTestId('aloud-card');
+    const bad = screen.getByTestId('aloud-bad');
+    const good = screen.getByTestId('aloud-good');
+    expect(bad).toHaveTextContent(section.compare.bad);
+    expect(good).toHaveTextContent(section.compare.good);
+    expect(card()).toHaveTextContent(section.card.idle);
+
+    section.moments.forEach((m, i) => {
+      fireEvent.click(within(picker).getByRole('button', { name: new RegExp(m.name) }));
+      expect(within(picker).getByRole('button', { name: new RegExp(m.name) })).toHaveAttribute('aria-pressed', 'true');
+      expect(card()).toHaveTextContent(m.name);
+      expect(card()).toHaveTextContent(m.rule);
+      const badSays = within(bad).getByTestId('aloud-says').textContent;
+      const goodSays = within(good).getByTestId('aloud-says').textContent;
+      expect(goodSays).not.toBe(badSays);
+      expect(screen.getByText(`${i + 1} of ${n} heard`)).toBeInTheDocument();
+    });
+    // Done well names who said each message.
+    fireEvent.click(within(picker).getByRole('button', { name: new RegExp(section.moments[0].name) }));
+    expect(within(good).getByTestId('aloud-says')).toHaveTextContent('You said');
+
+    fireEvent.click(within(card()).getByRole('button', { name: 'Reset' }));
+    expect(card()).toHaveTextContent(section.card.idle);
+    expect(screen.getByText(`0 of ${n} heard`)).toBeInTheDocument();
   });
 });
