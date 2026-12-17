@@ -6817,22 +6817,8 @@ export const guides: Guide[] = [
             content: 'Show the action as a card in the conversation, not a pop-up, so people can confirm, edit or cancel in place.',
           },
           {
-            type: 'code-preview',
-            language: 'text',
-            label: 'Intent Preview: action confirmation',
-            previewId: 'intent-preview-card',
-            code: 'User: "Schedule a meeting with Sarah for next Tuesday"\n\nAI: [Intent Preview Card]\n    Create Meeting\n    - With: Sarah Johnson\n    - Date: Tuesday, April 1 at 10:00 AM\n    - Duration: 30 minutes\n    - Location: Google Meet\n    \n    [Confirm]  [Edit]  [Cancel]',
-          },
-          {
             type: 'text',
             content: 'For jobs with several steps, show the whole plan first, then tick each step off as it happens, with a way to pause.',
-          },
-          {
-            type: 'code-preview',
-            language: 'text',
-            label: 'Plan Summary: multi-step execution',
-            previewId: 'plan-summary-card',
-            code: 'AI: [Plan Summary]\n    I\'ll refactor the auth module in 3 steps:\n    \n    Step 1: Extract token validation into utils/auth.ts\n    Step 2: Update 12 import statements\n    Step 3: Add unit tests for the new module\n    \n    Estimated time: ~2 minutes\n    \n    [Start]  [Modify Plan]  [Cancel]',
           },
           {
             type: 'heading',
