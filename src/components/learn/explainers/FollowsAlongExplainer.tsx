@@ -188,42 +188,43 @@ export function FollowsAlongExplainer({ section }: { section: FollowsAlongExplai
           </div>
         </div>
 
-        {/* The card under the follow-ups: what to watch, then what happened in each chat. Reset sits here, in reach. */}
-        <div
-          data-testid="follow-card"
-          className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default"
-        >
-          <div className="flex items-start justify-between gap-snug">
-            <div aria-live="polite" className="flex min-w-0 flex-col gap-snug">
-              {!current ? (
-                <>
-                  <span className="font-bold text-text-primary">What to watch</span>
-                  <p className="m-0 text-base leading-relaxed text-text-primary">{section.card.idle}</p>
-                </>
-              ) : (
-                <div key={current.id} className="explainer-fade flex flex-col gap-snug">
-                  <span className="font-bold text-text-primary">{current.name}</span>
-                  <dl className="m-0 grid grid-cols-1 gap-x-default gap-y-tight text-base sm:grid-cols-[auto_1fr]">
-                    <dt className="text-text-secondary">You said</dt>
-                    <dd className="m-0 font-semibold text-text-primary">“{current.word}”</dd>
-                    <dt className="text-text-secondary">{section.modes.remembers}</dt>
-                    <dd className="m-0 font-semibold text-text-primary">Took it as {current.linksTo}</dd>
-                    <dt className="text-text-secondary">{section.modes.forgets}</dt>
-                    <dd className="m-0 font-semibold text-text-primary">{current.lost}</dd>
-                  </dl>
-                  <p className="m-0 border-t border-border-secondary pt-snug text-base leading-relaxed text-text-primary">{current.rule}</p>
-                </div>
-              )}
-            </div>
-            <button type="button" onClick={reset} className={`${PILL_BUTTON} ${PILL_OFF} flex-none text-sm`}>
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-start">
+        <div className="grid grid-cols-1 gap-loose md:grid-cols-2 md:items-start lg:grid-cols-[1fr_1fr_16rem]">
           <ChatPanel kind="remembers" label={section.modes.remembers} sent={current} />
           <ChatPanel kind="forgets" label={section.modes.forgets} sent={current} />
+          {/* The card beside the chats (under them on smaller screens): what to watch, then what happened in each chat. Reset sits here, in reach. */}
+          <div
+            data-testid="follow-card"
+            className="flex flex-col gap-snug rounded-card border border-border-secondary bg-surface-primary p-default md:col-span-2 lg:col-span-1 lg:mt-loose"
+          >
+            <div className="flex flex-col items-start gap-default">
+              <div aria-live="polite" className="flex w-full min-w-0 flex-col gap-snug">
+                {!current ? (
+                  <>
+                    <span className="font-bold text-text-primary">What to watch</span>
+                    <p className="m-0 text-base leading-relaxed text-text-primary">{section.card.idle}</p>
+                  </>
+                ) : (
+                  <div key={current.id} className="explainer-fade flex flex-col gap-snug">
+                    <span className="font-bold text-text-primary">{current.name}</span>
+                    <dl className="m-0 flex flex-col gap-1 text-base">
+                      <dt className="text-sm text-text-secondary [&:not(:first-child)]:mt-tight">You said</dt>
+                      <dd className="m-0 font-semibold text-text-primary">“{current.word}”</dd>
+                      <dt className="text-sm text-text-secondary [&:not(:first-child)]:mt-tight">{section.modes.remembers}</dt>
+                      <dd className="m-0 font-semibold text-text-primary">Took it as {current.linksTo}</dd>
+                      <dt className="text-sm text-text-secondary [&:not(:first-child)]:mt-tight">{section.modes.forgets}</dt>
+                      <dd className="m-0 font-semibold text-text-primary">{current.lost}</dd>
+                    </dl>
+                    <p className="m-0 border-t border-border-secondary pt-snug text-base leading-relaxed text-text-primary">
+                      {current.rule}
+                    </p>
+                  </div>
+                )}
+              </div>
+              <button type="button" onClick={reset} className={`${PILL_BUTTON} ${PILL_OFF} flex-none text-sm`}>
+                Reset
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </ExplainerShell>
