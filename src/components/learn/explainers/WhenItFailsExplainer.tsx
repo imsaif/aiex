@@ -12,13 +12,12 @@
 import { useState, type ReactNode } from 'react';
 import {
   ArrowPathIcon,
-  CheckCircleIcon,
   CheckIcon,
   ExclamationCircleIcon,
-  ExclamationTriangleIcon,
   HandThumbDownIcon,
   HandThumbUpIcon,
   PencilIcon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline';
 
 import type { WhenItFailsExplainerSection } from '@/types/lesson';
@@ -71,90 +70,96 @@ function Chat({ side, label, failure }: { side: Side; label: string; failure: Fa
   return (
     <div data-testid={`fail-${side}`} className="flex min-w-0 flex-col gap-tight">
       <p className="m-0 flex items-center gap-tight text-base font-bold text-text-primary">
-        {good ? (
-          <CheckCircleIcon aria-hidden="true" className="h-5 w-5 flex-none text-explainer-cue" />
-        ) : (
-          <ExclamationTriangleIcon aria-hidden="true" className="h-5 w-5 flex-none text-text-secondary" />
-        )}
+        {/* Same marks as the practice screens: green tick for done well, red cross for most chats. */}
+        <span
+          aria-hidden="true"
+          className={`flex h-5 w-5 flex-none items-center justify-center rounded-pill text-text-primary ${good ? 'bg-status-success/15' : 'bg-status-error/15'}`}
+        >
+          {good ? <CheckIcon className="h-3 w-3" strokeWidth={3} /> : <XMarkIcon className="h-3 w-3" strokeWidth={3} />}
+        </span>
         {label}
       </p>
-      <ProductWindow product="Gym help">
-        <div className="flex min-h-48 flex-col gap-default p-snug">
-          {script && (
-            <div key={failure} className="explainer-fade flex flex-col">
-              {/* What they asked. When sending failed, done well greys it and says so. */}
-              <div className="flex items-center justify-end gap-tight">
-                {good && failure === 'wrong' && (
-                  <span className="pointer-events-none inline-flex items-center gap-1 text-sm text-demo-muted">
-                    <PencilIcon aria-hidden="true" className="h-4 w-4" />
-                    Edit
-                  </span>
-                )}
-                <div
-                  className={`max-w-[85%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text ${
-                    sentFailed && good ? 'opacity-60' : ''
-                  }`}
-                >
-                  {script.ask}
-                </div>
-              </div>
-
-              <div className="mt-default flex flex-col items-start gap-tight">
-                <div
-                  data-testid="fail-reply"
-                  className={`flex max-w-[85%] flex-col gap-tight rounded-card px-snug py-tight text-base leading-relaxed text-demo-text ${
-                    good && sentFailed ? 'border border-demo-border bg-demo-surface' : 'bg-demo-bubble'
-                  }`}
-                >
-                  <span className="flex items-start gap-tight">
-                    {good && sentFailed && <ExclamationCircleIcon aria-hidden="true" className="mt-1 h-4 w-4 flex-none text-demo-muted" />}
-                    {script[side]}
-                  </span>
-                  {good && sentFailed && (
-                    <span className="flex">
-                      <Inert>
-                        <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
-                        Try again
-                      </Inert>
-                    </span>
-                  )}
-                  {good && failure === 'understand' && (
-                    <span className="flex flex-wrap gap-tight">
-                      <Inert>The pool</Inert>
-                      <Inert>My cycling class</Inert>
-                    </span>
-                  )}
-                  {good && failure === 'cant' && (
-                    <span className="flex">
-                      <Inert>Email it to me</Inert>
-                    </span>
-                  )}
+      <div className={`rounded-card ring-2 ${good ? 'ring-status-success' : 'ring-status-error'}`}>
+        <ProductWindow product="Gym help">
+          <div className="flex min-h-48 flex-col gap-default p-snug">
+            {script && (
+              <div key={failure} className="explainer-fade flex flex-col">
+                {/* What they asked. When sending failed, done well greys it and says so. */}
+                <div className="flex items-center justify-end gap-tight">
                   {good && failure === 'wrong' && (
-                    <span className="pointer-events-none flex items-center gap-snug text-sm text-demo-muted">
-                      <span className="inline-flex items-center gap-1">
-                        <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
-                        Try again
-                      </span>
-                      <HandThumbUpIcon role="img" aria-label="Good answer" className="h-4 w-4" />
-                      <HandThumbDownIcon role="img" aria-label="Bad answer" className="h-4 w-4" />
+                    <span className="pointer-events-none inline-flex items-center gap-1 text-sm text-demo-muted">
+                      <PencilIcon aria-hidden="true" className="h-4 w-4" />
+                      Edit
                     </span>
                   )}
+                  <div
+                    className={`max-w-[85%] rounded-card bg-demo-sent px-snug py-tight text-base leading-relaxed text-demo-text ${
+                      sentFailed && good ? 'opacity-60' : ''
+                    }`}
+                  >
+                    {script.ask}
+                  </div>
+                </div>
+
+                <div className="mt-default flex flex-col items-start gap-tight">
+                  <div
+                    data-testid="fail-reply"
+                    className={`flex max-w-[85%] flex-col gap-tight rounded-card px-snug py-tight text-base leading-relaxed text-demo-text ${
+                      good && sentFailed ? 'border border-demo-border bg-demo-surface' : 'bg-demo-bubble'
+                    }`}
+                  >
+                    <span className="flex items-start gap-tight">
+                      {good && sentFailed && (
+                        <ExclamationCircleIcon aria-hidden="true" className="mt-1 h-4 w-4 flex-none text-demo-muted" />
+                      )}
+                      {script[side]}
+                    </span>
+                    {good && sentFailed && (
+                      <span className="flex">
+                        <Inert>
+                          <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
+                          Try again
+                        </Inert>
+                      </span>
+                    )}
+                    {good && failure === 'understand' && (
+                      <span className="flex flex-wrap gap-tight">
+                        <Inert>The pool</Inert>
+                        <Inert>My cycling class</Inert>
+                      </span>
+                    )}
+                    {good && failure === 'cant' && (
+                      <span className="flex">
+                        <Inert>Email it to me</Inert>
+                      </span>
+                    )}
+                    {good && failure === 'wrong' && (
+                      <span className="pointer-events-none flex items-center gap-snug text-sm text-demo-muted">
+                        <span className="inline-flex items-center gap-1">
+                          <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
+                          Try again
+                        </span>
+                        <HandThumbUpIcon role="img" aria-label="Good answer" className="h-4 w-4" />
+                        <HandThumbDownIcon role="img" aria-label="Bad answer" className="h-4 w-4" />
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          <div
-            data-testid="fail-input"
-            aria-hidden="true"
-            className={`pointer-events-none mt-auto rounded-pill border border-demo-border px-snug py-tight text-base ${
-              kept ? 'text-demo-text' : 'text-demo-muted'
-            }`}
-          >
-            {kept ?? PLACEHOLDER}
+            <div
+              data-testid="fail-input"
+              aria-hidden="true"
+              className={`pointer-events-none mt-auto rounded-pill border border-demo-border px-snug py-tight text-base ${
+                kept ? 'text-demo-text' : 'text-demo-muted'
+              }`}
+            >
+              {kept ?? PLACEHOLDER}
+            </div>
           </div>
-        </div>
-      </ProductWindow>
+        </ProductWindow>
+      </div>
     </div>
   );
 }
