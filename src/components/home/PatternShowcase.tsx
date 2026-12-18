@@ -2,18 +2,20 @@
 
 /**
  * Homepage pattern showcase (2026-12-03): replaces the laptop + phone audit
- * mockup under the hero. An example airline chat builds up one reply at a
- * time; each reply is one pattern, outlined while the left side names it.
+ * mockup under the hero. An example airline chat, shown whole; the outline
+ * moves from reply to reply while the left side names each pattern. Its
+ * intro state doubles as the "What is an AI UX audit?" explainer.
  *
  * The chat is a made-up product, so it uses its own teal (`demo-*` tokens)
  * rather than aiux navy. The only aiux mark inside it is the outline.
  *
- * Every row is always rendered and hidden with opacity, so the panel never
- * changes height as the chat builds. Plain CSS transitions only: this sits
+ * Plain CSS transitions only: this sits
  * on the homepage, so no animation library (see performance.md).
  */
 
+import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { PATTERN_COUNT } from '@/data/pattern-count';
 
 type Pattern = { name: string; title: string; body: string; icon: ReactNode };
 
@@ -55,7 +57,7 @@ const PATTERNS: Pattern[] = [
   },
   {
     name: 'Selective Memory',
-    title: 'Remembers what helps, and lets you say no',
+    title: 'Remembers, but lets you say no',
     body: 'It offers the saved card, with a way to make it forget.',
     icon: (
       <>
@@ -100,29 +102,18 @@ const PATTERNS: Pattern[] = [
 ];
 
 const LAST = PATTERNS.length - 1;
+
+// The audit explainer lives here since 2026-12-18 (it was its own homepage
+// section telling the same airline story). The phrase "AI UX audit" matters:
+// the homepage ranks for audit searches.
+const INTRO_TITLE = 'What is an AI UX audit?';
+const INTRO_BODY = `We check your AI screen against ${PATTERN_COUNT} patterns and show which are missing. Here are six of them, in an airline chat.`;
 const HOLD_MS = 3200; // each reply stays highlighted this long
-const TYPING_MS = 1000; // typing dots before each reply
-const ASK_MS = 1400; // the question on its own before the first reply
 
-// active: -2 empty chat, -1 question sent, 0..5 the reply for that pattern.
-type Step = { active: number; typing: boolean };
-
-function TypingDots() {
-  return (
-    <span
-      className="absolute left-0 top-0 flex gap-1 rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-3"
-      aria-hidden
-    >
-      {[0, 150, 300].map((d) => (
-        <span
-          key={d}
-          className="h-1.5 w-1.5 rounded-full bg-demo-muted animate-pulse motion-reduce:animate-none"
-          style={{ animationDelay: `${d}ms` }}
-        />
-      ))}
-    </span>
-  );
-}
+// The whole chat shows from the start (2026-12-18): most visitors scroll past
+// before a build-up finishes, so only the highlight moves.
+// active: 0..5, the reply for that pattern; one is always selected.
+type Step = { active: number };
 
 // A Figma-style selection: thin outline, square corner handles and a name
 // tag, so the highlight reads as a designer selecting a layer.
@@ -147,15 +138,16 @@ function Selection({ on, name }: { on: boolean; name: string }) {
 }
 
 export function PatternShowcase() {
-  const [step, setStep] = useState<Step>({ active: -2, typing: false });
+  const [step, setStep] = useState<Step>({ active: 0 });
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
+  // Hover or keyboard focus inside the panel holds the cycle (WCAG 2.2.2).
+  const [held, setHeld] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   // People who turn motion off get the whole chat at once, standing still.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setStep({ active: LAST, typing: false });
       setPaused(true);
     }
   }, []);
@@ -171,55 +163,59 @@ export function PatternShowcase() {
   }, []);
 
   useEffect(() => {
-    if (paused || !visible) return;
-    const { active, typing } = step;
-    let ms: number;
-    let next: Step;
-    if (active === -2) [ms, next] = [600, { active: -1, typing: false }];
-    else if (typing) [ms, next] = [TYPING_MS, { active: active + 1, typing: false }];
-    else if (active >= LAST) [ms, next] = [HOLD_MS, { active: -2, typing: false }];
-    else [ms, next] = [active === -1 ? ASK_MS : HOLD_MS, { active, typing: true }];
+    if (paused || held || !visible) return;
+    const { active } = step;
+    // Always one pattern open, so the list never changes height.
+    const next: Step = { active: active >= LAST ? 0 : active + 1 };
+    const ms = HOLD_MS;
     const t = window.setTimeout(() => setStep(next), ms);
     return () => window.clearTimeout(t);
-  }, [step, paused, visible]);
+  }, [step, paused, held, visible]);
 
-  const { active: a, typing } = step;
+  const { active: a } = step;
   const current = a >= 0 ? PATTERNS[a] : null;
 
   // Choosing a pattern stops the cycle, so it stays on what the reader picked.
   const pick = (i: number) => {
     setPaused(true);
-    setStep({ active: i, typing: false });
+    setStep({ active: i });
   };
 
-  const row = (i: number, extra = '') =>
-    `relative -mx-2 -my-1.5 px-2 py-1.5 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
-      i <= a ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-    } ${extra}`;
+  const row = () => 'relative -mx-2 -my-1.5 px-2 py-1.5';
+
+  // Secondary to the hero's "Get your skills" (2026-12-18). Left column on
+  // desktop; under the chat on phones.
+  const auditCta = (
+    <div className="flex flex-col items-start gap-tight">
+      <Link
+        href="/audit"
+        className="inline-flex items-center justify-center gap-tight rounded-pill border border-border-primary bg-surface-primary px-roomy py-snug text-base font-semibold text-text-primary transition-colors duration-200 ease-out hover:border-text-primary motion-reduce:transition-none"
+      >
+        Audit a screenshot
+      </Link>
+      <p className="type-caption text-text-secondary">Free, no signup, and screenshots are never stored.</p>
+    </div>
+  );
 
   return (
     <div
       ref={rootRef}
-      className="rounded-modal border border-border-primary bg-surface-primary shadow-card p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
+      }}
+      className="rounded-modal border border-border-primary bg-surface-primary shadow-card p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start lg:items-center text-left"
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
-      <div className="flex flex-col gap-loose text-text-primary">
-        {/* Phones and small tablets get the chat only: one fixed title, no
-            pattern list or outlines (those need the side-by-side layout). */}
-        <div className="flex flex-col lg:hidden">
-          <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
-          <div className="text-2xl font-bold leading-tight tracking-tight">A traveller asks to change a flight</div>
-        </div>
-        <div className="hidden h-[11rem] flex-col overflow-hidden lg:flex" aria-live="polite">
-          <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
-          <div className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
-            {current ? current.title : 'A traveller asks to change a flight'}
-          </div>
-          <div className="text-base leading-normal text-text-secondary">
-            {current
-              ? current.body
-              : 'Watch the airline chat answer. Each part of the reply uses one pattern.'}
-          </div>
+      <div className="min-w-0 flex flex-col gap-loose lg:gap-10 text-text-primary">
+        {/* Four parts only (2026-12-18): the question, one sentence, the
+            list (the highlighted pattern opens to its one-line description)
+            and the audit link. An h2, as the old audit section's was. */}
+        <div className="flex flex-col">
+          <h2 className="mb-default text-2xl sm:text-3xl font-bold tracking-tight leading-tight">{INTRO_TITLE}</h2>
+          <p className="text-base leading-normal text-text-secondary">{INTRO_BODY}</p>
         </div>
         <ul
           aria-label="Patterns in this chat"
@@ -231,7 +227,7 @@ export function PatternShowcase() {
                 type="button"
                 aria-pressed={i === a}
                 onClick={() => pick(i)}
-                className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-3 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
+                className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-4 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
                   i === a
                     ? 'text-text-primary font-bold lg:border-text-primary'
                     : 'text-text-secondary hover:text-text-primary lg:border-transparent'
@@ -253,14 +249,28 @@ export function PatternShowcase() {
                 </svg>
                 {p.name}
               </button>
+              {/* The one-liner opens under its own name. Fixed open height
+                  (one line) so the list keeps its height whichever is open.
+                  No aria-live: the pressed button already says which. */}
+              <p
+                className={`-mt-1.5 overflow-hidden pl-[3.25rem] pr-4 text-base leading-normal text-text-secondary transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                  i === a ? 'h-9 opacity-100' : 'h-0 opacity-0'
+                }`}
+              >
+                {p.title}
+              </p>
             </li>
           ))}
         </ul>
+        <div className="hidden lg:block">{auditCta}</div>
       </div>
 
-      {/* Right: the example chat as a frame on a design canvas. */}
-      <div className="rounded-card bg-background-tertiary bg-dot-pattern p-default sm:p-loose">
-      <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose flex flex-col gap-default text-base">
+      {/* Right: the example chat as a frame on a design canvas. A picture of
+          a chat: nothing in it is clickable (no dead clicks), and the
+          pattern list on the left is what readers use. */}
+      {/* min-w-0: never wider than the screen, whatever the chat holds. */}
+      <div className="pointer-events-none select-none min-w-0 rounded-card bg-background-tertiary bg-dot-pattern p-tight sm:p-loose">
+      <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose lg:px-roomy lg:py-10 flex flex-col gap-default lg:gap-roomy text-base">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
             <span
@@ -275,9 +285,7 @@ export function PatternShowcase() {
         </div>
 
         <div
-          className={`self-end max-w-[80%] flex flex-col items-end gap-1 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
-            a >= -1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-          }`}
+          className="self-end max-w-[80%] flex flex-col items-end gap-1"
         >
           <p className="rounded-2xl rounded-br-md bg-demo-brand text-demo-on-brand px-4 py-2 leading-normal">
             Can I move my Lisbon flight to Friday?
@@ -286,8 +294,7 @@ export function PatternShowcase() {
         </div>
 
         <div className="relative">
-          {typing && a + 1 === 0 && <TypingDots />}
-          <div className={row(0)}>
+          <div className={row()}>
             <Selection on={a === 0} name={PATTERNS[0].name} />
             <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2 leading-normal">
               Yes. Your fare allows one change for €40.{' '}
@@ -297,8 +304,7 @@ export function PatternShowcase() {
         </div>
 
         <div className="relative">
-          {typing && a + 1 === 1 && <TypingDots />}
-          <div className={row(1)}>
+          <div className={row()}>
             <Selection on={a === 1} name={PATTERNS[1].name} />
             <p className="rounded-2xl rounded-bl-md bg-demo-bubble px-4 py-2 leading-normal">
               Friday 14:10 has 4 seats left.{' '}
@@ -310,12 +316,13 @@ export function PatternShowcase() {
         </div>
 
         <div className="relative">
-          {typing && a + 1 === 2 && <TypingDots />}
-          <div className={row(2)}>
+          <div className={row()}>
             <Selection on={a === 2} name={PATTERNS[2].name} />
             <p className="mb-1.5 leading-normal">Here&apos;s the change before I book it:</p>
-            <dl className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)] gap-snug rounded-card border border-demo-border px-4 py-2 text-base">
-              <div>
+            {/* Phones: the flight gets its own row, seat and price share the
+                next, so "Fri 14:10" never runs into the seat. */}
+            <dl className="grid grid-cols-2 gap-snug rounded-card border border-demo-border px-4 py-2 text-base sm:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="col-span-2 sm:col-span-1">
                 <dt className="text-sm text-demo-muted">Flight</dt>
                 <dd className="whitespace-nowrap">
                   Wed 09:30 → <strong className="text-demo-brand-strong">Fri 14:10</strong>
@@ -334,10 +341,9 @@ export function PatternShowcase() {
         </div>
 
         <div className="relative">
-          {typing && a + 1 === 3 && <TypingDots />}
-          <div className={row(3)}>
+          <div className={row()}>
             <Selection on={a === 3} name={PATTERNS[3].name} />
-            <div className="flex items-center justify-between gap-snug rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-base">
+            <div className="flex flex-col items-start gap-1 rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-base sm:flex-row sm:items-center sm:justify-between sm:gap-snug">
               <span>Pay with your saved card ···· 4242</span>
               <span className="whitespace-nowrap text-sm text-demo-brand underline underline-offset-4">
                 Don&apos;t remember it
@@ -347,12 +353,12 @@ export function PatternShowcase() {
         </div>
 
         <div className="relative">
-          {typing && a + 1 === 4 && <TypingDots />}
-          <div className={row(4)}>
+          <div className={row()}>
             <Selection on={a === 4} name={PATTERNS[4].name} />
-            <div className="flex items-center justify-between gap-snug">
+            {/* Phones: the note on top, both buttons on their own row. */}
+            <div className="flex flex-col items-start gap-snug sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-demo-muted">Saved to your trip history. Undo free for 24 hours.</p>
-              <div className="flex flex-shrink-0 gap-tight text-base font-semibold">
+              <div className="flex flex-wrap gap-tight text-base font-semibold sm:flex-shrink-0 sm:flex-nowrap">
               <span className="rounded-pill border border-demo-brand-border px-4 py-1.5 text-demo-brand-strong">
                 Keep Wednesday
               </span>
@@ -363,16 +369,13 @@ export function PatternShowcase() {
         </div>
 
         <div
-          className={`border-t border-demo-border -my-1 transition-opacity duration-500 ${
-            a >= LAST ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="border-t border-demo-border -my-1"
         />
 
         <div className="relative">
-          {typing && a + 1 === 5 && <TypingDots />}
-          <div className={row(5)}>
+          <div className={row()}>
             <Selection on={a === 5} name={PATTERNS[5].name} />
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
               <span className="text-demo-muted">Something else?</span>
               <span className="font-semibold text-demo-brand underline underline-offset-4">Talk to a person</span>
             </div>
@@ -380,6 +383,8 @@ export function PatternShowcase() {
         </div>
       </div>
       </div>
+      {/* Phones: after the chat, once people have seen what it checks. */}
+      <div className="lg:hidden">{auditCta}</div>
     </div>
   );
 }

@@ -337,9 +337,11 @@ export function HomeHero({
         <div className="hero-fold-cta flex w-full max-w-xl flex-col items-center">
           {cta}
         </div>
-      </div>
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        {logos}
+        {/* Logos sit right under the button as proof for it (2026-12-18),
+            not as a separate band above the demo. */}
+        <div className="hero-fold-logos w-full max-w-3xl">
+          {logos}
+        </div>
       </div>
     </div>
   );

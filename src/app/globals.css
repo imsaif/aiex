@@ -1375,7 +1375,7 @@ nav[aria-label='On this page']::-webkit-scrollbar,
  */
 .hero-fold {
   --hero-nav: 61px; /* sticky Navbar height */
-  --hero-peek: clamp(6rem, 16svh, 9rem); /* how much of the demo card shows */
+  --hero-peek: clamp(10rem, 26svh, 16rem); /* how much of the demo card shows; raised 2026-12-18 when the logos moved under the button */
   --hero-gap: clamp(1rem, 3svh, 2.5rem); /* logo strip to demo card */
 }
 .hero-fold-body {
@@ -1388,6 +1388,7 @@ nav[aria-label='On this page']::-webkit-scrollbar,
 .hero-fold-eyebrow { margin-bottom: clamp(0.75rem, 2.5svh, 1.5rem); }
 .hero-fold-sub { margin-top: clamp(0.75rem, 3svh, 2.5rem); }
 .hero-fold-cta { margin-top: clamp(1rem, 4svh, 3rem); }
+.hero-fold-logos { margin-top: clamp(1.5rem, 5svh, 3.5rem); }
 .hero-fold-showcase { margin-top: var(--hero-gap); }
 /* The headline also gives way on short laptop windows (two lines at 10svh). */
 @media (min-width: 1024px) {
