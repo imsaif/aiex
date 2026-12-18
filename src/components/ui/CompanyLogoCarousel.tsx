@@ -20,7 +20,7 @@ interface CompanyLogoCarouselProps {
    * Size variant for logos
    * @default 'md'
    */
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'compact' | 'sm' | 'md' | 'lg';
 
   /**
    * Gap between logos
@@ -71,6 +71,7 @@ export default function CompanyLogoCarousel({
   // Size configurations
   const sizeClasses = {
     xs: 'h-5',
+    compact: 'h-6',
     sm: 'h-8',
     md: 'h-12',
     lg: 'h-16',
@@ -79,6 +80,7 @@ export default function CompanyLogoCarousel({
   // Explicit pixel sizes for width/height attributes (prevents unstyled blowup)
   const sizeMap = {
     xs: 20,
+    compact: 24,
     sm: 32,
     md: 48,
     lg: 64,
@@ -88,7 +90,7 @@ export default function CompanyLogoCarousel({
   let containerGap = 'gap-12';
 
   if (gap === 'default') {
-    if (size === 'xs') containerGap = 'gap-6';
+    if (size === 'xs' || size === 'compact') containerGap = 'gap-6';
     else if (size === 'sm') containerGap = 'gap-8';
     else if (size === 'lg') containerGap = 'gap-16';
     else containerGap = 'gap-12';
@@ -105,6 +107,7 @@ export default function CompanyLogoCarousel({
   // Fixed container heights to prevent CLS
   const containerHeightClasses = {
     xs: 'h-5',
+    compact: showLabel ? 'h-12' : 'h-6',
     sm: showLabel ? 'h-14' : 'h-10',
     md: showLabel ? 'h-18' : 'h-12',
     lg: showLabel ? 'h-22' : 'h-16',

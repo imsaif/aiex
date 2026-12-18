@@ -740,16 +740,17 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             toolMark={<CyclingToolMark />}
             logos={
               <>
-                <p className="text-sm font-bold text-text-secondary tracking-tight mb-4 text-center">
+                <p className="text-sm font-medium text-text-secondary mb-snug text-center">
                   Patterns observed in products from
                 </p>
-                <div className="overflow-hidden">
+                {/* Kept quiet (2026-12-18): smaller, slower and slightly faded, so the
+                    strip stays background next to the moving chat below. */}
+                <div className="overflow-hidden opacity-75">
                   <CompanyLogoCarousel
                     companies={companyLogos}
-                    size="sm"
-                    duration={80}
-                    gap="lg"
-                    className="py-2"
+                    size="compact"
+                    duration={100}
+                    gap="md"
                   />
                 </div>
               </>

@@ -109,7 +109,8 @@ const LAST = PATTERNS.length - 1;
 const INTRO_TITLE = 'What is an AI UX audit?';
 const INTRO_BODY = `We check your AI screen against ${PATTERN_COUNT} patterns and show which ones are missing. Here are six of them, working in an airline chat.`;
 const HOLD_MS = 3200; // each reply stays highlighted this long
-const INTRO_MS = 4500; // the audit explainer, nothing highlighted, between rounds
+const FIRST_MS = 1200; // first highlight comes quickly, so the panel reads as alive
+const INTRO_MS = 3500; // the audit explainer, nothing highlighted, between rounds
 
 // The whole chat shows from the start (2026-12-18): most visitors scroll past
 // before a build-up finishes, so only the highlight moves.
@@ -141,6 +142,7 @@ function Selection({ on, name }: { on: boolean; name: string }) {
 export function PatternShowcase() {
   const [step, setStep] = useState<Step>({ active: -1 });
   const [paused, setPaused] = useState(false);
+  const firstRound = useRef(true);
   const [visible, setVisible] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -164,7 +166,8 @@ export function PatternShowcase() {
   useEffect(() => {
     if (paused || !visible) return;
     const { active } = step;
-    const ms = active === -1 ? INTRO_MS : HOLD_MS;
+    const ms = active === -1 ? (firstRound.current ? FIRST_MS : INTRO_MS) : HOLD_MS;
+    if (active === 0) firstRound.current = false;
     const next: Step = { active: active >= LAST ? -1 : active + 1 };
     const t = window.setTimeout(() => setStep(next), ms);
     return () => window.clearTimeout(t);
@@ -187,19 +190,22 @@ export function PatternShowcase() {
       className="rounded-modal border border-border-primary bg-surface-primary shadow-card p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
-      <div className="flex flex-col gap-loose text-text-primary">
+      <div className="min-w-0 flex flex-col gap-loose text-text-primary">
         {/* Phones and small tablets get the chat only: one fixed title, no
             pattern list or outlines (those need the side-by-side layout). */}
         <div className="flex flex-col lg:hidden">
           <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
-          <div className="mb-snug text-2xl font-bold leading-tight tracking-tight">{INTRO_TITLE}</div>
+          <h2 className="mb-snug text-2xl font-bold leading-tight tracking-tight">{INTRO_TITLE}</h2>
           <div className="text-base leading-normal text-text-secondary">{INTRO_BODY}</div>
         </div>
         <div className="hidden h-[12rem] flex-col overflow-hidden lg:flex" aria-live="polite">
           <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
-          <div className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+          {/* A heading, as the old audit section's was: the homepage ranks
+              for audit searches. Server-rendered on the intro, so crawlers
+              read "What is an AI UX audit?". */}
+          <h2 className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
             {current ? current.title : INTRO_TITLE}
-          </div>
+          </h2>
           <div className="text-base leading-normal text-text-secondary">
             {current ? current.body : INTRO_BODY}
           </div>
@@ -265,7 +271,8 @@ export function PatternShowcase() {
       </div>
 
       {/* Right: the example chat as a frame on a design canvas. */}
-      <div className="rounded-card bg-background-tertiary bg-dot-pattern p-default sm:p-loose">
+      {/* min-w-0: never wider than the screen, whatever the chat holds. */}
+      <div className="min-w-0 rounded-card bg-background-tertiary bg-dot-pattern p-tight sm:p-loose">
       <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose flex flex-col gap-default text-base">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
@@ -315,8 +322,10 @@ export function PatternShowcase() {
           <div className={row()}>
             <Selection on={a === 2} name={PATTERNS[2].name} />
             <p className="mb-1.5 leading-normal">Here&apos;s the change before I book it:</p>
-            <dl className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)] gap-snug rounded-card border border-demo-border px-4 py-2 text-base">
-              <div>
+            {/* Phones: the flight gets its own row, seat and price share the
+                next, so "Fri 14:10" never runs into the seat. */}
+            <dl className="grid grid-cols-2 gap-snug rounded-card border border-demo-border px-4 py-2 text-base sm:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="col-span-2 sm:col-span-1">
                 <dt className="text-sm text-demo-muted">Flight</dt>
                 <dd className="whitespace-nowrap">
                   Wed 09:30 → <strong className="text-demo-brand-strong">Fri 14:10</strong>
@@ -349,9 +358,10 @@ export function PatternShowcase() {
         <div className="relative">
           <div className={row()}>
             <Selection on={a === 4} name={PATTERNS[4].name} />
-            <div className="flex items-center justify-between gap-snug">
+            {/* Phones: the note on top, both buttons on their own row. */}
+            <div className="flex flex-col items-start gap-snug sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-demo-muted">Saved to your trip history. Undo free for 24 hours.</p>
-              <div className="flex flex-shrink-0 gap-tight text-base font-semibold">
+              <div className="flex flex-wrap gap-tight text-base font-semibold sm:flex-shrink-0 sm:flex-nowrap">
               <span className="rounded-pill border border-demo-brand-border px-4 py-1.5 text-demo-brand-strong">
                 Keep Wednesday
               </span>
