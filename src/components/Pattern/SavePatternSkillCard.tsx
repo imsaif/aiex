@@ -29,7 +29,7 @@ export default function SavePatternSkillCard({ patternTitle, patternSlug, skillM
   return (
     <div className="bg-surface-primary border-2 border-accent-primary/30 rounded-2xl overflow-hidden shadow-sm">
       <div className="p-6">
-        <div className="text-xs font-semibold text-accent-primary mb-3">
+        <div className="text-sm font-semibold text-accent-primary mb-3">
           Save as a Claude skill
         </div>
         <h3 className="text-xl font-bold text-text-primary mb-3 leading-tight">

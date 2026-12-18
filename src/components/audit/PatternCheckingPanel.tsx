@@ -185,7 +185,7 @@ export function PatternCheckingPanel({ patternStatuses, checkingPatternIndex, is
               <div className="space-y-5">
                 {patternsByCategory.map((category, categoryIndex) => (
                   <div key={categoryIndex}>
-                    <h3 className="text-[11px] font-bold text-text-secondary mb-2.5 px-1">
+                    <h3 className="text-sm font-bold text-text-secondary mb-2.5 px-1">
                       {category.category}
                     </h3>
                     <div className="space-y-0.5">

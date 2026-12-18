@@ -198,7 +198,7 @@ export default async function GuidesPage() {
                   Each one opens onto the courses, patterns and checklists
                   that answer it.
                 </p>
-                <p className="type-eyebrow text-text-secondary mb-10">
+                <p className="type-body text-text-secondary mb-10">
                   {guides.length} courses,{' '}
                   {guides.reduce((sum, g) => sum + (g.lessons?.length || 0), 0)}{' '}
                   lessons and {PATTERN_COUNT} patterns. All free, no account needed.

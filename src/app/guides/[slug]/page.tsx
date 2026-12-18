@@ -424,7 +424,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 <section className="mt-16" aria-labelledby="related-patterns-heading">
                   <h2
                     id="related-patterns-heading"
-                    className="text-xs font-semibold text-text-secondary mb-4"
+                    className="text-sm font-semibold text-text-secondary mb-4"
                   >
                     The patterns behind this course
                   </h2>

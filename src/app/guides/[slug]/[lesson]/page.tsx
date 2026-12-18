@@ -319,7 +319,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 />
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   {lesson.module && (
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-primary/10 text-accent-primary text-xs font-semibold">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-primary/10 text-accent-primary text-sm font-semibold">
                       {MODULE_TITLES[lesson.module] || lesson.module}
                     </span>
                   )}
@@ -498,7 +498,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 <section className="mb-12" aria-labelledby="related-patterns-heading">
                   <h2
                     id="related-patterns-heading"
-                    className="text-xs font-semibold text-text-secondary mb-4"
+                    className="text-sm font-semibold text-text-secondary mb-4"
                   >
                     The patterns behind this lesson
                   </h2>

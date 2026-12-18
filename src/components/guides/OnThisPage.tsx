@@ -79,7 +79,7 @@ export default function OnThisPage({ headings }: OnThisPageProps) {
 
   return (
     <nav aria-label="On this page" className="text-sm">
-      <p className="text-xs font-semibold text-text-secondary mb-3">
+      <p className="text-sm font-semibold text-text-secondary mb-3">
         On this page
       </p>
       <ul className="space-y-2">

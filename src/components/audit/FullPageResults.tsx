@@ -738,7 +738,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             toolMark={<CyclingToolMark />}
             logos={
               <>
-                <p className="text-[9px] font-bold text-text-secondary tracking-tight mb-4 text-center">
+                <p className="text-sm font-bold text-text-secondary tracking-tight mb-4 text-center">
                   Patterns observed in products from
                 </p>
                 <div className="overflow-hidden">

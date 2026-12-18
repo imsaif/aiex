@@ -229,7 +229,7 @@ export function SuggestedPromptsPreview() {
 
           {/* Contextual prompts — the point of this demo */}
           <div className="border-t border-gray-100 dark:border-gray-800 pt-3">
-            <p className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-2">
+            <p className="text-sm font-semibold text-gray-400 dark:text-gray-500 mb-2">
               Suggested follow-ups
             </p>
             <div className="flex flex-wrap gap-2">

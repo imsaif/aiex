@@ -213,7 +213,7 @@ export default async function PollPage({ params, searchParams }: PollPageProps) 
                   >
                     {row.label}
                     {row.id === chosen && (
-                      <span className="ml-2 text-xs text-accent-primary">
+                      <span className="ml-2 text-sm text-accent-primary">
                         your answer
                       </span>
                     )}
@@ -245,7 +245,7 @@ export default async function PollPage({ params, searchParams }: PollPageProps) 
           {/* A vote is the most engaged moment in the whole issue. Spending it on
               a dead-end "thanks!" wastes the one click we know we have. */}
           <div className="rounded-2xl border border-border-primary p-8 text-center">
-            <p className="text-xs font-bold text-text-tertiary mb-3">
+            <p className="text-sm font-bold text-text-tertiary mb-3">
               While you are here
             </p>
             <h2 className="text-2xl font-bold mb-3">Turn your design into Claude skills</h2>

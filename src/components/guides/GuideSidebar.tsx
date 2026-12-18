@@ -62,7 +62,7 @@ export default function GuideSidebar({
         const moduleTitle = getModuleTitle(moduleKey);
         return (
           <div key={moduleKey}>
-            <p className="text-xs font-semibold text-text-secondary mb-2">
+            <p className="text-sm font-semibold text-text-secondary mb-2">
               {moduleTitle}
             </p>
             <ul className="space-y-1 border-l border-border-primary">

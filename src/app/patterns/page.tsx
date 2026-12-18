@@ -179,7 +179,7 @@ export default function PatternsIndexPage() {
                   bolted under the title; as the last clause of the metadata
                   it states the fact once, in the place someone already looks
                   to find out what the library is, and links on. */}
-              <p className="type-eyebrow text-text-secondary">
+              <p className="type-body text-text-secondary">
                 {patterns.length} patterns in {categories.length} categories, all free, and{' '}
                 <Link prefetch={false}
                   href="/skills"

@@ -140,7 +140,7 @@ export default async function CourseStudyPage({ params }: StudyPageProps) {
 
               <header className="mb-10">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-primary/10 text-accent-primary text-xs font-semibold">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-primary/10 text-accent-primary text-sm font-semibold">
                     Case study
                   </span>
                   <span className="text-xs text-text-secondary">By Imran Mohammed</span>

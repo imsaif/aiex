@@ -37,7 +37,7 @@ export function IssueCard({ patternId, patternName, status, improvementPrompt, p
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className={`text-sm font-semibold ${statusColor}`}>{statusLabel}</span>
-            <span className="px-2 py-0.5 text-xs font-semibold bg-background-primary rounded text-text-tertiary">
+            <span className="px-2 py-0.5 text-sm font-semibold bg-background-primary rounded text-text-tertiary">
               {priority} priority
             </span>
           </div>
@@ -47,7 +47,7 @@ export function IssueCard({ patternId, patternName, status, improvementPrompt, p
 
       {/* Improvement Prompt */}
       <div className="mb-4 p-4 bg-background-primary rounded-xl border border-border-primary">
-        <div className="text-xs text-text-tertiary mb-2 font-semibold">AI Prompt to Fix</div>
+        <div className="text-sm text-text-tertiary mb-2 font-semibold">AI Prompt to Fix</div>
         <p className="text-sm text-text-secondary leading-relaxed">{improvementPrompt}</p>
       </div>
 
