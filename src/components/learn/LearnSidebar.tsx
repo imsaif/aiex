@@ -202,7 +202,7 @@ function RailLink({
   // Flex rather than block so the icon and label share a baseline row and a
   // wrapping label indents under itself instead of under the mark.
   const base =
-    'flex items-center gap-2.5 rounded-card px-3 py-2 type-caption leading-relaxed transition-colors';
+    'flex items-center gap-2 rounded-card px-3 py-2 type-caption leading-relaxed transition-colors';
   const state = current
     ? 'bg-background-primary font-semibold text-text-primary shadow-card'
     : 'text-text-secondary hover:bg-surface-secondary hover:text-text-primary';
@@ -372,7 +372,7 @@ export default async function LearnSidebar({
         {/* Mono eyebrow, the same voice as the course numbers on /guides, so a
             group name reads as a label and not as one more course. */}
         <p className="px-3 pb-tight type-eyebrow text-text-secondary">{group.label}</p>
-        <ul className="space-y-1.5">
+        <ul className="space-y-1">
           {group.courses.map((guide) => {
             const isCurrent = guide.slug === currentGuideSlug;
 

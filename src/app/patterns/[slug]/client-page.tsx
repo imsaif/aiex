@@ -421,7 +421,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
 
         {/* Newsletter Signup */}
         <section>
-          <div className="bg-surface-primary border border-border-primary rounded-2xl p-8 md:p-12 shadow-card">
+          <div className="bg-surface-primary border border-border-primary rounded-2xl p-6 md:p-8 shadow-card">
             <InlineNewsletterSignup
               variant="pattern-detail"
               source="patterns"

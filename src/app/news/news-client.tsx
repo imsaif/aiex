@@ -241,8 +241,8 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
         }
       />
 
-      {/* max-w-7xl to match the hero container above. Was 5xl, which left a lot of
-          dead margin on wide screens and forced the product chips onto 2-3 rows. */}
+      {/* No container of its own: the console shell sets the width and margin,
+          so the list starts at the same edge as every other console page. */}
       <div className="py-8 md:py-16">
         {/* Filter Bar. Contained in a bordered panel so the controls read as one
             object distinct from the list beneath them — on an all-white page the

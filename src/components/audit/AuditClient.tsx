@@ -470,7 +470,7 @@ export default function AuditClient({
       )}
 
       {isResultsView && (
-        <section className={inConsole ? 'pt-loose' : 'bg-background-primary'}>
+        <section className={inConsole ? 'pt-10' : 'bg-background-primary'}>
           {/* The homepage hero is plain white (2026-12-08); the dotted ground
               starts below the fold in HomeSections. */}
           {inConsole && (

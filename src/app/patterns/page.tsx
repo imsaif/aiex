@@ -170,7 +170,7 @@ export default function PatternsIndexPage() {
               >
                 {patterns.length} AI UX Design Patterns &amp; Skills
               </h1>
-              <p className="type-h3 mb-9 max-w-2xl font-normal leading-relaxed text-text-secondary">
+              <p className="type-h3 mb-8 max-w-2xl font-normal leading-relaxed text-text-secondary">
                 How the world&apos;s best AI products design their experiences.
               </p>
 
@@ -206,7 +206,7 @@ export default function PatternsIndexPage() {
               band the type hierarchy of a section. The newspaper mark — the
               same one the nav uses for News — carries what the heading was
               doing, in the space of a character. */}
-          <p className="flex items-center gap-2.5 type-caption text-text-secondary">
+          <p className="flex items-center gap-2 type-caption text-text-secondary">
             <NewspaperIcon
               aria-hidden="true"
               className="h-4 w-4 shrink-0 text-text-secondary"
@@ -245,7 +245,7 @@ export default function PatternsIndexPage() {
         </section>
 
         {/* SEO — keyword-rich server-rendered text for Googlebot */}
-        <div className="py-12 md:py-16">
+        <div className="py-16 md:py-20">
           <p className="text-base md:text-lg text-text-secondary text-center leading-relaxed">
             The AI UX design pattern library for product designers and teams building AI-powered experiences. Each pattern is documented from 3+ real implementations across products like ChatGPT, Claude, GitHub Copilot, Midjourney, Google, and Notion, with examples, code demos, and research-backed guidance you can apply today.
           </p>

@@ -171,12 +171,14 @@ function EmptyAuditState({
   productType,
   generalObservations,
   onTryAgain,
+  inConsole,
 }: {
   surfaceDescription?: string;
   screenshotUrl?: string;
   productType?: string;
   generalObservations?: string[];
   onTryAgain: () => void;
+  inConsole?: boolean;
 }) {
   const [intent, setIntent] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -257,7 +259,7 @@ function EmptyAuditState({
 
   return (
     <div className="pb-12 sm:pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 space-y-6">
+      <div className={`${inConsole ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 '}pt-6 sm:pt-10 space-y-6`}>
         {/* Card 1: Empty-state diagnostic — internal 2-col on lg+ */}
         <div className="bg-background-primary border border-border-primary rounded-2xl p-5 sm:p-12 lg:p-14">
           <div className="grid lg:grid-cols-5 gap-6 sm:gap-10 lg:gap-12 items-center lg:min-h-[360px]">
@@ -652,7 +654,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
   if (isAnalyzing && !results) {
     const shimmer = 'animate-pulse bg-background-secondary rounded';
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div className={`${inConsole ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 '}py-6 sm:py-8`}>
         {/* Header — real text, in the same geometry as the results header so
             nothing jumps when the findings land. */}
         <div className="lg:flex lg:gap-8 lg:justify-center mb-5 sm:mb-6">
@@ -820,13 +822,14 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
         productType={results?.productContext?.productType}
         generalObservations={(results as ExtendedResults | null)?.generalObservations}
         onTryAgain={onNewAudit}
+        inConsole={inConsole}
       />
     );
   }
 
   return (
     <div>
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 pb-24 lg:pb-32 ${inConsole ? 'pt-0' : 'pt-8 sm:pt-12'}`}>
+      <div className={`pb-24 lg:pb-32 ${inConsole ? 'pt-0' : 'max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12'}`}>
 
         {/* Results header — wrapped in the same two-column geometry (768px slot
             + rail spacer) so the title/description line up with the gap cards.

@@ -327,7 +327,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                     Lesson {lessonIndex + 1} of {allLessons.length}
                   </span>
                 </div>
-                <h1 className="text-4xl md:text-5xl font-semibold mb-5 leading-tight lg:pr-72">
+                <h1 className="text-4xl md:text-5xl font-semibold mb-6 leading-tight lg:pr-72">
                   {lesson.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-2">
@@ -406,7 +406,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 {previous ? (
                   <Link prefetch={false}
                     href={previous.url}
-                    className="group flex items-center gap-4 border-b border-border-primary py-8 pr-8 sm:border-b-0 sm:border-r"
+                    className="group flex items-center gap-4 border-b border-border-primary py-8 pr-6 sm:border-b-0 sm:border-r"
                   >
                     <span
                       aria-hidden="true"

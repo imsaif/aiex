@@ -193,7 +193,7 @@ export default async function GuidesPage() {
           </h1>
 
           <div className="max-w-[950px]">
-                <p className="type-h3 mb-9 font-normal leading-relaxed text-text-secondary">
+                <p className="type-h3 mb-8 font-normal leading-relaxed text-text-secondary">
                   Ask Guidebot, or pick the question that sounds like you.
                   Each one opens onto the courses, patterns and checklists
                   that answer it.
@@ -238,7 +238,7 @@ export default async function GuidesPage() {
             matches /patterns and /skills. */}
         <section className="border-b border-border-primary py-6">
           <div className="flex max-w-[1100px] flex-col gap-snug lg:flex-row lg:items-center lg:justify-between lg:gap-loose">
-          <p className="flex items-center gap-2.5 type-caption text-text-secondary">
+          <p className="flex items-center gap-2 type-caption text-text-secondary">
             <NewspaperIcon
               aria-hidden="true"
               className="h-4 w-4 shrink-0 text-text-secondary"
@@ -269,7 +269,7 @@ export default async function GuidesPage() {
         {/* Supporting prose. Left-aligned on the same 950px measure and the
             same top rule as the map sections above — centred at a different
             width it read as a different page stapled on the end. */}
-        <section className="border-t border-border-primary py-12 md:py-16">
+        <section className="border-t border-border-primary py-16 md:py-20">
           <div className="max-w-[950px]">
             <h2
               id="why-guides"
@@ -303,7 +303,7 @@ export default async function GuidesPage() {
 
         {/* FAQ — the visible counterpart the FAQPage markup requires. Same
             measure and rule as every other section. */}
-        <section className="border-t border-border-primary py-12 md:py-16">
+        <section className="border-t border-border-primary py-16 md:py-20">
           <div className="max-w-[950px]">
             <h2
               id="faq"

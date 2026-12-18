@@ -119,7 +119,7 @@ export default async function CourseStudyPage({ params }: StudyPageProps) {
         <Navbar inConsole />
         <LearnShell sidebar={<LearnSidebar currentGuideSlug={guide.slug} />}>
           <div className="pt-10 pb-16">
-            <div className="pt-2">
+            <div>
               <nav className="mb-6 text-sm text-text-secondary" aria-label="Breadcrumb">
                 <ol className="flex flex-wrap items-center gap-2">
                   <li>

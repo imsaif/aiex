@@ -83,7 +83,7 @@ export function SkillsDirectory({ rows, categories }: SkillsDirectoryProps) {
       {/* Skills Grid */}
       <div>
         {/* Search Bar */}
-        <div className="mb-6 bg-surface-primary dark:bg-surface-elevated rounded-2xl p-5 border border-border-primary shadow-card">
+        <div className="mb-6 bg-surface-primary dark:bg-surface-elevated rounded-2xl p-6 border border-border-primary shadow-card">
           <UnifiedSearchBar
             placeholder="Search any skill you need"
             value={searchQuery}

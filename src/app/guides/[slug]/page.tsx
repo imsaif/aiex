@@ -451,7 +451,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                   catches readers who browsed the full course and didn't click
                   Start. Wrapped in its own bordered card so it reads as a
                   distinct alternative path, not as copy attached to the CTA. */}
-              <div className="mt-24 p-6 md:p-8 rounded-2xl border border-border-primary bg-surface-primary">
+              <div className="mt-16 p-6 md:p-8 rounded-2xl border border-border-primary bg-surface-primary">
                 <InlineNewsletterSignup
                   variant="pattern-detail"
                   source="guides"

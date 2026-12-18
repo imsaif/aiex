@@ -164,7 +164,7 @@ export default function SkillsPage() {
             >
               {rows.length} AI UX Skills for Claude Code
             </h1>
-            <p className="type-h3 mb-7 max-w-4xl font-normal leading-relaxed text-text-secondary">
+            <p className="type-h3 mb-8 max-w-4xl font-normal leading-relaxed text-text-secondary">
               Design judgment your coding agent applies on its own. Install
               once, no prompting.
             </p>
@@ -210,7 +210,7 @@ export default function SkillsPage() {
           it, for the same reason as /patterns: in the header it competes with
           the title for the opening beat. */}
       <section className="flex flex-col gap-snug border-b border-border-primary py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-loose">
-        <p className="flex items-center gap-2.5 type-caption text-text-secondary">
+        <p className="flex items-center gap-2 type-caption text-text-secondary">
           <NewspaperIcon
             aria-hidden="true"
             className="h-4 w-4 shrink-0 text-text-secondary"
@@ -224,7 +224,7 @@ export default function SkillsPage() {
         />
       </section>
 
-      <div className="py-12 md:py-16">
+      <div className="py-16 md:py-20">
         <SkillsDirectory rows={rows} categories={categoryNames} />
       </div>
 
