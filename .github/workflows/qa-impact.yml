@@ -96,6 +96,17 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
 
+          # A newer push makes this run redundant: its own preview starts its
+          # own run. The concurrency group cannot catch this, because Vercel
+          # sets deployment.ref to the commit SHA, so every push gets its own
+          # group. Two overlapping probe runs set off Vercel's CDN-request
+          # anomaly alert on 2026-12-18.
+          head=$(gh pr view "$pr" -R "$repo" --json headRefOid -q .headRefOid)
+          if [ "$head" != "$sha" ]; then
+            echo "PR #$pr has moved on to $head; this run (for $sha) is not needed."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+
           # Docs and session logs cannot break the site; not worth the quota.
           changed=$(gh pr diff "$pr" -R "$repo" --name-only)
           code=$(echo "$changed" | grep -vE '^docs/|\.md$' || true)
