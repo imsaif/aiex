@@ -346,7 +346,7 @@ export function PatternShowcase() {
         <div className="relative">
           <div className={row()}>
             <Selection on={a === 3} name={PATTERNS[3].name} />
-            <div className="flex items-center justify-between gap-snug rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-base">
+            <div className="flex flex-col items-start gap-1 rounded-input border border-demo-brand-border bg-demo-brand-subtle px-3 py-2 text-base sm:flex-row sm:items-center sm:justify-between sm:gap-snug">
               <span>Pay with your saved card ···· 4242</span>
               <span className="whitespace-nowrap text-sm text-demo-brand underline underline-offset-4">
                 Don&apos;t remember it
@@ -378,7 +378,7 @@ export function PatternShowcase() {
         <div className="relative">
           <div className={row()}>
             <Selection on={a === 5} name={PATTERNS[5].name} />
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
               <span className="text-demo-muted">Something else?</span>
               <span className="font-semibold text-demo-brand underline underline-offset-4">Talk to a person</span>
             </div>
