@@ -145,7 +145,7 @@ export default async function CourseStudyPage({ params }: StudyPageProps) {
                   </span>
                   <span className="text-xs text-text-secondary">By Imran Mohammed</span>
                 </div>
-                <h1 className="text-4xl md:text-5xl font-semibold mb-5 leading-tight">{study.title}</h1>
+                <h1 className="text-4xl md:text-5xl font-semibold mb-6 leading-tight">{study.title}</h1>
                 <p className="type-lead text-text-secondary">{study.description}</p>
               </header>
 

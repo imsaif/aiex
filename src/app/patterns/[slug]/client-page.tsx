@@ -293,7 +293,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
           <div className="bg-surface-primary border border-border-primary rounded-lg shadow-sm overflow-hidden">
             <div className="flex flex-col md:flex-row">
               <div className="flex-1 p-6 md:p-8 border-b md:border-b-0 md:border-r border-border-primary">
-                <h3 className="text-xl font-semibold text-text-primary mb-5 pb-2 border-b border-border-secondary">
+                <h3 className="text-xl font-semibold text-text-primary mb-4 pb-2 border-b border-border-secondary">
                   Implementation Guidelines
                 </h3>
                 <div className="space-y-4">
@@ -309,7 +309,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
               </div>
 
               <div className="flex-1 p-6 md:p-8 bg-[#F0F1F5] dark:bg-[#162036] bg-grain">
-                <h3 className="text-xl font-semibold text-text-primary mb-5 pb-2 border-b border-border-secondary">
+                <h3 className="text-xl font-semibold text-text-primary mb-4 pb-2 border-b border-border-secondary">
                   Design Considerations
                 </h3>
                 <div className="space-y-4">

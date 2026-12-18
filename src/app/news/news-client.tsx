@@ -609,7 +609,7 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
                 <p className="text-base text-text-secondary leading-relaxed mb-4">
                   {article.summary}
                 </p>
-                <div className="flex items-center gap-4 mb-5 text-sm text-text-tertiary">
+                <div className="flex items-center gap-4 mb-4 text-sm text-text-tertiary">
                   <span className="inline-flex items-center gap-1">
                     <span className="text-base grayscale">👏</span>
                     {article.claps}
