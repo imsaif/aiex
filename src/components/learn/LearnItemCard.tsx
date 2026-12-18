@@ -95,7 +95,7 @@ export default function LearnItemCard({
           aria-hidden="true"
           className="flex h-8 w-8 shrink-0 self-center items-center justify-center rounded-pill border border-border-primary text-text-secondary transition-colors group-hover:border-accent-primary/40 group-hover:text-accent-primary"
         >
-
+          →
         </span>
       </Link>
     </li>

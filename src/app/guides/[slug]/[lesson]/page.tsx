@@ -444,7 +444,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                       aria-hidden="true"
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent-primary text-text-on-accent"
                     >
-
+                      →
                     </span>
                   </Link>
                 ) : (

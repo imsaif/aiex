@@ -179,7 +179,7 @@ const CATEGORIES = [
 function getArrow(linkType: Resource['linkType']) {
   if (linkType === 'external') return '↗';
   if (linkType === 'download') return '↓';
-  return '';
+  return '→';
 }
 
 function ResourceCard({ resource }: { resource: Resource }) {
