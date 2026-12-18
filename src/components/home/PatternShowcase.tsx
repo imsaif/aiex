@@ -110,7 +110,7 @@ const INTRO_TITLE = 'What is an AI UX audit?';
 const INTRO_BODY = `We check your AI screen against ${PATTERN_COUNT} patterns and show which ones are missing. Here are six of them, working in an airline chat.`;
 const HOLD_MS = 3200; // each reply stays highlighted this long
 const FIRST_MS = 1200; // first highlight comes quickly, so the panel reads as alive
-const INTRO_MS = 3500; // the audit explainer, nothing highlighted, between rounds
+const INTRO_MS = 1500; // a short beat with nothing highlighted between rounds
 
 // The whole chat shows from the start (2026-12-18): most visitors scroll past
 // before a build-up finishes, so only the highlight moves.
@@ -199,26 +199,29 @@ export function PatternShowcase() {
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
       <div className="min-w-0 flex flex-col gap-loose text-text-primary">
-        {/* Phones and small tablets get the chat only: one fixed title, no
-            pattern list or outlines (those need the side-by-side layout). */}
-        <div className="flex flex-col lg:hidden">
-          <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
-          <h2 className="mb-snug text-2xl font-bold leading-tight tracking-tight">{INTRO_TITLE}</h2>
-          <div className="text-base leading-normal text-text-secondary">{INTRO_BODY}</div>
+        {/* The question and answer stay put (2026-12-18, design review):
+            when the title changed with the cycle, the audit question showed
+            for a fraction of each round and the label above it said "skills"
+            while the heading said "audit". An h2, as the old audit section's
+            was, since the homepage ranks a little for audit searches. */}
+        <div className="flex flex-col">
+          <p className="mb-1.5 text-sm font-medium leading-snug text-text-secondary">Example: an airline chat</p>
+          <h2 className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">{INTRO_TITLE}</h2>
+          <p className="text-base leading-normal text-text-secondary">{INTRO_BODY}</p>
         </div>
-        {/* No aria-live: an announcement every few seconds talks over the
-            reader. The pressed button in the list says which pattern is shown. */}
-        <div className="hidden h-[12rem] flex-col overflow-hidden lg:flex">
-          <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
-          {/* A heading, as the old audit section's was: the homepage ranks
-              for audit searches. Server-rendered on the intro, so crawlers
-              read "What is an AI UX audit?". */}
-          <h2 className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
-            {current ? current.title : INTRO_TITLE}
-          </h2>
-          <div className="text-base leading-normal text-text-secondary">
-            {current ? current.body : INTRO_BODY}
-          </div>
+        {/* Desktop: the pattern being shown, smaller, under the answer. Fixed
+            height so the list below never jumps. No aria-live: a read-out
+            every few seconds talks over the reader; the pressed button in the
+            list says which pattern is shown. Phones get no list or outlines. */}
+        <div className="hidden h-[9rem] flex-col overflow-hidden rounded-card border border-border-primary bg-background-secondary px-default py-snug lg:flex">
+          {current ? (
+            <>
+              <p className="mb-1 text-lg font-semibold leading-snug text-text-primary">{current.title}</p>
+              <p className="text-base leading-normal text-text-secondary">{current.body}</p>
+            </>
+          ) : (
+            <p className="m-auto text-base text-text-secondary">Pick a pattern to see it in the chat.</p>
+          )}
         </div>
         <ul
           aria-label="Patterns in this chat"
