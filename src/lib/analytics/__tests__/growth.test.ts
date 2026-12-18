@@ -1,6 +1,6 @@
 import { classifyVisit, decodeVisit, encodeVisit } from '../visit-source';
 import { isSyntheticUserAgent } from '../bots';
-import { buildChannelTable, buildFormTable, buildPostTable, emailClickStats, emailDeviceStats, formLabel, inScannerWindow, pickFocus, withoutPostSendReadings, withoutScannerEventsWhere } from '../growth';
+import { buildChannelTable, buildFormTable, buildSourceWeeks, buildPostTable, emailClickStats, emailDeviceStats, formLabel, inScannerWindow, pickFocus, withoutPostSendReadings, withoutScannerEventsWhere } from '../growth';
 import { deviceFromUserAgent, toEmailEventRow } from '../email-events';
 
 const HOST = 'www.aiuxdesign.guide';
@@ -263,5 +263,26 @@ describe('newsletter readers by device', () => {
       { device: 'phone', label: 'Phone', readers: 2, share: 67 },
       { device: 'desktop', label: 'Desktop', readers: 1, share: 33 },
     ]);
+  });
+});
+
+describe('buildSourceWeeks', () => {
+  const d = (day: number) => new Date(Date.UTC(2026, 11, day));
+  const weeks = [{ start: d(1), end: d(8) }, { start: d(8), end: d(15) }];
+  const pv = (channel: string, vid: string, day: number) => ({ name: 'page_viewed', properties: { channel, vid }, createdAt: d(day) });
+
+  it('counts distinct visitors per week and overall, biggest source first', () => {
+    const rows = buildSourceWeeks([pv('search', 'a', 2), pv('search', 'a', 3), pv('search', 'a', 9), pv('search', 'b', 9), pv('linkedin', 'c', 10)], weeks);
+    expect(rows).toEqual([
+      { key: 'search', label: 'Google and search', weeks: [1, 2], total: 2 },
+      { key: 'linkedin', label: 'LinkedIn', weeks: [0, 1], total: 1 },
+    ]);
+  });
+
+  it('ignores views outside the weeks and folds small sources into one row', () => {
+    const views = [pv('search', 'a', 2), pv('search', 'b', 2), pv('direct', 'c', 2), pv('x', 'd', 9), pv('reddit', 'e', 9), pv('ai', 'f', 20)];
+    const rows = buildSourceWeeks(views, weeks, 2);
+    expect(rows.map((r) => r.key)).toEqual(['search', 'direct', 'rest']);
+    expect(rows[2]).toEqual({ key: 'rest', label: 'Everything else', weeks: [0, 2], total: 2 });
   });
 });

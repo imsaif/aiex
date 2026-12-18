@@ -6,6 +6,8 @@ import {
   AUDIT_DONE_EVENT,
   SKILL_PACK_EVENTS,
   buildChannelTable,
+  buildSourceWeeks,
+  type SourceWeeksRow,
   buildPostTable,
   emailClickStats,
   pickFocus,
@@ -51,6 +53,8 @@ export interface GrowthData {
   auditsFinished: number;
   email: EmailClickStats & { subject: string | null; sentAt: Date | null };
   channels: ChannelRow[];
+  /** Weekly visitors for the biggest sources, last 4 weeks, oldest week first. */
+  sources: SourceWeeksRow[];
   focus: Focus;
   posts: PostRow[];
   trackingSince: Date | null;
@@ -126,6 +130,7 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
 
   const signups = conversions.filter((c) => c.name === SIGNUP_EVENT);
   const channels = buildChannelTable(pageViews, conversions);
+  const sources = buildSourceWeeks(pageViews, weeks.map((w, i) => ({ start: w.start, end: weeks[i + 1]?.start ?? now })));
 
   return {
     since,
@@ -135,6 +140,7 @@ export async function getGrowthData(now = new Date()): Promise<GrowthData> {
     auditsFinished: conversions.filter((c) => c.name === AUDIT_DONE_EVENT).length,
     email,
     channels,
+    sources,
     focus: pickFocus(channels),
     posts: buildPostTable(pageViews, signups).slice(0, 8),
     trackingSince: firstView?.createdAt ?? null,
