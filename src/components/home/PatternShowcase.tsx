@@ -144,6 +144,8 @@ export function PatternShowcase() {
   const [paused, setPaused] = useState(false);
   const firstRound = useRef(true);
   const [visible, setVisible] = useState(false);
+  // Hover or keyboard focus inside the panel holds the cycle (WCAG 2.2.2).
+  const [held, setHeld] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   // People who turn motion off get the whole chat at once, standing still.
@@ -164,14 +166,14 @@ export function PatternShowcase() {
   }, []);
 
   useEffect(() => {
-    if (paused || !visible) return;
+    if (paused || held || !visible) return;
     const { active } = step;
     const ms = active === -1 ? (firstRound.current ? FIRST_MS : INTRO_MS) : HOLD_MS;
     if (active === 0) firstRound.current = false;
     const next: Step = { active: active >= LAST ? -1 : active + 1 };
     const t = window.setTimeout(() => setStep(next), ms);
     return () => window.clearTimeout(t);
-  }, [step, paused, visible]);
+  }, [step, paused, held, visible]);
 
   const { active: a } = step;
   const current = a >= 0 ? PATTERNS[a] : null;
@@ -187,6 +189,12 @@ export function PatternShowcase() {
   return (
     <div
       ref={rootRef}
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
+      }}
       className="rounded-modal border border-border-primary bg-surface-primary shadow-card p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
@@ -198,7 +206,9 @@ export function PatternShowcase() {
           <h2 className="mb-snug text-2xl font-bold leading-tight tracking-tight">{INTRO_TITLE}</h2>
           <div className="text-base leading-normal text-text-secondary">{INTRO_BODY}</div>
         </div>
-        <div className="hidden h-[12rem] flex-col overflow-hidden lg:flex" aria-live="polite">
+        {/* No aria-live: an announcement every few seconds talks over the
+            reader. The pressed button in the list says which pattern is shown. */}
+        <div className="hidden h-[12rem] flex-col overflow-hidden lg:flex">
           <div className="mb-1.5 text-sm font-medium leading-snug text-text-tertiary">An airline chat built with the skills</div>
           {/* A heading, as the old audit section's was: the homepage ranks
               for audit searches. Server-rendered on the intro, so crawlers
@@ -270,9 +280,11 @@ export function PatternShowcase() {
         </div>
       </div>
 
-      {/* Right: the example chat as a frame on a design canvas. */}
+      {/* Right: the example chat as a frame on a design canvas. A picture of
+          a chat: nothing in it is clickable (no dead clicks), and the
+          pattern list on the left is what readers use. */}
       {/* min-w-0: never wider than the screen, whatever the chat holds. */}
-      <div className="min-w-0 rounded-card bg-background-tertiary bg-dot-pattern p-tight sm:p-loose">
+      <div className="pointer-events-none select-none min-w-0 rounded-card bg-background-tertiary bg-dot-pattern p-tight sm:p-loose">
       <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose flex flex-col gap-default text-base">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
