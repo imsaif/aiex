@@ -211,7 +211,7 @@ export default function PatternGrid({ patterns, categories, allProducts, allIndu
                                   hover:shadow-card-hover hover:border-gray-200 transition-all duration-300 h-full
                                   flex flex-col">
                       {/* Title (agentic patterns get a trailing bot icon glued to the last word so it never wraps alone) */}
-                      <h3 className="text-lg font-semibold text-text-primary mb-4 transition-colors">
+                      <h3 className="text-lg font-semibold text-text-primary mb-4 transition-colors group-hover:text-accent-primary">
                         {pattern.tags?.includes('agentic') ? (() => {
                           const words = pattern.title.split(' ');
                           const lastWord = words.pop();
