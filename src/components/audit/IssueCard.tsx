@@ -37,7 +37,7 @@ export function IssueCard({ patternId, patternName, status, improvementPrompt, p
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className={`text-sm font-semibold ${statusColor}`}>{statusLabel}</span>
-            <span className="px-2 py-0.5 text-sm font-semibold bg-background-primary rounded text-text-tertiary">
+            <span className="px-2 py-0.5 text-xs font-semibold bg-background-primary rounded text-text-tertiary">
               {priority} priority
             </span>
           </div>

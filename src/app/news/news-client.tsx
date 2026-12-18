@@ -258,7 +258,7 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
                   is just the row label. Heading kept for document structure but
                   visually hidden — "Show" is a control label, not a section title. */}
               <h2 className="sr-only">Browse issues</h2>
-              <span className="hidden sm:block text-sm font-medium text-text-tertiary w-20 flex-shrink-0">Show</span>
+              <span className="hidden sm:block text-sm font-medium text-text-secondary w-20 flex-shrink-0">Show</span>
               <div className="flex flex-1 items-center gap-tight sm:gap-3 flex-wrap">
                 {olderNewsletters.length > 0 && (
                   <>
@@ -334,7 +334,7 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
           {/* On phones the chips scroll sideways in one line instead of wrapping
               into a tall block that pushed the issues off the first screen. */}
           <div className="flex items-start gap-4 py-4 sm:px-5">
-              <span className="hidden sm:block text-sm font-medium text-text-tertiary w-20 flex-shrink-0 mt-3">Product</span>
+              <span className="hidden sm:block text-sm font-medium text-text-secondary w-20 flex-shrink-0 mt-3">Product</span>
               <div
                 role="group"
                 aria-label="Filter by product"
@@ -466,12 +466,12 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
                           {newsletter.title}
                         </span>
                         {isWeekly && (
-                          <span className="px-1.5 py-0.5 rounded text-sm font-semibold bg-accent-primary/10 text-accent-primary">
+                          <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-accent-primary/10 text-accent-primary">
                             Weekly
                           </span>
                         )}
                         {itemIsToday && (
-                          <span className="px-1.5 py-0.5 rounded text-sm font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                          <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
                             Today
                           </span>
                         )}
