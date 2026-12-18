@@ -36,6 +36,12 @@
 ## Recent Sessions
 
 _This section tracks the last 10 work sessions across all machines. It's automatically updated by the /save command._
+### Session 2026-12-14 to 12-18 (MacBook)
+- **Pattern:** Conversational UI course rework (touchable "bites" in place of tables), header and audit accessibility, homepage hero fits the window
+- **Status:** Merged: PRs #212 and #213 on `master`, each verified live, main checkout updated, worktrees removed
+- **Tests Added/Modified:** `src/components/learn/explainers/__tests__/explainers.test.tsx` (inventory now fifteen explainers), `src/data/__tests__/cui-practice-first.test.ts` (`LESSON_12_WORDS` 376), both force-added; hero checked with a headless fold probe at eight window sizes plus a sketch-collision probe
+- **Notes:** #212 replaced every table and list in lessons 1 and 7 to 12 with gym-story bites (chat left 3:2, pills and card right, fixed heights and reserved tick space so nothing jumps, green/red marks): ReadAloud, OtherWays, LaunchCheck, WhoDecides and FourWays realigned, MarkAnswers as an eval sheet with gym facts on top; lesson 12 now says the eval lives outside the app, names our AI UX Audit, and adds Hamel and Anthropic eval reads. Same PR: `.bg-canvas-grid`/`.bg-dot-pattern` follow the site's real dark mode (`data-theme` and `prefers-color-scheme`, never `.dark`), header Tool/Courses/News/Saved links get `aria-label` on phones, `/audit` gets an sr-only h1. #213: Clarity recordings showed people stopping at the logo strip; the demo card started 826px down on every laptop. `.hero-fold*` in `globals.css` sizes the hero to `100svh` with svh-scaled gaps and headline, so the demo peeks 100 to 144px on every laptop (1366x768 was 201px short) and 106px on a phone.
+- **The finding worth remembering:** a fixed-pixel hero only works for the designer's own screen; size it to the window and measure at 1366x625, 1440x780, 1512x830 and 1920x950. A fresh worktree needs `node_modules`, `.env`, `.env.local`, `jest.setup.js` and `src/generated/prisma` linked from the main checkout before the dev server or jest will run. Open: `/audit` has no `<main>` landmark; check Clarity around Dec 25 for whether more visitors now scroll past the logo strip; build the `course-revamp` skill (planned Dec 18); Google Analytics reminder.
 ### Session 2026-12-07 (MacBook)
 - **Pattern:** /news: web layout for issue pages, landing redesign, hero glyph background
 - **Status:** Merged: PRs #195, #196, #197 on `master`, each verified live, main checkout updated, worktrees removed
