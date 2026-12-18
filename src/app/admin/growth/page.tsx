@@ -45,6 +45,8 @@ export default async function GrowthPage() {
   const lastWeek = d.weeks[3].views;
   const prevWeek = d.weeks[2].views;
   const maxViews = Math.max(1, ...d.weeks.map((w) => w.views));
+  // One scale for every source, so a tall bar always means more visitors.
+  const maxSourceWeek = Math.max(1, ...d.sources.flatMap((r) => r.weeks));
   const emailReaders = d.emailDevices.reduce((n, r) => n + r.readers, 0);
   const maxForm = Math.max(1, ...d.byForm.map((f) => f.joined));
   const formTotal = d.byForm.reduce((n, f) => n + f.joined, 0);
@@ -138,6 +140,62 @@ export default async function GrowthPage() {
           <p className="mt-tight text-sm text-text-secondary">
             Not recorded: audit-report signups and beehiiv-side signups before 13 Oct 2026, when both started saving their form.
           </p>
+        )}
+      </Card>
+
+      <Card className="mb-default">
+        <div className="flex flex-wrap items-baseline justify-between gap-tight">
+          <h2 className="text-lg font-bold text-text-primary">Main traffic sources, week by week</h2>
+          <p className="text-sm text-text-secondary">Visitors per week, oldest on the left · bots and speed tests left out</p>
+        </div>
+        {d.sources.length === 0 ? (
+          <p className="mt-default text-text-secondary">No tracked visits yet.</p>
+        ) : (
+          <div className="mt-default overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border-primary text-left text-text-secondary">
+                  <th className="py-tight font-semibold">Source</th>
+                  <th className="py-tight font-semibold">Last 4 weeks</th>
+                  <th className="py-tight text-right font-semibold">This week</th>
+                  <th className="py-tight text-right font-semibold">Change</th>
+                  <th className="py-tight text-right font-semibold">4-week total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.sources.map((r) => {
+                  const now = r.weeks[r.weeks.length - 1];
+                  const before = r.weeks[r.weeks.length - 2];
+                  const change = before > 0 ? Math.round(((now - before) / before) * 100) : null;
+                  return (
+                    <tr key={r.key} className="border-b border-border-primary last:border-0">
+                      <td className="py-snug font-semibold text-text-primary">{r.label}</td>
+                      <td className="py-snug">
+                        <div className="flex h-8 w-40 items-end gap-1" aria-hidden="true">
+                          {r.weeks.map((v, i) => (
+                            <div
+                              key={d.weeks[i].start.toISOString()}
+                              title={`Week of ${day(d.weeks[i].start)}: ${fmt(v)} visitors`}
+                              className="flex-1 rounded-t bg-accent-primary"
+                              style={{ height: `${Math.max(v > 0 ? 6 : 2, Math.round((v / maxSourceWeek) * 100))}%`, opacity: v > 0 ? 1 : 0.25 }}
+                            />
+                          ))}
+                        </div>
+                        <span className="sr-only">
+                          {r.weeks.map((v, i) => `Week of ${day(d.weeks[i].start)}: ${fmt(v)}`).join(', ')}
+                        </span>
+                      </td>
+                      <td className="py-snug text-right font-bold text-text-primary">{fmt(now)}</td>
+                      <td className="py-snug text-right text-text-secondary">
+                        {change === null ? 'new' : `${change > 0 ? '+' : ''}${change}%`}
+                      </td>
+                      <td className="py-snug text-right text-text-primary">{fmt(r.total)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
 

@@ -315,3 +315,56 @@ export function emailDeviceStats(events: EventRow[]): DeviceRow[] {
     }))
     .filter((r) => r.device !== 'tablet' || r.readers > 0);
 }
+
+export interface SourceWeeksRow {
+  /** A channel, or 'rest' for the sources folded together below the top ones. */
+  key: Channel | 'rest';
+  label: string;
+  /** Distinct visitors per week, oldest first, aligned with the weeks passed in. */
+  weeks: number[];
+  /** Distinct visitors across all the weeks (a visitor seen in two weeks counts once). */
+  total: number;
+}
+
+/**
+ * Weekly visitors for the biggest traffic sources, biggest first, with the
+ * smaller ones folded into one "Everything else" row so the chart stays short.
+ * Weeks are [start, end) windows; a page view outside all of them is ignored.
+ */
+export function buildSourceWeeks(
+  pageViews: Array<EventRow & { createdAt: Date }>,
+  weeks: Array<{ start: Date; end: Date }>,
+  top = 5,
+): SourceWeeksRow[] {
+  const perWeek = new Map<Channel, Array<Set<string>>>();
+  const overall = new Map<Channel, Set<string>>();
+  for (const row of pageViews) {
+    const vid = props(row).vid;
+    if (!vid) continue;
+    const w = weeks.findIndex((wk) => row.createdAt >= wk.start && row.createdAt < wk.end);
+    if (w === -1) continue;
+    const ch = channelOf(row);
+    if (!perWeek.has(ch)) {
+      perWeek.set(ch, weeks.map(() => new Set<string>()));
+      overall.set(ch, new Set());
+    }
+    perWeek.get(ch)![w].add(vid);
+    overall.get(ch)!.add(vid);
+  }
+
+  const ranked = Array.from(perWeek.keys())
+    .map((ch) => ({ key: ch as Channel | 'rest', label: CHANNEL_LABELS[ch], weeks: perWeek.get(ch)!.map((s) => s.size), total: overall.get(ch)!.size }))
+    .sort((a, b) => b.total - a.total);
+
+  if (ranked.length <= top) return ranked;
+  const rest = ranked.slice(top);
+  return [
+    ...ranked.slice(0, top),
+    {
+      key: 'rest',
+      label: 'Everything else',
+      weeks: weeks.map((_, i) => rest.reduce((n, r) => n + r.weeks[i], 0)),
+      total: rest.reduce((n, r) => n + r.total, 0),
+    },
+  ];
+}
