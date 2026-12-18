@@ -107,14 +107,12 @@ const LAST = PATTERNS.length - 1;
 // section telling the same airline story). The phrase "AI UX audit" matters:
 // the homepage ranks for audit searches.
 const INTRO_TITLE = 'What is an AI UX audit?';
-const INTRO_BODY = `We check your AI screen against ${PATTERN_COUNT} patterns and show which ones are missing. Here are six of them, working in an airline chat.`;
+const INTRO_BODY = `We check your AI screen against ${PATTERN_COUNT} patterns and show which are missing. Here are six of them, in an airline chat.`;
 const HOLD_MS = 3200; // each reply stays highlighted this long
-const FIRST_MS = 1200; // first highlight comes quickly, so the panel reads as alive
-const INTRO_MS = 1500; // a short beat with nothing highlighted between rounds
 
 // The whole chat shows from the start (2026-12-18): most visitors scroll past
 // before a build-up finishes, so only the highlight moves.
-// active: -1 the intro (nothing selected), 0..5 the reply for that pattern.
+// active: 0..5, the reply for that pattern; one is always selected.
 type Step = { active: number };
 
 // A Figma-style selection: thin outline, square corner handles and a name
@@ -140,9 +138,8 @@ function Selection({ on, name }: { on: boolean; name: string }) {
 }
 
 export function PatternShowcase() {
-  const [step, setStep] = useState<Step>({ active: -1 });
+  const [step, setStep] = useState<Step>({ active: 0 });
   const [paused, setPaused] = useState(false);
-  const firstRound = useRef(true);
   const [visible, setVisible] = useState(false);
   // Hover or keyboard focus inside the panel holds the cycle (WCAG 2.2.2).
   const [held, setHeld] = useState(false);
@@ -168,9 +165,9 @@ export function PatternShowcase() {
   useEffect(() => {
     if (paused || held || !visible) return;
     const { active } = step;
-    const ms = active === -1 ? (firstRound.current ? FIRST_MS : INTRO_MS) : HOLD_MS;
-    if (active === 0) firstRound.current = false;
-    const next: Step = { active: active >= LAST ? -1 : active + 1 };
+    // Always one pattern open, so the list never changes height.
+    const next: Step = { active: active >= LAST ? 0 : active + 1 };
+    const ms = HOLD_MS;
     const t = window.setTimeout(() => setStep(next), ms);
     return () => window.clearTimeout(t);
   }, [step, paused, held, visible]);
@@ -199,29 +196,12 @@ export function PatternShowcase() {
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
       <div className="min-w-0 flex flex-col gap-loose text-text-primary">
-        {/* The question and answer stay put (2026-12-18, design review):
-            when the title changed with the cycle, the audit question showed
-            for a fraction of each round and the label above it said "skills"
-            while the heading said "audit". An h2, as the old audit section's
-            was, since the homepage ranks a little for audit searches. */}
+        {/* Four parts only (2026-12-18): the question, one sentence, the
+            list (the highlighted pattern opens to its one-line description)
+            and the audit link. An h2, as the old audit section's was. */}
         <div className="flex flex-col">
-          <p className="mb-1.5 text-sm font-medium leading-snug text-text-secondary">Example: an airline chat</p>
           <h2 className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">{INTRO_TITLE}</h2>
           <p className="text-base leading-normal text-text-secondary">{INTRO_BODY}</p>
-        </div>
-        {/* Desktop: the pattern being shown, smaller, under the answer. Fixed
-            height so the list below never jumps. No aria-live: a read-out
-            every few seconds talks over the reader; the pressed button in the
-            list says which pattern is shown. Phones get no list or outlines. */}
-        <div className="hidden h-[9rem] flex-col overflow-hidden rounded-card border border-border-primary bg-background-secondary px-default py-snug lg:flex">
-          {current ? (
-            <>
-              <p className="mb-1 text-lg font-semibold leading-snug text-text-primary">{current.title}</p>
-              <p className="text-base leading-normal text-text-secondary">{current.body}</p>
-            </>
-          ) : (
-            <p className="m-auto text-base text-text-secondary">Pick a pattern to see it in the chat.</p>
-          )}
         </div>
         <ul
           aria-label="Patterns in this chat"
@@ -255,32 +235,19 @@ export function PatternShowcase() {
                 </svg>
                 {p.name}
               </button>
+              {/* The description opens under its own name. Fixed open height
+                  (two lines) so the list keeps its height whichever is open.
+                  No aria-live: the pressed button already says which. */}
+              <p
+                className={`overflow-hidden pl-[3.25rem] pr-4 text-base leading-normal text-text-secondary transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                  i === a ? 'h-[3.25rem] opacity-100' : 'h-0 opacity-0'
+                }`}
+              >
+                {p.body}
+              </p>
             </li>
           ))}
         </ul>
-        <div className="flex flex-col gap-tight">
-          <Link
-            href="/audit"
-            className="group inline-flex items-center gap-tight self-start text-base font-semibold text-text-primary"
-          >
-            Audit a screenshot
-            <svg
-              aria-hidden
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </Link>
-          <p className="type-caption text-text-secondary">Free, no signup, and screenshots are never stored.</p>
-        </div>
       </div>
 
       {/* Right: the example chat as a frame on a design canvas. A picture of
@@ -400,6 +367,17 @@ export function PatternShowcase() {
           </div>
         </div>
       </div>
+      </div>
+      {/* Secondary to the hero's "Get your skills", centred under both
+          columns (2026-12-18). */}
+      <div className="flex flex-col items-center gap-tight text-center lg:col-span-2">
+        <Link
+          href="/audit"
+          className="inline-flex items-center justify-center gap-tight rounded-pill border border-border-primary bg-surface-primary px-roomy py-snug text-base font-semibold text-text-primary transition-colors duration-200 ease-out hover:border-text-primary motion-reduce:transition-none"
+        >
+          Audit a screenshot
+        </Link>
+        <p className="type-caption text-text-secondary">Free, no signup, and screenshots are never stored.</p>
       </div>
     </div>
   );
