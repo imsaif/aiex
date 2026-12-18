@@ -243,7 +243,7 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
 
       {/* max-w-7xl to match the hero container above. Was 5xl, which left a lot of
           dead margin on wide screens and forced the product chips onto 2-3 rows. */}
-      <div className="max-w-7xl mx-auto px-6 py-8 md:py-16">
+      <div className="py-8 md:py-16">
         {/* Filter Bar. Contained in a bordered panel so the controls read as one
             object distinct from the list beneath them — on an all-white page the
             rows previously floated with nothing grouping them. Rows are separated
@@ -528,7 +528,7 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
 
       {/* Deep Dives Section */}
       <section className="border-t border-border-secondary">
-        <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+        <div className="py-16 md:py-20">
           <div className="mb-10">
             <span className="text-sm font-medium text-text-tertiary">From the editor</span>
             <h2 className="text-2xl md:text-3xl font-semibold text-text-primary mt-2">Deep Dives</h2>

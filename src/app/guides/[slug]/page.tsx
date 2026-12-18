@@ -189,7 +189,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         >
           <div className="pt-10 pb-16">
             {/* CENTER — course overview article */}
-            <div className="pt-2">
+            <div>
               {/* Breadcrumb */}
               <nav
                 className="mb-6 text-sm text-text-secondary"
@@ -272,7 +272,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               <section className="mb-12">
                 <h2
                   id="about"
-                  className="scroll-mt-24 text-2xl md:text-3xl font-bold mb-4"
+                  className="scroll-mt-24 text-2xl md:text-3xl font-bold mb-6"
                 >
                   About this course
                 </h2>
@@ -290,7 +290,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               <section className="mb-12">
                 <h2
                   id="what-youll-learn"
-                  className="scroll-mt-24 text-2xl md:text-3xl font-bold mb-4"
+                  className="scroll-mt-24 text-2xl md:text-3xl font-bold mb-6"
                 >
                   What you&apos;ll learn
                 </h2>
@@ -428,12 +428,12 @@ export default async function GuidePage({ params }: GuidePageProps) {
                   >
                     The patterns behind this course
                   </h2>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {relatedPatterns.map((pattern) => (
                       <Link prefetch={false}
                         key={pattern.slug}
                         href={`/patterns/${pattern.slug}`}
-                        className="block p-5 rounded-xl border border-border-primary hover:border-accent-primary/40 hover:bg-surface-primary transition-colors group"
+                        className="block p-6 rounded-xl border border-border-primary hover:border-accent-primary/40 hover:bg-surface-primary transition-colors group"
                       >
                         <span className="block font-medium text-text-primary group-hover:text-accent-primary transition-colors">
                           {pattern.title}

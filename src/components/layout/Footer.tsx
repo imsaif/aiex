@@ -61,7 +61,7 @@ export default function Footer() {
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {/* SERVICES Column */}
               <div>
-                <h4 className="text-base font-semibold text-text-primary mb-5">
+                <h4 className="text-base font-semibold text-text-primary mb-4">
                   Services
                 </h4>
                 <ul className="space-y-3">
@@ -86,7 +86,7 @@ export default function Footer() {
 
               {/* RESOURCES Column */}
               <div>
-                <h4 className="text-base font-semibold text-text-primary mb-5">
+                <h4 className="text-base font-semibold text-text-primary mb-4">
                   Resources
                 </h4>
                 <ul className="space-y-3">
@@ -203,7 +203,7 @@ export default function Footer() {
 
               {/* COMPANY Column */}
               <div>
-                <h4 className="text-base font-semibold text-text-primary mb-5">
+                <h4 className="text-base font-semibold text-text-primary mb-4">
                   Company
                 </h4>
                 <ul className="space-y-3">
@@ -244,7 +244,7 @@ export default function Footer() {
 
               {/* LINKS Column */}
               <div>
-                <h4 className="text-base font-semibold text-text-primary mb-5">
+                <h4 className="text-base font-semibold text-text-primary mb-4">
                   Links
                 </h4>
                 <ul className="space-y-3">

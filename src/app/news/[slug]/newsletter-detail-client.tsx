@@ -77,7 +77,7 @@ export default function NewsletterDetailClient({
     <main className="text-text-primary">
 
       {/* Header */}
-      <section className="pt-10 md:pt-12 pb-8">
+      <section className="pt-10 pb-8">
         <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6`}>
           {/* Back link */}
           <Link prefetch={false}
@@ -176,12 +176,12 @@ export default function NewsletterDetailClient({
       {/* Navigation */}
       <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6 pb-16`}>
         <div className="border-t border-primary pt-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Previous */}
             {previousNewsletter ? (
               <Link prefetch={false}
                 href={`/news/${previousNewsletter.slug}`}
-                className="group p-4 rounded-xl border border-primary hover:border-secondary transition-colors"
+                className="group p-6 rounded-xl border border-primary hover:border-secondary transition-colors"
               >
                 <div className="flex items-center gap-2 text-text-tertiary text-sm mb-2">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,7 +206,7 @@ export default function NewsletterDetailClient({
             {nextNewsletter ? (
               <Link prefetch={false}
                 href={`/news/${nextNewsletter.slug}`}
-                className="group p-4 rounded-xl border border-primary hover:border-secondary transition-colors md:text-right"
+                className="group p-6 rounded-xl border border-primary hover:border-secondary transition-colors md:text-right"
               >
                 <div className="flex items-center gap-2 text-text-tertiary text-sm mb-2 md:justify-end">
                   Next Issue

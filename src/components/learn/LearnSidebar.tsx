@@ -346,7 +346,7 @@ export default async function LearnSidebar({
     >
       <RailRevealCurrent />
 
-      <div className="mb-9">
+      <div className="mb-12">
         <GroupLabel>Explore</GroupLabel>
         <ul className="space-y-1">
           {EXPLORE.map((item) => (
@@ -364,9 +364,9 @@ export default async function LearnSidebar({
         </ul>
       </div>
 
-      <div className="mb-9">
+      <div className="mb-12">
         <GroupLabel Icon={AcademicCapIcon}>Courses</GroupLabel>
-        <div className="mt-snug space-y-roomy">
+        <div className="mt-snug space-y-loose">
         {groupedCourses().map((group) => (
         <div key={group.label}>
         {/* Mono eyebrow, the same voice as the course numbers on /guides, so a
@@ -460,7 +460,7 @@ export default async function LearnSidebar({
         </div>
       </div>
 
-      <div className="mb-9">
+      <div className="mb-12">
         <GroupLabel Icon={NewspaperIcon}>What&rsquo;s new</GroupLabel>
         <ul className="space-y-1">
           {issues.map((issue) => (

@@ -273,7 +273,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
         >
           <div className="pt-10 pb-16">
             {/* CENTER — lesson article */}
-            <div className="pt-2">
+            <div>
               {/* Breadcrumb */}
               <nav
                 className="mb-6 text-sm text-text-secondary"
@@ -502,12 +502,12 @@ export default async function LessonPage({ params }: LessonPageProps) {
                   >
                     The patterns behind this lesson
                   </h2>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {relatedPatterns.map((pattern) => (
                       <Link prefetch={false}
                         key={pattern.slug}
                         href={`/patterns/${pattern.slug}`}
-                        className="block p-5 rounded-xl border border-border-primary hover:border-accent-primary/40 hover:bg-surface-primary transition-colors group"
+                        className="block p-6 rounded-xl border border-border-primary hover:border-accent-primary/40 hover:bg-surface-primary transition-colors group"
                       >
                         <span className="block font-medium text-text-primary group-hover:text-accent-primary transition-colors">
                           {pattern.title}

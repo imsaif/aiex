@@ -36,8 +36,8 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
   const wall = recentProducts.slice(0, 15);
 
   return (
-    <GlyphBackground className="pt-20 md:pt-40 pb-8 md:pb-12" canvasClassName={`text-text-tertiary ${styles.fade}`}>
-      <div className="max-w-7xl mx-auto px-6">
+    <GlyphBackground className="pt-16 pb-8 md:pb-12" canvasClassName={`text-text-tertiary ${styles.fade}`}>
+      <div>
         {/* The H1 is the LCP element, so nothing here animates in. */}
         <div className="max-w-2xl mx-auto text-center">
           <h1 className="type-display text-text-primary mb-loose">AIUX News</h1>

@@ -383,11 +383,11 @@ export default function AuditClient({
         <section
           className={
             inConsole
-              ? 'pt-loose pb-roomy'
+              ? 'pt-10 pb-roomy'
               : 'pt-4 sm:pt-6 md:pt-8 pb-8 sm:pb-12 md:pb-16 bg-background-console bg-dot-pattern'
           }
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className={inConsole ? undefined : 'max-w-7xl mx-auto px-4 sm:px-6'}>
             {inConsole && <AuditToolbar phase="upload" />}
             {/* Back. Two different meanings depending on how the user got here,
                 and conflating them was a live bug: the demo-state reset below
@@ -474,7 +474,7 @@ export default function AuditClient({
           {/* The homepage hero is plain white (2026-12-08); the dotted ground
               starts below the fold in HomeSections. */}
           {inConsole && (
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div>
               <AuditToolbar
                 phase={isAnalyzing ? 'analyse' : 'results'}
                 actions={

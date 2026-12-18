@@ -171,7 +171,7 @@ export default async function GuidesPage() {
         <section className="border-b border-border-primary pt-16 pb-12">
           {/* Same centred 1100px column as the map sections below, so the
               hero, the newsletter band and the sections share both edges. */}
-          <div className="mx-auto max-w-[1100px]">
+          <div className="max-w-[1100px]">
           {/* The eyebrow and title sit outside the prose measure. They used to
               be inside it and set at h1 rather than display, because at 56px
               the question wrapped to two lines within 950px and a two-line
@@ -237,7 +237,7 @@ export default async function GuidesPage() {
             own band it is unmistakably secondary, gets the full width, and
             matches /patterns and /skills. */}
         <section className="border-b border-border-primary py-6">
-          <div className="mx-auto flex max-w-[1100px] flex-col gap-snug lg:flex-row lg:items-center lg:justify-between lg:gap-loose">
+          <div className="flex max-w-[1100px] flex-col gap-snug lg:flex-row lg:items-center lg:justify-between lg:gap-loose">
           <p className="flex items-center gap-2.5 type-caption text-text-secondary">
             <NewspaperIcon
               aria-hidden="true"
@@ -307,7 +307,7 @@ export default async function GuidesPage() {
           <div className="max-w-[950px]">
             <h2
               id="faq"
-              className="type-h2 scroll-mt-24 text-text-primary mb-8"
+              className="type-h2 scroll-mt-24 text-text-primary mb-6"
             >
               Frequently Asked Questions
             </h2>

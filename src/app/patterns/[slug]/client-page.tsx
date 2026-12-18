@@ -160,14 +160,14 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
         {/* Problem and Solution Side by Side */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <section className="bg-surface-primary p-6 rounded-lg border border-border-primary shadow-sm">
-            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-4 border-b border-border-secondary">Problem</h2>
+            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-6 border-b border-border-secondary">Problem</h2>
             <div className="prose prose-lg max-w-none text-text-secondary">
               <p>{pattern.content.problem}</p>
             </div>
           </section>
 
           <section className="bg-surface-primary p-6 rounded-lg border border-border-primary shadow-sm">
-            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-4 border-b border-border-secondary">Solution</h2>
+            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-6 border-b border-border-secondary">Solution</h2>
             <div className="prose prose-lg max-w-none text-text-secondary">
               <p>{pattern.content.solution}</p>
             </div>

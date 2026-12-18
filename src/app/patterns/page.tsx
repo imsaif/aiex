@@ -245,7 +245,7 @@ export default function PatternsIndexPage() {
         </section>
 
         {/* SEO — keyword-rich server-rendered text for Googlebot */}
-        <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
+        <div className="py-12 md:py-16">
           <p className="text-base md:text-lg text-text-secondary text-center leading-relaxed">
             The AI UX design pattern library for product designers and teams building AI-powered experiences. Each pattern is documented from 3+ real implementations across products like ChatGPT, Claude, GitHub Copilot, Midjourney, Google, and Notion, with examples, code demos, and research-backed guidance you can apply today.
           </p>
