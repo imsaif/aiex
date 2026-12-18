@@ -57,7 +57,7 @@ const PATTERNS: Pattern[] = [
   },
   {
     name: 'Selective Memory',
-    title: 'Remembers what helps, and lets you say no',
+    title: 'Remembers, but lets you say no',
     body: 'It offers the saved card, with a way to make it forget.',
     icon: (
       <>
@@ -235,15 +235,15 @@ export function PatternShowcase() {
                 </svg>
                 {p.name}
               </button>
-              {/* The description opens under its own name. Fixed open height
-                  (two lines) so the list keeps its height whichever is open.
+              {/* The one-liner opens under its own name. Fixed open height
+                  (one line) so the list keeps its height whichever is open.
                   No aria-live: the pressed button already says which. */}
               <p
                 className={`overflow-hidden pl-[3.25rem] pr-4 text-base leading-normal text-text-secondary transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none ${
-                  i === a ? 'h-[3.25rem] opacity-100' : 'h-0 opacity-0'
+                  i === a ? 'h-7 opacity-100' : 'h-0 opacity-0'
                 }`}
               >
-                {p.body}
+                {p.title}
               </p>
             </li>
           ))}
