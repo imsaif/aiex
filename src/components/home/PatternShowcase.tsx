@@ -248,6 +248,16 @@ export function PatternShowcase() {
             </li>
           ))}
         </ul>
+        {/* Secondary to the hero's "Get your skills" (2026-12-18). */}
+        <div className="flex flex-col items-start gap-tight">
+          <Link
+            href="/audit"
+            className="inline-flex items-center justify-center gap-tight rounded-pill border border-border-primary bg-surface-primary px-roomy py-snug text-base font-semibold text-text-primary transition-colors duration-200 ease-out hover:border-text-primary motion-reduce:transition-none"
+          >
+            Audit a screenshot
+          </Link>
+          <p className="type-caption text-text-secondary">Free, no signup, and screenshots are never stored.</p>
+        </div>
       </div>
 
       {/* Right: the example chat as a frame on a design canvas. A picture of
@@ -255,7 +265,7 @@ export function PatternShowcase() {
           pattern list on the left is what readers use. */}
       {/* min-w-0: never wider than the screen, whatever the chat holds. */}
       <div className="pointer-events-none select-none min-w-0 rounded-card bg-background-tertiary bg-dot-pattern p-tight sm:p-loose">
-      <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose lg:p-roomy flex flex-col gap-default lg:gap-loose text-base">
+      <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose lg:px-roomy lg:py-10 flex flex-col gap-default lg:gap-roomy text-base">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
             <span
@@ -367,17 +377,6 @@ export function PatternShowcase() {
           </div>
         </div>
       </div>
-      </div>
-      {/* Secondary to the hero's "Get your skills", centred under both
-          columns (2026-12-18). */}
-      <div className="flex flex-col items-center gap-tight text-center lg:col-span-2">
-        <Link
-          href="/audit"
-          className="inline-flex items-center justify-center gap-tight rounded-pill border border-border-primary bg-surface-primary px-roomy py-snug text-base font-semibold text-text-primary transition-colors duration-200 ease-out hover:border-text-primary motion-reduce:transition-none"
-        >
-          Audit a screenshot
-        </Link>
-        <p className="type-caption text-text-secondary">Free, no signup, and screenshots are never stored.</p>
       </div>
     </div>
   );
