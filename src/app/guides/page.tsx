@@ -180,7 +180,7 @@ export default async function GuidesPage() {
               display size /patterns and /skills use, so the three console
               pages open at the same weight instead of this one arriving
               smaller than its neighbours. */}
-          <p className="type-eyebrow font-semibold uppercase text-accent-primary mb-4">
+          <p className="type-eyebrow font-semibold text-accent-primary mb-4">
             The Map
           </p>
           {/* "AI UX" is bound with a non-breaking space so the line can never
@@ -198,10 +198,10 @@ export default async function GuidesPage() {
                   Each one opens onto the courses, patterns and checklists
                   that answer it.
                 </p>
-                <p className="type-eyebrow uppercase text-text-secondary mb-10">
-                  {guides.length} courses ·{' '}
+                <p className="type-body text-text-secondary mb-10">
+                  {guides.length} courses,{' '}
                   {guides.reduce((sum, g) => sum + (g.lessons?.length || 0), 0)}{' '}
-                  lessons · {PATTERN_COUNT} patterns · all free, no account
+                  lessons and {PATTERN_COUNT} patterns. All free, no account needed.
                 </p>
           </div>
 

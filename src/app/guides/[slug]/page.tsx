@@ -254,7 +254,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 </div>
               )}
                 <p className="type-caption mt-6 text-text-secondary">
-                  {totalLessons} lessons · {totalMinutes} minutes ·{' '}
+                  {totalLessons} lessons, {totalMinutes} minutes,{' '}
                   {moduleOrder.length}{' '}
                   {moduleOrder.length === 1 ? 'module' : 'modules'}
                 </p>
@@ -365,7 +365,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                             </h3>
                             <span className="text-xs text-text-secondary tabular-nums">
                               {lessons.length}{' '}
-                              {lessons.length === 1 ? 'lesson' : 'lessons'} ·{' '}
+                              {lessons.length === 1 ? 'lesson' : 'lessons'},{' '}
                               {moduleMinutes} min
                             </span>
                           </div>
@@ -424,7 +424,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 <section className="mt-16" aria-labelledby="related-patterns-heading">
                   <h2
                     id="related-patterns-heading"
-                    className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-4"
+                    className="text-sm font-semibold text-text-secondary mb-4"
                   >
                     The patterns behind this course
                   </h2>

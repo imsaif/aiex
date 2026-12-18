@@ -212,10 +212,10 @@ body {
   --type-footnote-leading: 1.5;
   --type-footnote-tracking: 0;
 
-  --type-eyebrow-size: 0.75rem;      /* 12px — uppercase chips above headings */
+  --type-eyebrow-size: 0.875rem;     /* 14px — small labels above headings (sentence case, so 12px read too small) */
   --type-eyebrow-weight: 600;
   --type-eyebrow-leading: 1.4;
-  --type-eyebrow-tracking: 0.08em;
+  --type-eyebrow-tracking: 0;
 
   /* Radii — role-named, not size-named */
   --radius-input: 0.5rem;            /* 8px — inputs, small buttons */
@@ -603,7 +603,7 @@ p {
   font-weight: var(--type-eyebrow-weight);
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .loading {

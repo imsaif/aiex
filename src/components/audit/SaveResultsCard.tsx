@@ -139,7 +139,7 @@ export function SaveResultsCard({ results, onCopy, copied }: SaveResultsCardProp
   };
 
   return (
-    <div className="mt-6 p-5 rounded-xl bg-gradient-to-br from-background-secondary to-background-secondary/50 border border-border-primary">
+    <div className="mt-6 p-5 rounded-xl bg-background-secondary border border-border-primary">
       <div className="flex items-center gap-2 mb-3">
         <DocumentArrowDownIcon className="w-5 h-5 text-text-primary" />
         <h3 className="text-base font-semibold text-text-primary">Save Your Results</h3>

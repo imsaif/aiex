@@ -39,13 +39,7 @@ export default function LearnSection({
         {/* The ordinal hangs into the column's left padding at lg and up, so
             every h2 on the page starts at the same edge — numbered map
             sections and the unnumbered prose sections alike. */}
-        <div className="flex items-baseline gap-3 lg:-ml-7">
-          <span
-            aria-hidden="true"
-            className="type-eyebrow shrink-0 font-mono text-accent-primary"
-          >
-            {section.ordinal}
-          </span>
+        <div>
           <div>
             <h2 className="type-h2 mb-2 text-text-primary">
               {section.question}
@@ -71,7 +65,6 @@ export default function LearnSection({
           className="type-caption inline-flex items-center gap-2 rounded-card border border-border-primary px-4 py-2 font-semibold text-text-primary transition-colors hover:border-accent-primary/40 hover:text-accent-primary"
         >
           {section.more.label}
-          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>

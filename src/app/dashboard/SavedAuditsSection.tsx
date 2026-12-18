@@ -99,7 +99,7 @@ function AuditCard({ audit, selected, onToggleSelect, onRemove }: AuditCardProps
           )}
           {audit.quickWins.length > 0 && (
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-text-secondary mb-1.5">Quick wins</p>
+              <p className="text-sm font-semibold text-text-secondary mb-1.5">Quick wins</p>
               <ul className="list-disc pl-5 space-y-1 text-sm text-text-secondary">
                 {audit.quickWins.map((win, i) => (
                   <li key={i}>{win}</li>
@@ -131,7 +131,7 @@ export default function SavedAuditsSection({ audits, isSelected, onToggleSelect,
   return (
     <div className="mb-10">
       <div className="mb-3">
-        <p className="text-sm font-semibold uppercase tracking-wide text-text-secondary">
+        <p className="text-sm font-semibold text-text-secondary">
           {audits.length} saved audit{audits.length === 1 ? '' : 's'}
         </p>
         <p className="mt-1 text-sm text-text-secondary">Gaps found in your product.</p>

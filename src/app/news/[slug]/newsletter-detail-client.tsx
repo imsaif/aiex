@@ -154,8 +154,7 @@ export default function NewsletterDetailClient({
         <article className="max-w-4xl mx-auto px-6 py-12 md:py-16">
           <div
             ref={contentRef}
-            className="max-w-none [&>*]:max-w-none newsletter-content newsletter-dark-mode animate-fade-in"
-            style={{ animationDelay: '100ms' }}
+            className="max-w-none [&>*]:max-w-none newsletter-content newsletter-dark-mode"
             dangerouslySetInnerHTML={{ __html: sanitizedContent }}
           />
         </article>
@@ -168,7 +167,7 @@ export default function NewsletterDetailClient({
             variant="news"
             customHeading="Enjoyed this issue?"
             customSubheading="Get AIUX News delivered to your inbox every week"
-            customButtonText="Subscribe →"
+            customButtonText="Subscribe"
             source="news"
           />
         </div>

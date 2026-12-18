@@ -121,15 +121,15 @@ function StatusIcon({ status }: { status: PatternStatus }) {
   }
 
   if (status === 'success') {
-    return <CheckCircleIcon className="w-4 h-4 text-green-600 dark:text-green-500" />;
+    return <CheckCircleIcon className="w-4 h-4 text-status-success" />;
   }
 
   if (status === 'warning') {
-    return <ExclamationTriangleIcon className="w-4 h-4 text-amber-600 dark:text-amber-500" />;
+    return <ExclamationTriangleIcon className="w-4 h-4 text-status-warning" />;
   }
 
   if (status === 'error') {
-    return <XCircleIcon className="w-4 h-4 text-red-600 dark:text-red-500" />;
+    return <XCircleIcon className="w-4 h-4 text-status-error" />;
   }
 
   return null;
@@ -185,7 +185,7 @@ export function PatternCheckingPanel({ patternStatuses, checkingPatternIndex, is
               <div className="space-y-5">
                 {patternsByCategory.map((category, categoryIndex) => (
                   <div key={categoryIndex}>
-                    <h3 className="text-[11px] font-bold text-text-secondary uppercase tracking-wider mb-2.5 px-1">
+                    <h3 className="text-sm font-bold text-text-secondary mb-2.5 px-1">
                       {category.category}
                     </h3>
                     <div className="space-y-0.5">

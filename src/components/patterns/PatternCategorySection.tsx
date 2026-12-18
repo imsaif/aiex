@@ -70,7 +70,7 @@ export default function PatternCategorySection({
         <p className="type-caption mb-3 text-text-secondary">
           {category.description}
         </p>
-        <p className="type-eyebrow uppercase text-text-secondary">
+        <p className="type-eyebrow text-text-secondary">
           {patterns.length} {patterns.length === 1 ? 'pattern' : 'patterns'}
         </p>
       </div>
@@ -130,7 +130,7 @@ export default function PatternCategorySection({
                     float beside the text rather than belong to it. */}
                 {logoProducts.get(pattern.id)!.length > 0 && (
                   <ul className="mt-2.5 flex flex-wrap items-center gap-2.5">
-                    <li className="type-footnote uppercase tracking-wide text-text-secondary">
+                    <li className="type-footnote text-text-secondary">
                       Seen in
                     </li>
                     {logoProducts.get(pattern.id)!.map((product) => (

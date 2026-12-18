@@ -194,7 +194,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
           <span className="flex items-center justify-center w-11 h-11 bg-accent-subtle rounded-xl">
             {resource.icon}
           </span>
-          <span className="text-[11px] font-mono uppercase tracking-wider text-text-tertiary border border-border-primary rounded-full px-2.5 py-0.5">
+          <span className="text-xs text-text-secondary border border-border-primary rounded-full px-2.5 py-0.5">
             {resource.type}
           </span>
         </div>

@@ -107,7 +107,7 @@ export function PaywallInlineCapture({ auditCountAtTrigger }: PaywallInlineCaptu
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-primary opacity-75"></span>
           <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-primary"></span>
         </span>
-        Free · No card needed
+        Free, no card needed
       </div>
 
       <h3 className="text-xl sm:text-2xl font-semibold text-text-primary tracking-tight leading-[1.2] mb-2">
@@ -127,7 +127,7 @@ export function PaywallInlineCapture({ auditCountAtTrigger }: PaywallInlineCaptu
               if (error) setError(null);
             }}
             placeholder="you@company.com"
-            className="flex-1 px-5 py-4 rounded-full text-base sm:text-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-text-primary placeholder:text-gray-400 focus:border-accent-primary dark:focus:border-white focus:outline-none transition-colors"
+            className="flex-1 px-5 py-4 rounded-full text-base sm:text-lg border-2 border-border-primary bg-surface-primary text-text-primary placeholder:text-text-tertiary focus:border-accent-primary dark:focus:border-white focus:outline-none transition-colors"
             autoComplete="email"
             required
           />

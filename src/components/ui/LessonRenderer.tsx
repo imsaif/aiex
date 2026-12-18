@@ -772,7 +772,7 @@ const renderSection = (
                       </span>
                       {link.source && (
                         <span className="text-xs text-text-secondary">
-                          · {link.source}
+                          ({link.source})
                         </span>
                       )}
                     </div>

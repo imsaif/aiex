@@ -27,7 +27,7 @@ export function EventTimeline({ event }: { event: EventItem }) {
         {segments.map((s) => (
           <li key={s.time}>
             <p className="text-sm text-text-secondary">
-              {s.time} · {s.minutes} min
+              {s.time}, {s.minutes} min
             </p>
             <p className="font-semibold text-text-primary">{s.label}</p>
             <p className="text-sm leading-relaxed text-text-secondary mt-1">{s.item}</p>

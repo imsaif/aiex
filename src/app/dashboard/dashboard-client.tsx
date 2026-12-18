@@ -321,7 +321,7 @@ export default function DashboardClient({
           {hasPatterns && (
             <div className="mb-10">
               <div className="flex items-center justify-between mb-1">
-                <p className="text-sm font-semibold uppercase tracking-wide text-text-secondary">
+                <p className="text-sm font-semibold text-text-secondary">
                   {savedPatterns.length} pattern{savedPatterns.length === 1 ? '' : 's'}
                 </p>
                 <button
@@ -467,7 +467,7 @@ export default function DashboardClient({
             {/* Value framing under the download card: what the pack actually
                 delivers. Keep every claim true to the product. */}
             <div className="mt-4 rounded-card border border-border-primary bg-surface-primary p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-text-secondary mb-4">
+              <h3 className="text-sm font-semibold text-text-secondary mb-4">
                 What you get
               </h3>
               <ul className="space-y-3 text-sm text-text-secondary">
@@ -508,13 +508,13 @@ export default function DashboardClient({
                   className="group rounded-input border border-border-primary bg-surface-primary p-5 hover:border-accent-primary hover:shadow-card transition-all"
                 >
                   <span className="inline-flex items-center rounded-pill bg-accent-subtle px-2.5 py-1 text-xs font-medium text-accent-primary">
-                    {course.slug === 'ai-ux-skills-guide' ? 'Start here · Free' : 'Free course'}
+                    {course.slug === 'ai-ux-skills-guide' ? 'Start here, free' : 'Free course'}
                   </span>
                   <h3 className="mt-3 font-semibold text-text-primary group-hover:text-accent-primary transition-colors">
                     {course.title}
                   </h3>
                   <p className="mt-1 text-sm text-text-secondary">
-                    {course.lessonCount} lessons · {course.readTime} min
+                    {course.lessonCount} lessons, {course.readTime} min
                   </p>
                 </Link>
               ))}

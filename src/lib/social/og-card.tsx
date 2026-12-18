@@ -111,7 +111,7 @@ export function OgCard(p: OgCardProps) {
             padding: '4px 12px',
             borderRadius: '100px',
             letterSpacing: '0.06em',
-            textTransform: 'uppercase',
+            textTransform: '',
             display: 'flex',
           }}
         >
@@ -200,7 +200,7 @@ export function OgCard(p: OgCardProps) {
                   fontSize: '13px',
                   fontWeight: 700,
                   color: OG.textMuted,
-                  textTransform: 'uppercase',
+                  textTransform: '',
                   letterSpacing: '0.04em',
                   flexShrink: 0,
                 }}

@@ -53,13 +53,6 @@ export default function LearnItemCard({
         // event they were reporting.
         className="group flex items-start gap-5 rounded-card border border-border-primary bg-surface-primary px-6 py-5 transition-colors hover:border-border-secondary"
       >
-        <span
-          aria-hidden="true"
-          className="type-caption mt-0.5 w-6 shrink-0 font-mono text-text-secondary"
-        >
-          {String(ordinal).padStart(2, '0')}
-        </span>
-
         <div className="min-w-0 flex-1">
           {/* Title first. Capped measure, not the full row. */}
           {/* Same fix as the patterns list: `font-bold` beside a .type-*
@@ -88,7 +81,7 @@ export default function LearnItemCard({
               Sentence case for the same reason. Caps are for labels that need
               finding; this one needs to be available, not found. */}
           <p className="type-footnote mt-2.5 text-text-secondary">
-            {meta.join(' · ')}
+            {meta.join(', ')}
           </p>
         </div>
 

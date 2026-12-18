@@ -90,7 +90,7 @@ function Tile({
           <span className={`type-body ${dark ? 'text-background-primary/80' : 'text-text-secondary'}`}>{body}</span>
         </span>
         <span
-          className={`relative z-10 mt-auto inline-flex items-center gap-tight rounded-pill ${centered ? 'self-center' : 'self-start'} px-loose py-snug pt-snug text-base font-semibold transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 ${
+          className={`relative z-10 mt-auto inline-flex items-center gap-tight rounded-pill ${centered ? 'self-center' : 'self-start'} px-loose py-snug pt-snug text-base font-semibold ${
             dark ? 'bg-background-primary text-text-primary' : 'bg-text-primary text-background-primary'
           }`}
         >
@@ -101,7 +101,7 @@ function Tile({
         </span>
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 hidden transition-transform duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:block"
+          className="pointer-events-none absolute inset-0 hidden md:block"
         >
           {sketch}
         </span>
@@ -220,7 +220,7 @@ export function ExploreTiles({ headlines = [] }: { headlines?: NewsHeadline[] })
         <Tile
           href="/guides"
           tone="light"
-          tag="Free · no signup"
+          tag="Free, no signup"
           title="Free courses for designers."
           body="Hands-on paths for Claude Code, Claude Design, Cursor, GitHub Copilot and GitHub."
           action="Browse courses"

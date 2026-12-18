@@ -88,7 +88,7 @@ export function PaywallModal({ onClose, mode, auditCountAtTrigger, onUnlocked }:
   };
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-modal">
       <div className="absolute inset-0 bg-text-primary/70 backdrop-blur-md" onClick={handleDismiss} />
 
       <div className="absolute inset-0 overflow-y-auto">
@@ -102,7 +102,7 @@ export function PaywallModal({ onClose, mode, auditCountAtTrigger, onUnlocked }:
             <button
               type="button"
               onClick={handleDismiss}
-              className="absolute top-4 right-4 p-1.5 text-text-tertiary hover:text-text-primary rounded-lg transition-colors z-10"
+              className="absolute top-4 right-4 p-1.5 text-text-tertiary hover:text-text-primary rounded-lg transition-colors z-dropdown"
               aria-label="Close"
             >
               <XMarkIcon className="w-5 h-5" />
@@ -164,7 +164,7 @@ export function PaywallModal({ onClose, mode, auditCountAtTrigger, onUnlocked }:
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-primary opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-primary"></span>
                   </span>
-                  Free · No card needed
+                  Free, no card needed
                 </div>
 
                 <h2 className="text-[22px] font-semibold text-text-primary tracking-tight leading-[1.2] mb-2">

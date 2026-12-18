@@ -71,7 +71,7 @@ export function CallOfferBlock({ variant = 'full', source, className = '' }: Cal
     >
       <div className="flex items-center gap-2 mb-4">
         <span className="px-3 py-1.5 rounded-full text-xs font-medium bg-accent-subtle text-accent-primary border border-info">
-          {CALL_OFFER.priceLabel} · {CALL_OFFER.durationLabel}
+          {CALL_OFFER.priceLabel} for {CALL_OFFER.durationLabel}
         </span>
       </div>
 
@@ -90,7 +90,7 @@ export function CallOfferBlock({ variant = 'full', source, className = '' }: Cal
         onClick={onClick}
         className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium bg-accent-primary text-white hover:bg-accent-hover transition-colors"
       >
-        Book a session · {CALL_OFFER.priceLabel}
+        Book a session for {CALL_OFFER.priceLabel}
       </Link>
     </div>
   );

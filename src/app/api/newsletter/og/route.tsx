@@ -78,7 +78,7 @@ export async function GET(request: NextRequest) {
         title={cleanTitle}
         items={items.map((item) => ({ ...item, icon: getProductIconUrl(item.product || '') }))}
         ctaText="Detailed product analysis & UX implications inside"
-        ctaButton={`Read the full ${label.toLowerCase()} →`}
+        ctaButton={`Read the full ${label.toLowerCase()}`}
       />
     ),
     {

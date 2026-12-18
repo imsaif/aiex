@@ -278,7 +278,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
         {/* Hero */}
         <section className="max-w-5xl mx-auto px-6 pt-8 pb-12 md:pb-16">
-          <p className="text-sm font-semibold uppercase tracking-wide text-accent-primary mb-4">
+          <p className="text-sm font-semibold text-accent-primary mb-4">
             Pattern Category
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">

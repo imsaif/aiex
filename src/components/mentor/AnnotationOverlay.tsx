@@ -122,9 +122,9 @@ export function AnnotationOverlay({
                 <div className="flex items-center gap-2 mb-2">
                   <span
                     className={`
-                      px-2 py-0.5 text-[10px] font-semibold uppercase rounded-full
-                      ${colors.bg} text-white
-                    `}
+ px-2 py-0.5 text-xs font-semibold rounded-full
+ ${colors.bg} text-white
+ `}
                   >
                     {annotation.severity}
                   </span>

@@ -201,14 +201,14 @@ export function CenterUpload({
                 <button
                   type="button"
                   onClick={goToPrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-background-primary/90 backdrop-blur-sm rounded-full shadow-lg border border-border-primary/50 text-text-secondary hover:text-text-primary hover:bg-background-primary transition-colors z-10 cursor-pointer"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-background-primary/90 backdrop-blur-sm rounded-full shadow-lg border border-border-primary/50 text-text-secondary hover:text-text-primary hover:bg-background-primary transition-colors z-dropdown cursor-pointer"
                 >
                   <ChevronLeftIcon className="w-5 h-5" />
                 </button>
                 <button
                   type="button"
                   onClick={goToNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-background-primary/90 backdrop-blur-sm rounded-full shadow-lg border border-border-primary/50 text-text-secondary hover:text-text-primary hover:bg-background-primary transition-colors z-10 cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-background-primary/90 backdrop-blur-sm rounded-full shadow-lg border border-border-primary/50 text-text-secondary hover:text-text-primary hover:bg-background-primary transition-colors z-dropdown cursor-pointer"
                 >
                   <ChevronRightIcon className="w-5 h-5" />
                 </button>
@@ -357,7 +357,7 @@ export function CenterUpload({
       {/* Header content above upload card */}
       {header}
       {/* Upload Card */}
-      <div className="relative w-full max-w-md z-10">
+      <div className="relative w-full max-w-md z-dropdown">
         <div
           {...getRootProps()}
           className="relative bg-background-primary rounded-3xl shadow-xl p-5"
@@ -379,7 +379,7 @@ export function CenterUpload({
             <p className="text-sm font-medium text-text-primary">
               {isDragActive ? 'Drop them here!' : 'Drop any AI interface screenshot'}
             </p>
-            <p className="text-xs text-text-tertiary mt-1">PNG, JPG, or WebP · up to {MAX_IMAGES} images</p>
+            <p className="text-xs text-text-tertiary mt-1">PNG, JPG or WebP, up to {MAX_IMAGES} images</p>
           </div>
 
           {/* Demo link */}

@@ -155,7 +155,7 @@ export default function SkillsPage() {
               not needed — "38 AI UX Skills for Claude Code" broke after
               "Claude", splitting the product name across two lines. */}
           <div>
-            <p className="type-eyebrow mb-4 font-semibold uppercase text-accent-primary">
+            <p className="type-eyebrow mb-4 font-semibold text-accent-primary">
               Free Claude Code Skills
             </p>
             <h1

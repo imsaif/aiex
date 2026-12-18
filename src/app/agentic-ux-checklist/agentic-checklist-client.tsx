@@ -194,7 +194,7 @@ export function AgenticChecklistClient() {
           <div className="max-w-lg mx-auto w-full">
             {/* What's Inside - Cards */}
             <div className="mb-10">
-              <h2 className="text-xs text-gray-300 font-semibold uppercase tracking-wide mb-4">
+              <h2 className="text-sm text-gray-300 font-semibold mb-4">
                 What&apos;s Inside: 8 Patterns
               </h2>
               <div className="grid grid-cols-2 gap-3">

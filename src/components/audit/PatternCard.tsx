@@ -109,7 +109,7 @@ export function PatternCard({ pattern, context, examples = [], onImplementationC
                 className="group block border border-border-primary rounded-xl overflow-hidden bg-background-secondary hover:border-accent-primary transition-all hover:scale-[1.02]"
               >
                 {example.image && (
-                  <div className="h-24 overflow-hidden bg-gray-100 dark:bg-gray-800">
+                  <div className="h-24 overflow-hidden bg-surface-secondary">
                     <img
                       src={example.image}
                       alt={example.altText || example.title}
@@ -149,7 +149,7 @@ export function PatternCard({ pattern, context, examples = [], onImplementationC
           rel="noopener noreferrer"
           className="flex-1 px-4 py-2 border-2 border-border-primary rounded-xl font-semibold text-text-primary hover:border-border-secondary transition-colors text-center text-sm"
         >
-          Learn More →
+          Learn More
         </a>
       </div>
     </div>

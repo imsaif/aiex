@@ -42,7 +42,7 @@ export function LeftSidebar() {
 
       {/* What We Check */}
       <div className="flex-1">
-        <h3 className="text-sm font-semibold text-text-tertiary uppercase tracking-wider mb-4">
+        <h3 className="text-sm font-semibold text-text-tertiary mb-4">
           What We Check
         </h3>
         <div className="space-y-1">
