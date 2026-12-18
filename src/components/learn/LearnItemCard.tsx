@@ -51,7 +51,7 @@ export default function LearnItemCard({
         // card on a tint is already legible as a target, so the state change is
         // the border alone. Both a fill swap and a shadow were louder than the
         // event they were reporting.
-        className="group flex items-start gap-5 rounded-card border border-border-primary bg-surface-primary px-6 py-5 transition-colors hover:border-border-secondary"
+        className="group flex items-start gap-5 rounded-card border border-border-primary bg-surface-primary px-6 py-6 transition-colors hover:border-border-secondary"
       >
         <div className="min-w-0 flex-1">
           {/* Title first. Capped measure, not the full row. */}

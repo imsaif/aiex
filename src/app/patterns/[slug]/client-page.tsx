@@ -160,14 +160,14 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
         {/* Problem and Solution Side by Side */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <section className="bg-surface-primary p-6 rounded-lg border border-border-primary shadow-sm">
-            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-4 border-b border-border-secondary">Problem</h2>
+            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-6 border-b border-border-secondary">Problem</h2>
             <div className="prose prose-lg max-w-none text-text-secondary">
               <p>{pattern.content.problem}</p>
             </div>
           </section>
 
           <section className="bg-surface-primary p-6 rounded-lg border border-border-primary shadow-sm">
-            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-4 border-b border-border-secondary">Solution</h2>
+            <h2 className="text-2xl font-bold text-text-primary pb-3 mb-6 border-b border-border-secondary">Solution</h2>
             <div className="prose prose-lg max-w-none text-text-secondary">
               <p>{pattern.content.solution}</p>
             </div>
@@ -293,7 +293,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
           <div className="bg-surface-primary border border-border-primary rounded-lg shadow-sm overflow-hidden">
             <div className="flex flex-col md:flex-row">
               <div className="flex-1 p-6 md:p-8 border-b md:border-b-0 md:border-r border-border-primary">
-                <h3 className="text-xl font-semibold text-text-primary mb-5 pb-2 border-b border-border-secondary">
+                <h3 className="text-xl font-semibold text-text-primary mb-4 pb-2 border-b border-border-secondary">
                   Implementation Guidelines
                 </h3>
                 <div className="space-y-4">
@@ -309,7 +309,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
               </div>
 
               <div className="flex-1 p-6 md:p-8 bg-[#F0F1F5] dark:bg-[#162036] bg-grain">
-                <h3 className="text-xl font-semibold text-text-primary mb-5 pb-2 border-b border-border-secondary">
+                <h3 className="text-xl font-semibold text-text-primary mb-4 pb-2 border-b border-border-secondary">
                   Design Considerations
                 </h3>
                 <div className="space-y-4">
@@ -421,7 +421,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
 
         {/* Newsletter Signup */}
         <section>
-          <div className="bg-surface-primary border border-border-primary rounded-2xl p-8 md:p-12 shadow-card">
+          <div className="bg-surface-primary border border-border-primary rounded-2xl p-6 md:p-8 shadow-card">
             <InlineNewsletterSignup
               variant="pattern-detail"
               source="patterns"

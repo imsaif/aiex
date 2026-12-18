@@ -32,7 +32,7 @@ export default function LearnSection({
           piled on the right, which reads as the page being off-centre rather
           than as a margin. Centring splits it: an even gutter each side, and
           the section rules still run the full width behind it. */}
-      <div className="mb-12 mx-auto max-w-[1100px]">
+      <div className="mb-12 max-w-[1100px]">
         {/* The ordinal sits outside the text column so the heading and the
             intro share a left edge. Previously the ordinal pushed only the
             heading across, and the intro hung to the left of its own title. */}
@@ -49,7 +49,7 @@ export default function LearnSection({
         </div>
       </div>
 
-      <ol className="mx-auto max-w-[1100px] space-y-3">
+      <ol className="max-w-[1100px] space-y-3">
         {section.items.map((item, i) => (
           <LearnItemCard key={item.href} item={item} ordinal={i + 1} />
         ))}
@@ -59,7 +59,7 @@ export default function LearnSection({
           the section's own right edge, 80px past the cards it belongs to, so
           the one control in the band was the only thing not lining up with
           anything. */}
-      <div className="mx-auto mt-6 flex max-w-[1100px] justify-end">
+      <div className="mt-6 flex max-w-[1100px] justify-end">
         <Link prefetch={false}
           href={section.more.href}
           className="type-caption inline-flex items-center gap-2 rounded-card border border-border-primary px-4 py-2 font-semibold text-text-primary transition-colors hover:border-accent-primary/40 hover:text-accent-primary"

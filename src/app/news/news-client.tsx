@@ -241,9 +241,9 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
         }
       />
 
-      {/* max-w-7xl to match the hero container above. Was 5xl, which left a lot of
-          dead margin on wide screens and forced the product chips onto 2-3 rows. */}
-      <div className="max-w-7xl mx-auto px-6 py-8 md:py-16">
+      {/* No container of its own: the console shell sets the width and margin,
+          so the list starts at the same edge as every other console page. */}
+      <div className="py-8 md:py-16">
         {/* Filter Bar. Contained in a bordered panel so the controls read as one
             object distinct from the list beneath them — on an all-white page the
             rows previously floated with nothing grouping them. Rows are separated
@@ -528,7 +528,7 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
 
       {/* Deep Dives Section */}
       <section className="border-t border-border-secondary">
-        <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+        <div className="py-16 md:py-20">
           <div className="mb-10">
             <span className="text-sm font-medium text-text-tertiary">From the editor</span>
             <h2 className="text-2xl md:text-3xl font-semibold text-text-primary mt-2">Deep Dives</h2>
@@ -609,7 +609,7 @@ export default function NewsClient({ initialNewsletters, totalStories = null }: 
                 <p className="text-base text-text-secondary leading-relaxed mb-4">
                   {article.summary}
                 </p>
-                <div className="flex items-center gap-4 mb-5 text-sm text-text-tertiary">
+                <div className="flex items-center gap-4 mb-4 text-sm text-text-tertiary">
                   <span className="inline-flex items-center gap-1">
                     <span className="text-base grayscale">👏</span>
                     {article.claps}

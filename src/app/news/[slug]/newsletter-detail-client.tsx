@@ -77,8 +77,8 @@ export default function NewsletterDetailClient({
     <main className="text-text-primary">
 
       {/* Header */}
-      <section className="pt-10 md:pt-12 pb-8">
-        <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6`}>
+      <section className="pt-10 pb-8">
+        <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'}`}>
           {/* Back link */}
           <Link prefetch={false}
             href="/news"
@@ -149,9 +149,9 @@ export default function NewsletterDetailClient({
       {/* Content: the web layout when the issue has stored stories, otherwise
           the email HTML (issues from before February 2026). */}
       {body ? (
-        <article className="max-w-3xl mx-auto px-6 pb-12 md:pb-16">{body}</article>
+        <article className="max-w-3xl pb-12 md:pb-16">{body}</article>
       ) : (
-        <article className="max-w-4xl mx-auto px-6 py-12 md:py-16">
+        <article className="max-w-4xl py-12 md:py-16">
           <div
             ref={contentRef}
             className="max-w-none [&>*]:max-w-none newsletter-content newsletter-dark-mode"
@@ -161,8 +161,8 @@ export default function NewsletterDetailClient({
       )}
 
       {/* Newsletter Subscription CTA */}
-      <section className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6 py-12 md:py-16`}>
-        <div className="bg-surface-primary border border-primary rounded-2xl p-8 md:p-12 shadow-card">
+      <section className={`${body ? 'max-w-3xl' : 'max-w-4xl'} py-12 md:py-16`}>
+        <div className="bg-surface-primary border border-primary rounded-2xl p-6 md:p-8 shadow-card">
           <InlineNewsletterSignup
             variant="news"
             customHeading="Enjoyed this issue?"
@@ -174,14 +174,14 @@ export default function NewsletterDetailClient({
       </section>
 
       {/* Navigation */}
-      <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'} mx-auto px-6 pb-16`}>
+      <div className={`${body ? 'max-w-3xl' : 'max-w-4xl'} pb-16`}>
         <div className="border-t border-primary pt-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Previous */}
             {previousNewsletter ? (
               <Link prefetch={false}
                 href={`/news/${previousNewsletter.slug}`}
-                className="group p-4 rounded-xl border border-primary hover:border-secondary transition-colors"
+                className="group p-6 rounded-xl border border-primary hover:border-secondary transition-colors"
               >
                 <div className="flex items-center gap-2 text-text-tertiary text-sm mb-2">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,7 +206,7 @@ export default function NewsletterDetailClient({
             {nextNewsletter ? (
               <Link prefetch={false}
                 href={`/news/${nextNewsletter.slug}`}
-                className="group p-4 rounded-xl border border-primary hover:border-secondary transition-colors md:text-right"
+                className="group p-6 rounded-xl border border-primary hover:border-secondary transition-colors md:text-right"
               >
                 <div className="flex items-center gap-2 text-text-tertiary text-sm mb-2 md:justify-end">
                   Next Issue

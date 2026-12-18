@@ -579,7 +579,7 @@ const renderSection = (
           <h2
             key={index}
             id={id}
-            className="type-h2 scroll-mt-24 text-text-primary mt-14 mb-5 border-t border-border-primary pt-10"
+            className="type-h2 scroll-mt-24 text-text-primary mt-12 mb-6 border-t border-border-primary pt-10"
           >
             {section.content}
           </h2>

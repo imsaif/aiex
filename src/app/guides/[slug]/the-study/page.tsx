@@ -119,7 +119,7 @@ export default async function CourseStudyPage({ params }: StudyPageProps) {
         <Navbar inConsole />
         <LearnShell sidebar={<LearnSidebar currentGuideSlug={guide.slug} />}>
           <div className="pt-10 pb-16">
-            <div className="pt-2">
+            <div>
               <nav className="mb-6 text-sm text-text-secondary" aria-label="Breadcrumb">
                 <ol className="flex flex-wrap items-center gap-2">
                   <li>
@@ -145,7 +145,7 @@ export default async function CourseStudyPage({ params }: StudyPageProps) {
                   </span>
                   <span className="text-xs text-text-secondary">By Imran Mohammed</span>
                 </div>
-                <h1 className="text-4xl md:text-5xl font-semibold mb-5 leading-tight">{study.title}</h1>
+                <h1 className="text-4xl md:text-5xl font-semibold mb-6 leading-tight">{study.title}</h1>
                 <p className="type-lead text-text-secondary">{study.description}</p>
               </header>
 

@@ -264,7 +264,7 @@ export default function DashboardClient({
   );
 
   return (
-    <section className="max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+    <section className="pt-10 pb-12">
       {pageHeader}
       {isLoading || auditsLoading ? (
         <>
@@ -276,7 +276,7 @@ export default function DashboardClient({
         <>
           {header}
           <div className="rounded-card border border-border-primary bg-surface-primary p-8 sm:p-12 text-center">
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-accent-subtle">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent-subtle">
             <BookmarkIcon className="h-7 w-7 text-accent-primary" aria-hidden="true" />
           </div>
           <h3 className="text-2xl font-semibold text-text-primary mb-2">
@@ -385,7 +385,7 @@ export default function DashboardClient({
               view while the user selects items */}
           <div className="mt-8 lg:mt-0 lg:sticky lg:top-24 self-start">
             <div className="rounded-card border border-border-primary bg-background-grain p-6">
-              <div className="flex items-center gap-2.5 mb-2">
+              <div className="flex items-center gap-2 mb-2">
                 <CommandLineIcon className="h-5 w-5 text-accent-primary shrink-0" aria-hidden="true" />
                 <h2 className="text-lg font-semibold text-text-primary">Download skill pack</h2>
               </div>
@@ -471,15 +471,15 @@ export default function DashboardClient({
                 What you get
               </h3>
               <ul className="space-y-3 text-sm text-text-secondary">
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2">
                   <CheckIcon className="h-4 w-4 shrink-0 mt-0.5 text-accent-primary" aria-hidden="true" />
                   One skill per pattern, written to trigger on its own when the work matches
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2">
                   <CheckIcon className="h-4 w-4 shrink-0 mt-0.5 text-accent-primary" aria-hidden="true" />
                   Installs in any repo in under a minute, no configuration
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2">
                   <CheckIcon className="h-4 w-4 shrink-0 mt-0.5 text-accent-primary" aria-hidden="true" />
                   Your coding agent applies the pattern even when you are not watching
                 </li>
@@ -493,7 +493,7 @@ export default function DashboardClient({
       {recommendedCourses.length > 0 && (
         <div className="mt-8">
           <div className="rounded-card border border-border-primary bg-surface-primary p-6 md:p-8">
-            <div className="flex items-center gap-2.5 mb-1">
+            <div className="flex items-center gap-2 mb-1">
               <AcademicCapIcon className="h-5 w-5 text-accent-primary" aria-hidden="true" />
               <h2 className="text-xl font-semibold text-text-primary">Courses for your pack</h2>
             </div>

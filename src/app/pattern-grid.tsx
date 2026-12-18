@@ -124,7 +124,7 @@ export default function PatternGrid({ patterns, categories, allProducts, allIndu
           {/* Patterns Grid */}
           <div>
             {/* Search Bar */}
-            <div className="mb-6 bg-surface-primary rounded-card p-5 border border-border-primary shadow-card">
+            <div className="mb-6 bg-surface-primary rounded-card p-6 border border-border-primary shadow-card">
               <UnifiedSearchBar
                 placeholder="Search any AI Pattern you need"
                 value={searchQuery}
@@ -142,7 +142,7 @@ export default function PatternGrid({ patterns, categories, allProducts, allIndu
             </div>
 
             {/* Filter Bars */}
-            <div className="bg-surface-primary rounded-card p-5 border border-border-primary shadow-card mb-8">
+            <div className="bg-surface-primary rounded-card p-6 border border-border-primary shadow-card mb-8">
               <div className="flex flex-wrap items-start gap-3">
                 <ProductFilterBar
                   products={allProducts}
