@@ -192,15 +192,15 @@ export function PatternShowcase() {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
       }}
-      className="rounded-modal border border-border-primary bg-surface-primary shadow-card p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start text-left"
+      className="rounded-modal border border-border-primary bg-surface-primary shadow-card p-loose sm:p-roomy lg:px-12 lg:py-12 grid gap-roomy lg:gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start lg:items-center text-left"
     >
       {/* Left: the pattern the chat is showing, and all six to jump between. */}
-      <div className="min-w-0 flex flex-col gap-loose text-text-primary">
+      <div className="min-w-0 flex flex-col gap-loose lg:gap-10 text-text-primary">
         {/* Four parts only (2026-12-18): the question, one sentence, the
             list (the highlighted pattern opens to its one-line description)
             and the audit link. An h2, as the old audit section's was. */}
         <div className="flex flex-col">
-          <h2 className="mb-snug text-2xl sm:text-3xl font-bold tracking-tight leading-tight">{INTRO_TITLE}</h2>
+          <h2 className="mb-default text-2xl sm:text-3xl font-bold tracking-tight leading-tight">{INTRO_TITLE}</h2>
           <p className="text-base leading-normal text-text-secondary">{INTRO_BODY}</p>
         </div>
         <ul
@@ -213,7 +213,7 @@ export function PatternShowcase() {
                 type="button"
                 aria-pressed={i === a}
                 onClick={() => pick(i)}
-                className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-3 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
+                className={`w-full flex items-center gap-snug text-left text-base py-2 lg:py-4 lg:px-4 lg:-ml-px lg:border-l-2 transition-colors duration-200 ease-out ${
                   i === a
                     ? 'text-text-primary font-bold lg:border-text-primary'
                     : 'text-text-secondary hover:text-text-primary lg:border-transparent'
@@ -239,8 +239,8 @@ export function PatternShowcase() {
                   (one line) so the list keeps its height whichever is open.
                   No aria-live: the pressed button already says which. */}
               <p
-                className={`overflow-hidden pl-[3.25rem] pr-4 text-base leading-normal text-text-secondary transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none ${
-                  i === a ? 'h-7 opacity-100' : 'h-0 opacity-0'
+                className={`-mt-1.5 overflow-hidden pl-[3.25rem] pr-4 text-base leading-normal text-text-secondary transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                  i === a ? 'h-9 opacity-100' : 'h-0 opacity-0'
                 }`}
               >
                 {p.title}
@@ -255,7 +255,7 @@ export function PatternShowcase() {
           pattern list on the left is what readers use. */}
       {/* min-w-0: never wider than the screen, whatever the chat holds. */}
       <div className="pointer-events-none select-none min-w-0 rounded-card bg-background-tertiary bg-dot-pattern p-tight sm:p-loose">
-      <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose flex flex-col gap-default text-base">
+      <div className="rounded-card border border-demo-border bg-demo-surface text-demo-text shadow-elevated px-default py-default sm:px-loose sm:py-loose lg:p-roomy flex flex-col gap-default lg:gap-loose text-base">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-tight font-bold text-demo-brand-strong">
             <span
