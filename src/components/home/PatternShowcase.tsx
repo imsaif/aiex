@@ -183,6 +183,20 @@ export function PatternShowcase() {
 
   const row = () => 'relative -mx-2 -my-1.5 px-2 py-1.5';
 
+  // Secondary to the hero's "Get your skills" (2026-12-18). Left column on
+  // desktop; under the chat on phones.
+  const auditCta = (
+    <div className="flex flex-col items-start gap-tight">
+      <Link
+        href="/audit"
+        className="inline-flex items-center justify-center gap-tight rounded-pill border border-border-primary bg-surface-primary px-roomy py-snug text-base font-semibold text-text-primary transition-colors duration-200 ease-out hover:border-text-primary motion-reduce:transition-none"
+      >
+        Audit a screenshot
+      </Link>
+      <p className="type-caption text-text-secondary">Free, no signup, and screenshots are never stored.</p>
+    </div>
+  );
+
   return (
     <div
       ref={rootRef}
@@ -248,16 +262,7 @@ export function PatternShowcase() {
             </li>
           ))}
         </ul>
-        {/* Secondary to the hero's "Get your skills" (2026-12-18). */}
-        <div className="flex flex-col items-start gap-tight">
-          <Link
-            href="/audit"
-            className="inline-flex items-center justify-center gap-tight rounded-pill border border-border-primary bg-surface-primary px-roomy py-snug text-base font-semibold text-text-primary transition-colors duration-200 ease-out hover:border-text-primary motion-reduce:transition-none"
-          >
-            Audit a screenshot
-          </Link>
-          <p className="type-caption text-text-secondary">Free, no signup, and screenshots are never stored.</p>
-        </div>
+        <div className="hidden lg:block">{auditCta}</div>
       </div>
 
       {/* Right: the example chat as a frame on a design canvas. A picture of
@@ -378,6 +383,8 @@ export function PatternShowcase() {
         </div>
       </div>
       </div>
+      {/* Phones: after the chat, once people have seen what it checks. */}
+      <div className="lg:hidden">{auditCta}</div>
     </div>
   );
 }
