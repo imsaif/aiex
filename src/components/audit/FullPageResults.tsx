@@ -106,7 +106,7 @@ function FormattedChatMessage({ content }: { content: string }) {
         const headerMatch = section.match(/^\*\*([^*]+)\*\*$/);
         if (headerMatch) {
           return (
-            <p key={idx} className="font-semibold text-text-primary text-sm uppercase tracking-wide pt-2 border-t border-border-primary/50 mt-2">
+            <p key={idx} className="font-semibold text-text-primary text-sm pt-2 border-t border-border-primary/50 mt-2">
               {headerMatch[1]}
             </p>
           );
@@ -295,7 +295,7 @@ function EmptyAuditState({
                   )}
                   {surfaceDescription && (
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-2">What we saw</p>
+                      <p className="text-sm font-semibold text-text-tertiary mb-2">What we saw</p>
                       <p className="text-base text-text-secondary leading-relaxed line-clamp-5">{surfaceDescription}</p>
                     </div>
                   )}
@@ -303,7 +303,7 @@ function EmptyAuditState({
               )}
               {generalObservations && generalObservations.length > 0 && (
                 <div className="px-5 py-5 rounded-xl bg-background-secondary border border-border-primary">
-                  <p className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-3">A few general UX notes</p>
+                  <p className="text-sm font-semibold text-text-tertiary mb-3">A few general UX notes</p>
                   <ul className="space-y-2.5">
                     {generalObservations.map((note, i) => (
                       <li key={i} className="flex gap-2.5 text-base text-text-secondary leading-relaxed">
@@ -315,7 +315,7 @@ function EmptyAuditState({
                 </div>
               )}
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-3">Works best on</p>
+                <p className="text-sm font-semibold text-text-tertiary mb-3">Works best on</p>
                 <div className="flex flex-wrap gap-2">
                   <span className="text-base px-4 py-1.5 rounded-full bg-background-secondary border border-border-primary text-text-secondary">Chat threads</span>
                   <span className="text-base px-4 py-1.5 rounded-full bg-background-secondary border border-border-primary text-text-secondary">Code assistants</span>
@@ -330,7 +330,7 @@ function EmptyAuditState({
         <div className="bg-background-primary border border-border-primary rounded-2xl p-5 sm:p-12 lg:p-14">
           <div className="grid lg:grid-cols-5 gap-6 sm:gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-2">
-              <p className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-3">
+              <p className="text-sm font-semibold text-text-tertiary mb-3">
                 Or skip the screenshot
               </p>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-text-primary mb-3 sm:mb-4 leading-tight">
@@ -401,7 +401,7 @@ function EmptyAuditState({
 
           {hasSuggestions && !submitting && (
             <div className="mt-10 pt-10 border-t border-border-primary">
-              <p className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-5">
+              <p className="text-sm font-semibold text-text-tertiary mb-5">
                 {suggestions!.length} relevant {suggestions!.length === 1 ? 'pattern' : 'patterns'}
               </p>
               <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -738,7 +738,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             toolMark={<CyclingToolMark />}
             logos={
               <>
-                <p className="text-[9px] font-bold text-text-secondary uppercase tracking-tight mb-4 text-center">
+                <p className="text-[9px] font-bold text-text-secondary tracking-tight mb-4 text-center">
                   Patterns observed in products from
                 </p>
                 <div className="overflow-hidden">
@@ -938,7 +938,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
               loosely-related guide would teach people to skip the block. */}
           {!isDemoMode && relatedGuides.length > 0 && (
             <section className="mt-8">
-              <p className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4">
+              <p className="text-sm font-semibold text-text-tertiary mb-4">
                 Learn
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -1071,7 +1071,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             {!isDemoMode && savableSlugs.length > 0 && (
               <div className="rounded-2xl border border-border-primary bg-background-primary p-5">
                 <div className="flex items-baseline justify-between gap-2 mb-1">
-                  <p className="text-sm font-semibold uppercase tracking-wider text-accent-primary">Your pack</p>
+                  <p className="text-sm font-semibold text-accent-primary">Your pack</p>
                   <p className="text-sm font-semibold text-text-primary tabular-nums">
                     {packCount} skill{packCount === 1 ? '' : 's'}
                   </p>
@@ -1335,7 +1335,6 @@ function DemoStartForm({
         className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-accent-primary text-white dark:text-gray-900 text-base font-semibold hover:bg-accent-hover transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
       >
         Get your skills
-        <span aria-hidden>→</span>
       </button>
 
       {pillCopy && (

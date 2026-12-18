@@ -95,7 +95,7 @@ export function UpgradePrompt({
       {currentUsage && (
         <div className="mb-6 p-4 bg-background-secondary rounded-xl">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-text-secondary uppercase tracking-wide">
+            <span className="text-xs font-medium text-text-secondary">
               Usage
             </span>
             <span className="text-sm font-semibold text-text-primary">
@@ -113,7 +113,7 @@ export function UpgradePrompt({
 
       {/* Benefits */}
       <div className="mb-6">
-        <h4 className="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">
+        <h4 className="text-xs font-semibold text-text-secondary mb-3">
           Premium Benefits
         </h4>
         <ul className="space-y-2">

@@ -72,7 +72,7 @@ export function InstallPicker({ options }: { options: InstallOption[] }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3">
-        <span className="type-footnote shrink-0 uppercase tracking-wide text-text-secondary">
+        <span className="type-footnote shrink-0 text-text-secondary">
           Install via
         </span>
         <div

@@ -110,7 +110,7 @@ export function SkillsDirectory({ rows, categories }: SkillsDirectoryProps) {
                 >
                   <div className="lg:sticky lg:top-24 lg:self-start">
                     <h2 className="type-h3 mb-2 text-text-primary">{category}</h2>
-                    <p className="type-eyebrow uppercase text-text-secondary">
+                    <p className="type-eyebrow text-text-secondary">
                       {categoryRows.length}{' '}
                       {categoryRows.length === 1 ? 'skill' : 'skills'}
                     </p>
@@ -142,7 +142,7 @@ export function SkillsDirectory({ rows, categories }: SkillsDirectoryProps) {
                         together without a magic number. */}
                     <div className="mb-1.5 hidden items-center gap-4 sm:flex">
                       <span className="flex-1" />
-                      <p className="type-footnote uppercase tracking-wide text-text-secondary">
+                      <p className="type-footnote text-text-secondary">
                         Seen in
                       </p>
                       <span aria-hidden="true" className="h-9 w-9 shrink-0" />

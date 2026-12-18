@@ -33,7 +33,7 @@ export default function WebIssueStories({ issue }: { issue: WebIssue }) {
                 </span>
                 <span>
                   <span className="font-medium text-text-primary">{story.label}</span>
-                  {story.dateLabel && <span> · {story.dateLabel}</span>}
+                  {story.dateLabel && <span>, {story.dateLabel}</span>}
                 </span>
               </p>
 
@@ -79,7 +79,7 @@ export default function WebIssueStories({ issue }: { issue: WebIssue }) {
                       href={`/patterns/${story.pattern.slug}`}
                       className="text-accent-primary hover:underline"
                     >
-                      Pattern: {story.pattern.title} →
+                      Pattern: {story.pattern.title}
                     </Link>
                   )}
                 </p>
@@ -106,7 +106,7 @@ export default function WebIssueStories({ issue }: { issue: WebIssue }) {
                 href={`/patterns/${issue.idea.pattern.slug}`}
                 className="text-accent-primary hover:underline"
               >
-                Pattern: {issue.idea.pattern.title} →
+                Pattern: {issue.idea.pattern.title}
               </Link>
             </p>
           )}

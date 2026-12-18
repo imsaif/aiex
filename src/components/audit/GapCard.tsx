@@ -132,7 +132,7 @@ export function GapCard({ gap, index, isHighlighted, prominent, isTopPriority, r
             </span>
           )}
           {isTop && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-pill text-sm font-bold uppercase tracking-wider bg-accent-subtle text-accent-primary">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-pill text-sm font-bold bg-accent-subtle text-accent-primary">
               Start here
             </span>
           )}

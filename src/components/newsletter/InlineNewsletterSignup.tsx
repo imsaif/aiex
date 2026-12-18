@@ -159,7 +159,6 @@ export function InlineNewsletterSignup({
                 disabled:opacity-50 disabled:cursor-not-allowed
                 cursor-pointer
                 transition-all duration-200
-                hover:scale-[1.02] active:scale-[0.98]
                 whitespace-nowrap
                 ${isHero ? 'text-lg' : isPatternDetail ? 'text-base' : 'text-sm'}
               `}

@@ -45,7 +45,7 @@ export function InlineAuditCTA({ variant }: InlineAuditCTAProps) {
   if (variant === 'sidebar') {
     return (
       <div className="bg-surface-primary border-2 border-accent-primary/30 rounded-2xl shadow-sm p-6">
-        <div className="text-xs font-semibold text-accent-primary uppercase tracking-wide mb-3 flex items-center gap-1.5">
+        <div className="text-xs font-semibold text-accent-primary mb-3 flex items-center gap-1.5">
           <BeakerIcon className="w-4 h-4" />
           30-second check
         </div>

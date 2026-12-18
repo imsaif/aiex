@@ -93,7 +93,7 @@ export function PatternModal({ isOpen, onClose, pattern }: PatternModalProps) {
   const guidelines = (fullPatternData?.content?.guidelines || []) as Array<string | { title: string }>;
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-modal">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
@@ -129,7 +129,7 @@ export function PatternModal({ isOpen, onClose, pattern }: PatternModalProps) {
               {/* Description */}
               {fullPatternData?.description && (
                 <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-text-tertiary uppercase tracking-wide mb-2">
+                  <h3 className="text-sm font-semibold text-text-tertiary mb-2">
                     About This Pattern
                   </h3>
                   <p className="text-text-secondary leading-relaxed">
@@ -141,7 +141,7 @@ export function PatternModal({ isOpen, onClose, pattern }: PatternModalProps) {
               {/* Evidence from Audit */}
               {pattern.evidence && (
                 <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-text-tertiary uppercase tracking-wide mb-2">
+                  <h3 className="text-sm font-semibold text-text-tertiary mb-2">
                     What We Found
                   </h3>
                   <p className="text-text-primary leading-relaxed bg-background-secondary p-4 rounded-lg">
@@ -153,7 +153,7 @@ export function PatternModal({ isOpen, onClose, pattern }: PatternModalProps) {
               {/* Improvement Suggestion */}
               {pattern.improvement && (pattern.status === 'weak' || pattern.status === 'missing') && (
                 <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-text-tertiary uppercase tracking-wide mb-2">
+                  <h3 className="text-sm font-semibold text-text-tertiary mb-2">
                     Recommendation
                   </h3>
                   <div className="p-4 bg-accent-subtle rounded-lg border border-accent-primary/20">
@@ -165,7 +165,7 @@ export function PatternModal({ isOpen, onClose, pattern }: PatternModalProps) {
               {/* Real-World Examples */}
               {examples.length > 0 && (
                 <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-text-tertiary uppercase tracking-wide mb-3">
+                  <h3 className="text-sm font-semibold text-text-tertiary mb-3">
                     Real-World Examples
                   </h3>
                   <div className="grid grid-cols-2 gap-3">
@@ -201,7 +201,7 @@ export function PatternModal({ isOpen, onClose, pattern }: PatternModalProps) {
               {/* Guidelines Preview */}
               {guidelines.length > 0 && (
                 <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-text-tertiary uppercase tracking-wide mb-2">
+                  <h3 className="text-sm font-semibold text-text-tertiary mb-2">
                     Key Guidelines
                   </h3>
                   <ul className="space-y-2">

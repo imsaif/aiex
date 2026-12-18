@@ -39,15 +39,12 @@ export default function NotFound() {
             <Link href="/news" className="hover:text-text-primary transition-colors">
               News
             </Link>
-            <span>·</span>
             <Link href="/guides" className="hover:text-text-primary transition-colors">
               Guides
             </Link>
-            <span>·</span>
             <Link href="/prompts" className="hover:text-text-primary transition-colors">
               Figma Prompts
             </Link>
-            <span>·</span>
             <Link href="/toolkit" className="hover:text-text-primary transition-colors">
               Toolkit
             </Link>

@@ -371,7 +371,7 @@ export default async function LearnSidebar({
         <div key={group.label}>
         {/* Mono eyebrow, the same voice as the course numbers on /guides, so a
             group name reads as a label and not as one more course. */}
-        <p className="px-3 pb-tight type-eyebrow font-mono font-normal uppercase text-text-secondary">{group.label}</p>
+        <p className="px-3 pb-tight type-eyebrow text-text-secondary">{group.label}</p>
         <ul className="space-y-1.5">
           {group.courses.map((guide) => {
             const isCurrent = guide.slug === currentGuideSlug;
@@ -470,7 +470,7 @@ export default async function LearnSidebar({
           ))}
           <li>
             <RailLink href="/news">
-              All <span aria-hidden="true">→</span>
+              All issues
             </RailLink>
           </li>
         </ul>

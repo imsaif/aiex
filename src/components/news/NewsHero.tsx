@@ -48,7 +48,7 @@ export default function NewsHero({ recentProducts, totalStories, onPickProduct, 
           </p>
           <div className="max-w-lg mx-auto">{signup}</div>
           <p className="type-body font-medium text-text-secondary mt-loose">
-            46,000+ reads · 50+ products analyzed daily
+            46,000+ reads, 50+ products analyzed daily
           </p>
         </div>
 

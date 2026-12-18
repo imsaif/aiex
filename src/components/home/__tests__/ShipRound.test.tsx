@@ -68,7 +68,7 @@ describe('ShipRound', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
     advance();
-    expect(screen.getByText(`Question 1 of ${n} · ${SHIP_ROUNDS[0].topic}`)).toBeInTheDocument();
+    expect(screen.getByText(`Question 1 of ${n}: ${SHIP_ROUNDS[0].topic}`)).toBeInTheDocument();
   });
 
   it('points a perfect score at the courses', () => {

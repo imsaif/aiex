@@ -213,7 +213,6 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
                 className="group inline-flex items-center gap-tight rounded-pill bg-background-primary px-loose py-snug text-base font-semibold text-text-primary transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 {missed.length === 0 ? 'Pick a free course' : `Start with ${missed[0].pattern.name}`}
-                <span aria-hidden>→</span>
               </Link>
               <button
                 type="button"
@@ -256,7 +255,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
                   })}
                 </span>
                 <span>
-                  Question {index + 1} of {rounds.length} · {round.topic}
+                  Question {index + 1} of {rounds.length}: {round.topic}
                 </span>
               </div>
 

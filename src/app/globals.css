@@ -215,7 +215,7 @@ body {
   --type-eyebrow-size: 0.75rem;      /* 12px — uppercase chips above headings */
   --type-eyebrow-weight: 600;
   --type-eyebrow-leading: 1.4;
-  --type-eyebrow-tracking: 0.08em;
+  --type-eyebrow-tracking: 0;
 
   /* Radii — role-named, not size-named */
   --radius-input: 0.5rem;            /* 8px — inputs, small buttons */
@@ -603,7 +603,7 @@ p {
   font-weight: var(--type-eyebrow-weight);
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .loading {

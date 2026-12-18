@@ -222,7 +222,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
                   href={`/guides/${guide.slug}`}
                   className="group block"
                 >
-                  <div className="bg-surface-primary rounded-2xl p-6 border border-border-primary shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200 h-full flex flex-col">
+                  <div className="bg-surface-primary rounded-2xl p-6 border border-border-primary shadow-card hover:shadow-card-hover transition-shadow duration-200 h-full flex flex-col">
                     <span className="inline-block self-start px-2.5 py-1 rounded-full text-xs font-medium bg-surface-secondary text-text-secondary mb-3">
                       {guide.tool}
                     </span>
@@ -404,7 +404,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
                   href={`/patterns/${catPattern.slug}`}
                   className="group block"
                 >
-                  <div className="bg-surface-primary rounded-2xl p-6 border border-border-primary shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200 h-full flex flex-col">
+                  <div className="bg-surface-primary rounded-2xl p-6 border border-border-primary shadow-card hover:shadow-card-hover transition-shadow duration-200 h-full flex flex-col">
                     <h3 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-accent-primary transition-colors">
                       {catPattern.title}
                     </h3>
@@ -421,7 +421,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern, cate
 
         {/* Newsletter Signup */}
         <section>
-          <div className="bg-surface-primary border border-border-primary rounded-2xl p-8 md:p-12 shadow-card animate-fade-in">
+          <div className="bg-surface-primary border border-border-primary rounded-2xl p-8 md:p-12 shadow-card">
             <InlineNewsletterSignup
               variant="pattern-detail"
               source="patterns"

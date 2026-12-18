@@ -246,7 +246,7 @@ export function AuditConsole() {
       </div>
 
       <p className="text-center text-base text-text-secondary">
-        Checked against {PATTERN_COUNT} patterns ·{' '}
+        Checked against {PATTERN_COUNT} patterns:{' '}
         <span
           key={shot}
           className={`font-semibold text-text-primary transition-opacity duration-300 ease-out motion-reduce:transition-none ${

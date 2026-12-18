@@ -61,7 +61,7 @@ function EventRow({ event, past }: { event: EventItem; past: boolean }) {
         <p className="flex items-center gap-2 text-sm text-text-secondary">
           <RoughIcon icon={event.format === 'online' ? VideoCameraIcon : MapPinIcon} className="w-4 h-4" />
           {event.format === 'online' ? `Online${event.platform ? `, ${event.platform}` : ''}` : `${event.venue?.name}, ${event.venue?.area}`}
-          {!past && <span className="text-text-primary font-medium">· {event.priceLabel}</span>}
+          {!past && <span className="text-text-primary font-medium">{event.priceLabel}</span>}
         </p>
       </div>
     </Link>

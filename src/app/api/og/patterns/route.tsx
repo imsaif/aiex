@@ -157,7 +157,7 @@ export async function GET(request: NextRequest) {
               fontWeight: 700,
               color: OG.tertiary,
               letterSpacing: '0.14em',
-              textTransform: 'uppercase',
+              textTransform: '',
               marginBottom: '24px',
               display: 'flex',
             }}

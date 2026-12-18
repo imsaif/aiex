@@ -46,7 +46,7 @@ export default function CallPage() {
           <div className="text-center max-w-3xl mx-auto">
             <div className="flex items-center justify-center gap-2 mb-6">
               <span className="px-3 py-1.5 rounded-full text-xs font-medium bg-accent-subtle text-accent-primary border border-info">
-                {CALL_OFFER.priceLabel} · {CALL_OFFER.durationLabel} · one to one
+                {CALL_OFFER.priceLabel} for {CALL_OFFER.durationLabel}, one to one
               </span>
             </div>
             <h1

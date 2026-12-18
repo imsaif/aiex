@@ -195,7 +195,7 @@ export default function Footer() {
                       href="/resources"
                       className="text-base font-medium text-accent-primary hover:text-accent-hover transition-colors"
                     >
-                      All Resources →
+                      All Resources
                     </a>
                   </li>
                 </ul>

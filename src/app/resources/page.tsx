@@ -75,7 +75,7 @@ export default function ResourcesPage() {
           <p className="mt-6 text-text-secondary">
             Want it done for you?{' '}
             <Link href="/services" className="text-accent-primary hover:text-accent-hover font-medium transition-colors">
-              Get a senior audit of your whole product →
+              Get a senior audit of your whole product
             </Link>
           </p>
         </div>

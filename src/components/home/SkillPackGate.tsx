@@ -181,7 +181,7 @@ function DoneSteps({
       </div>
 
       <div className="flex-1 px-loose pt-loose md:px-roomy">
-        <p className="mb-snug type-eyebrow font-semibold uppercase text-text-secondary">{guide.stepsLabel}</p>
+        <p className="mb-snug type-eyebrow font-semibold text-text-secondary">{guide.stepsLabel}</p>
         {target === 'unsure' ? (
           <>
             <ul className="space-y-tight" aria-label={guide.stepsLabel}>

@@ -331,14 +331,14 @@ export function ScreenshotUpload({ productType, onProductTypeChange, onAnalyze }
                   </p>
                   <p className="text-sm text-text-secondary mt-1">or click to browse or paste from clipboard</p>
                 </div>
-                <p className="text-xs text-text-tertiary">PNG, JPG, or WebP &middot; up to 2 images &middot; Ctrl+V to paste</p>
+                <p className="text-xs text-text-tertiary">PNG, JPG or WebP, up to 2 images. Ctrl+V to paste.</p>
               </div>
             </div>
 
             {/* Sample screenshots — one-click try for users without a screenshot ready */}
             <div className="flex-shrink-0">
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-medium uppercase tracking-wider text-text-tertiary">Or try a sample</span>
+                <span className="text-xs font-medium text-text-tertiary">Or try a sample</span>
                 <span className="flex-1 h-px bg-border-primary" />
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -378,7 +378,7 @@ export function ScreenshotUpload({ productType, onProductTypeChange, onAnalyze }
             /* Manual override — reveal the 8 type tiles as its own card. */
             <div className="rounded-card border border-border-primary bg-background-secondary p-4">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">Pick your product type</span>
+                <span className="text-xs font-semibold text-text-tertiary">Pick your product type</span>
                 {detectedOption && (
                   <button onClick={() => setShowPicker(false)} className="text-xs text-accent-primary hover:underline cursor-pointer">Cancel</button>
                 )}
@@ -414,7 +414,7 @@ export function ScreenshotUpload({ productType, onProductTypeChange, onAnalyze }
           ) : (
             /* Progress card — the three steps advance as you act. */
             <div className="rounded-card border border-border-primary bg-background-secondary p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-text-tertiary mb-3">Progress</div>
+              <div className="text-xs font-semibold text-text-tertiary mb-3">Progress</div>
               <ol className="flex flex-col">
                 <StepRow state={step1State} last={false}>
                   <div className="text-sm font-semibold text-text-primary">Add a screenshot</div>
@@ -441,10 +441,10 @@ export function ScreenshotUpload({ productType, onProductTypeChange, onAnalyze }
                         Detecting…
                       </span>
                     ) : detectedOption ? (
-                      <span><span className="font-medium text-text-primary">{detectedOption.label}</span> · {detectedOption.examplePatterns.slice(0, 2).join(', ')} + more</span>
+                      <span><span className="font-medium text-text-primary">{detectedOption.label}</span>: {detectedOption.examplePatterns.slice(0, 2).join(', ')} + more</span>
                     ) : (
                       <button onClick={() => setShowPicker(true)} className="cursor-pointer text-left">
-                        Auto-detected from your screenshot · <span className="text-accent-primary hover:underline">pick manually</span>
+                        Auto-detected from your screenshot, or <span className="text-accent-primary hover:underline">pick manually</span>
                       </button>
                     )}
                   </div>
@@ -460,7 +460,7 @@ export function ScreenshotUpload({ productType, onProductTypeChange, onAnalyze }
 
           {/* What you'll get — secondary floating card. */}
           <div className="rounded-card border border-border-primary bg-background-primary p-1">
-            <p className="px-3 pt-2 pb-1.5 text-xs font-medium uppercase tracking-wide text-text-tertiary">
+            <p className="px-3 pt-2 pb-1.5 text-xs font-medium text-text-tertiary">
               What you&apos;ll get
             </p>
             {/* Ordered by what the audit now hands over: the skills first, the

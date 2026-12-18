@@ -56,7 +56,7 @@ function FormattedMessage({ content }: { content: string }) {
         const headerMatch = section.match(/^\*\*([^*]+)\*\*$/);
         if (headerMatch) {
           return (
-            <p key={idx} className="font-semibold text-text-primary text-base uppercase tracking-wide pt-3 border-t border-border-primary/50 mt-3">
+            <p key={idx} className="font-semibold text-text-primary text-base pt-3 border-t border-border-primary/50 mt-3">
               {headerMatch[1]}
             </p>
           );
@@ -105,7 +105,7 @@ function FormattedMessage({ content }: { content: string }) {
                 // Non-bullet line in bullet section (probably header)
                 if (trimmed.startsWith('**') && trimmed.endsWith('**')) {
                   return (
-                    <p key={lineIdx} className="font-semibold text-text-primary text-base uppercase tracking-wide pt-3 border-t border-border-primary/50 mt-3">
+                    <p key={lineIdx} className="font-semibold text-text-primary text-base pt-3 border-t border-border-primary/50 mt-3">
                       {trimmed.slice(2, -2)}
                     </p>
                   );
@@ -508,7 +508,7 @@ export function ResultsPanel({ results, onNewAudit, isAnalyzing = false, isDemoM
                           className="inline-block mt-2 text-xs text-accent-primary hover:underline"
                           onClick={() => trackAuditEvent('audit_resource_clicked', { resource: gap.resource, pattern: gap.pattern })}
                         >
-                          Learn more &rarr;
+                          Learn more
                         </a>
                       )}
                     </div>

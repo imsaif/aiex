@@ -178,7 +178,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
     return (
       <div className="mb-4">
-        <div className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-text-tertiary uppercase tracking-wider">
+        <div className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-text-tertiary">
           <Icon className={`w-4 h-4 ${config.color}`} />
           {config.label}
         </div>
@@ -220,7 +220,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-modal"
             aria-hidden="true"
           />
 
@@ -230,7 +230,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             transition={{ duration: 0.15 }}
-            className="fixed top-[15%] left-1/2 -translate-x-1/2 w-full max-w-lg z-50 px-4"
+            className="fixed top-[15%] left-1/2 -translate-x-1/2 w-full max-w-lg z-modal px-4"
             role="dialog"
             aria-modal="true"
             aria-label="Search"

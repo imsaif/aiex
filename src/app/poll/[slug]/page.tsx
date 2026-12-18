@@ -213,7 +213,7 @@ export default async function PollPage({ params, searchParams }: PollPageProps) 
                   >
                     {row.label}
                     {row.id === chosen && (
-                      <span className="ml-2 text-xs uppercase tracking-wide text-accent-primary">
+                      <span className="ml-2 text-xs text-accent-primary">
                         your answer
                       </span>
                     )}
@@ -245,7 +245,7 @@ export default async function PollPage({ params, searchParams }: PollPageProps) 
           {/* A vote is the most engaged moment in the whole issue. Spending it on
               a dead-end "thanks!" wastes the one click we know we have. */}
           <div className="rounded-2xl border border-border-primary p-8 text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary mb-3">
+            <p className="text-xs font-bold text-text-tertiary mb-3">
               While you are here
             </p>
             <h2 className="text-2xl font-bold mb-3">Turn your design into Claude skills</h2>
@@ -258,7 +258,7 @@ export default async function PollPage({ params, searchParams }: PollPageProps) 
               href={`${AUDIT_PATH}?utm_source=newsletter&utm_medium=email&utm_campaign=poll`}
               className="inline-block rounded-full bg-accent-primary px-7 py-3.5 font-semibold text-white hover:bg-accent-hover"
             >
-              Get your Claude skills →
+              Get your Claude skills
             </Link>
           </div>
 

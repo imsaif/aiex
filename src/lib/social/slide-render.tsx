@@ -48,7 +48,7 @@ function Label({ text, onNavy }: { text: string; onNavy: boolean }) {
         display: 'flex',
         fontSize: 24,
         letterSpacing: 3,
-        textTransform: 'uppercase',
+        textTransform: '',
         color: onNavy ? C.onNavyMuted : C.slate,
       }}
     >
@@ -146,7 +146,7 @@ export function SlideImage({
             >
               <StoryMark logo={logos[i] ?? null} patternSlug={story.patternSlug} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-                <div style={{ display: 'flex', fontSize: 22, letterSpacing: 2, textTransform: 'uppercase', color: C.slate }}>{story.product}</div>
+                <div style={{ display: 'flex', fontSize: 22, letterSpacing: 2, textTransform: '', color: C.slate }}>{story.product}</div>
                 <div style={{ display: 'flex', fontSize: 31, fontWeight: 700, lineHeight: 1.4 }}>{story.headline}</div>
               </div>
             </div>

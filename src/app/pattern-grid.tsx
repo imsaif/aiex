@@ -194,7 +194,7 @@ export default function PatternGrid({ patterns, categories, allProducts, allIndu
               {filteredPatterns.map((pattern) => (
                 <div
                   key={pattern.id}
-                  className="relative transition-transform duration-200 ease-out hover:-translate-y-1.5"
+                  className="relative"
                 >
                   <SaveToDashboardButton
                     slug={pattern.slug}
