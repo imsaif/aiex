@@ -225,12 +225,12 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
     <div data-cursor-stop className="rounded-modal border border-border-primary bg-surface-primary p-loose shadow-card sm:p-roomy lg:px-roomy lg:py-12">
       {/* Says it is a game and what you get before the first round
           (2026-12-19); the per-round setup line stays below. */}
-      <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>
+      {label && <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>}
       <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
         {title}
       </h2>
       <p className="type-body mb-loose text-center text-balance text-text-secondary">
-        {count} quick rounds. Pick the screen you&apos;d ship, then see your score and what to learn next.
+        {count} quick rounds. Pick the screen you&apos;d ship, then see your score.
       </p>
 
       <div

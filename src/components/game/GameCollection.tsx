@@ -274,7 +274,7 @@ export function GameCollection() {
             <ShipRound
               key={game.key}
               rounds={game.rounds}
-              label={game.label}
+              label=""
               title={game.title}
               surface={game.surface}
               learnFrom={game.course ? 'lesson' : 'pattern'}
