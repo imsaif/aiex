@@ -163,7 +163,8 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   // (2026-12-19) and with the score at the end.
   const [copied, setCopied] = useState<'' | 'game' | 'score'>('');
   const share = async (kind: 'game' | 'score') => {
-    const url = `${window.location.origin}/#game`;
+    // /game has the game's own preview card when pasted into a chat.
+    const url = `${window.location.origin}/game`;
     const text = `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`;
     // The game button copies the bare link, so it pastes anywhere as a link.
     if (kind === 'game') {
