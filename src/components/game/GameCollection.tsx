@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * Every game on /game (2026-12-19): the homepage's quick game, then a course's
+ * Every game on /game (2026-12-19), as a deck of cards; a card opens its game
+ * in a dialog. The homepage's quick game first, then a course's
  * Practice rounds split into short games of three or four, each with its own
  * title, so each plays like the homepage one. A course with rounds but no
  * split below appears as one game under its own name, with no other change.
@@ -9,7 +10,8 @@
  * passed from the server page.
  */
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
+import { Dialog } from '@/components/ui/Dialog';
 import { ShipRound } from '@/components/home/ShipRound';
 import { SHIP_ROUNDS } from '@/components/home/ship-rounds';
 import { LESSON_ROUNDS } from '@/components/learn/lesson-rounds';
@@ -113,60 +115,62 @@ function CardIcon({ name }: { name: IconName }) {
 
 export function GameCollection() {
   const games = allGames();
-  const [open, setOpen] = useState(games[0].key);
-  const game = games.find((g) => g.key === open) ?? games[0];
-  const gameRef = useRef<HTMLDivElement>(null);
-
-  const choose = (key: string) => {
-    setOpen(key);
-    // Bring the opened game into view, under the deck.
-    window.requestAnimationFrame(() => gameRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  };
+  // The game being played, in a dialog over the deck; null when none is open.
+  const [open, setOpen] = useState<string | null>(null);
+  const game = games.find((g) => g.key === open) ?? null;
 
   return (
-    <div className="flex flex-col gap-roomy md:gap-12">
-      {/* The deck: one card per game, in a row; the open one is raised. */}
+    <>
+      {/* The deck: one card per game, in a row. Picking one opens it in a
+          dialog, so the deck stays put underneath (2026-12-19). */}
       <ul aria-label="Games" className="grid grid-cols-2 gap-default lg:grid-cols-4">
-        {games.map((g) => {
-          const isOpen = g.key === game.key;
-          return (
-            <li key={g.key}>
-              <button
-                type="button"
-                aria-pressed={isOpen}
-                onClick={() => choose(g.key)}
-                className={`flex h-full min-h-[14rem] w-full flex-col justify-between gap-loose rounded-card border p-loose text-left transition-[transform,box-shadow,border-color] duration-200 ease-out motion-reduce:transition-none ${
-                  isOpen
-                    ? 'border-text-primary bg-surface-primary shadow-elevated -translate-y-1 motion-reduce:translate-y-0'
-                    : 'border-border-primary bg-surface-primary shadow-card hover:-translate-y-1 hover:border-text-primary motion-reduce:hover:translate-y-0'
-                }`}
-              >
-                <CardIcon name={g.icon} />
-                <span className="flex flex-col gap-tight">
-                  <span className="text-sm font-medium text-text-secondary">{g.course ? 'Conversational UI course' : 'Start here'}</span>
-                  <span className="text-xl font-bold leading-tight text-text-primary">{g.title}</span>
-                  <span className="text-sm text-text-secondary">
-                    {g.rounds.length} rounds{isOpen ? ', playing below' : ''}
-                  </span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
+        {games.map((g) => (
+          <li key={g.key}>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setOpen(g.key)}
+              className="flex h-full min-h-[14rem] w-full flex-col justify-between gap-loose rounded-card border border-border-primary bg-surface-primary p-loose text-left shadow-card transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-text-primary hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              <CardIcon name={g.icon} />
+              <span className="flex flex-col gap-tight">
+                <span className="text-sm font-medium text-text-secondary">{g.course ? 'Conversational UI course' : 'Start here'}</span>
+                <span className="text-xl font-bold leading-tight text-text-primary">{g.title}</span>
+                <span className="text-sm text-text-secondary">{g.rounds.length} rounds</span>
+              </span>
+            </button>
+          </li>
+        ))}
       </ul>
 
-      <div ref={gameRef} className="scroll-mt-24">
-        {/* key: a fresh game each time a card is picked. */}
-        <ShipRound
-          key={game.key}
-          rounds={game.rounds}
-          label={game.label}
-          title={game.title}
-          surface={game.surface}
-          learnFrom={game.course ? 'lesson' : 'pattern'}
-          showCopyLink={false}
-        />
-      </div>
-    </div>
+      <Dialog open={game !== null} onClose={() => setOpen(null)} size="xl" bare ariaLabel={game?.title ?? 'Game'}>
+        {game && (
+          // On phones the game starts below the close button, so they never overlap.
+          <div className="relative pt-12 sm:pt-0">
+            <button
+              type="button"
+              onClick={() => setOpen(null)}
+              aria-label="Close the game"
+              className="absolute right-default top-default z-dropdown flex h-10 w-10 items-center justify-center rounded-pill text-text-secondary transition-colors duration-200 ease-out hover:bg-background-tertiary hover:text-text-primary motion-reduce:transition-none"
+            >
+              <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+            {/* key: a fresh game each time a card is picked. */}
+            <ShipRound
+              key={game.key}
+              rounds={game.rounds}
+              label={game.label}
+              title={game.title}
+              surface={game.surface}
+              learnFrom={game.course ? 'lesson' : 'pattern'}
+              showCopyLink={false}
+            />
+          </div>
+        )}
+      </Dialog>
+    </>
   );
 }

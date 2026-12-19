@@ -42,7 +42,7 @@ export default function GamePage() {
             The AIUX game
           </h1>
           <p className="type-body max-w-xl text-balance text-text-secondary">
-            Pick a game, then pick the AI screen you would ship, round by round. Start with the warm-up.
+            Pick a card to play. Each round shows two AI screens: pick the one you would ship. Start with the warm-up.
           </p>
           <CopyGameLink />
         </header>
