@@ -78,9 +78,11 @@ type ShipRoundProps = {
   learnFrom?: 'pattern' | 'lesson';
   /** The copy-link button under the game; off on /game, which has one for all. */
   showCopyLink?: boolean;
+  /** Called once when the score screen shows, with the rounds picked right. */
+  onFinish?: (right: ShipRoundData[]) => void;
 };
 
-export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true }: ShipRoundProps) {
+export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, onFinish }: ShipRoundProps) {
   const count = rounds.length <= 10 ? COUNT_WORDS[rounds.length] : String(rounds.length);
   // What a missed round links to, and what the link says.
   const learn = (r: ShipRoundData) =>
@@ -177,6 +179,19 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
     });
 
   const missed = rounds.filter((r) => answers[r.id] !== r.good);
+
+  // Tell the page the result once, when the score screen shows (/game keeps
+  // the best score and the patterns collected).
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!finished) {
+      reported.current = false;
+      return;
+    }
+    if (reported.current) return;
+    reported.current = true;
+    onFinish?.(rounds.filter((r) => answers[r.id] === r.good));
+  }, [finished, answers, rounds, onFinish]);
   const score = rounds.length - missed.length;
 
   // Sharing: the phone's share sheet where there is one, else the line and

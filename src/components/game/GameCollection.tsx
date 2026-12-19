@@ -10,7 +10,8 @@
  * passed from the server page.
  */
 
-import { useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { Dialog } from '@/components/ui/Dialog';
 import { ShipRound } from '@/components/home/ShipRound';
 import { SHIP_ROUNDS } from '@/components/home/ship-rounds';
@@ -26,7 +27,8 @@ const ICONS = {
 } as const;
 type IconName = keyof typeof ICONS;
 
-type CourseGames = { name: string; games: { title: string; icon: IconName; lessons: string[] }[] };
+/** level: 1 to 3, shown as difficulty dots on the card. */
+type CourseGames = { name: string; games: { title: string; icon: IconName; level: number; lessons: string[] }[] };
 
 // How each course's rounds are grouped, by lesson slug, in lesson order.
 const COURSES: Record<string, CourseGames> = {
@@ -36,6 +38,7 @@ const COURSES: Record<string, CourseGames> = {
       {
         title: 'First impressions',
         icon: 'chat',
+        level: 1,
         lessons: [
           'what-is-conversational-ui-and-what-it-isnt',
           'anatomy-of-a-chat-interface',
@@ -46,6 +49,7 @@ const COURSES: Record<string, CourseGames> = {
       {
         title: 'Keep them talking',
         icon: 'conversation',
+        level: 2,
         lessons: [
           'suggested-prompts-and-conversation-starters',
           'managing-conversation-context',
@@ -56,6 +60,7 @@ const COURSES: Record<string, CourseGames> = {
       {
         title: 'High stakes',
         icon: 'stakes',
+        level: 3,
         lessons: [
           'accessibility-in-conversational-ui',
           'putting-it-all-together-architecture-checklist',
@@ -66,7 +71,7 @@ const COURSES: Record<string, CourseGames> = {
   },
 };
 
-type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName };
+type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName; level: number };
 
 function allGames(): Game[] {
   const quick: Game = {
@@ -77,13 +82,14 @@ function allGames(): Game[] {
     surface: 'game',
     course: false,
     icon: 'quick',
+    level: 1,
   };
   const fromCourses = Object.entries(LESSON_ROUNDS).flatMap(([slug, byLesson]) => {
     const course = COURSES[slug];
     const label = `From the course ${course?.name ?? slug}`;
     if (!course) {
       const rounds = Object.values(byLesson);
-      return rounds.length ? [{ key: slug, label, title: slug, rounds, surface: `game:${slug}`, course: true, icon: 'chat' as IconName }] : [];
+      return rounds.length ? [{ key: slug, label, title: slug, rounds, surface: `game:${slug}`, course: true, icon: 'chat' as IconName, level: 2 }] : [];
     }
     return course.games
       .map((g, i) => ({
@@ -94,17 +100,43 @@ function allGames(): Game[] {
         surface: `game:${slug}:${i + 1}`,
         course: true,
         icon: g.icon,
+        level: g.level,
       }))
       .filter((g) => g.rounds.length > 0);
   });
   return [quick, ...fromCourses];
 }
 
+// Each card's look, in deck order: the first is the dark "start here" card,
+// the rest white with a tinted icon tile; each sits at a slight tilt.
+const CARD_LOOKS = [
+  { card: 'bg-text-primary text-background-primary border-text-primary', tile: 'bg-background-primary/15', rule: 'border-background-primary/25', tilt: '-rotate-2' },
+  { card: 'bg-surface-primary text-text-primary border-text-primary', tile: 'bg-demo-brand-subtle', rule: 'border-border-primary', tilt: 'rotate-1' },
+  { card: 'bg-surface-primary text-text-primary border-text-primary', tile: 'bg-background-tertiary', rule: 'border-border-primary', tilt: '-rotate-1' },
+  { card: 'bg-surface-primary text-text-primary border-text-primary', tile: 'bg-accent-subtle', rule: 'border-border-primary', tilt: 'rotate-2' },
+];
+
+// What this browser remembers: each game's best score and the patterns
+// collected (a pattern is collected by picking its round right). Kept in
+// localStorage only; nothing is sent to us.
+const STORE_KEY = 'aiux-game';
+type Progress = { best: Record<string, number>; collected: string[] };
+const EMPTY: Progress = { best: {}, collected: [] };
+
+function readProgress(): Progress {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(STORE_KEY) ?? 'null');
+    return saved && typeof saved === 'object' ? { best: saved.best ?? {}, collected: saved.collected ?? [] } : EMPTY;
+  } catch {
+    return EMPTY;
+  }
+}
+
 /** The game's icon on a soft tile. */
-function CardIcon({ name }: { name: IconName }) {
+function CardIcon({ name, tile }: { name: IconName; tile: string }) {
   return (
-    <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-card bg-background-tertiary text-text-primary">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <span aria-hidden className={`flex h-24 w-24 items-center justify-center rounded-modal ${tile}`}>
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         {ICONS[name].map((d) => (
           <path key={d} d={d} />
         ))}
@@ -115,33 +147,113 @@ function CardIcon({ name }: { name: IconName }) {
 
 export function GameCollection() {
   const games = allGames();
+  // Every pattern the games cover, once each, in the order they first appear.
+  const patterns = Array.from(new Map(games.flatMap((g) => g.rounds).map((r) => [r.pattern.slug, r.pattern])).values());
+
   // The game being played, in a dialog over the deck; null when none is open.
   const [open, setOpen] = useState<string | null>(null);
   const game = games.find((g) => g.key === open) ?? null;
 
+  // Read after the first render, so the server and the browser agree.
+  const [progress, setProgress] = useState<Progress>(EMPTY);
+  useEffect(() => setProgress(readProgress()), []);
+
+  const finished = (key: string) => (right: ShipRoundData[]) => {
+    setProgress((p) => {
+      const next: Progress = {
+        best: { ...p.best, [key]: Math.max(p.best[key] ?? 0, right.length) },
+        collected: Array.from(new Set(p.collected.concat(right.map((r) => r.pattern.slug)))),
+      };
+      try {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify(next));
+      } catch {
+        // Private mode or storage full: the progress lasts this visit only.
+      }
+      return next;
+    });
+  };
+
+  const collected = patterns.filter((p) => progress.collected.includes(p.slug));
+  const notYet = patterns.length - collected.length;
+
   return (
-    <>
-      {/* The deck: one card per game, in a row. Picking one opens it in a
-          dialog, so the deck stays put underneath (2026-12-19). */}
-      <ul aria-label="Games" className="grid grid-cols-2 gap-default lg:grid-cols-4">
-        {games.map((g) => (
-          <li key={g.key}>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => setOpen(g.key)}
-              className="flex h-full min-h-[14rem] w-full flex-col justify-between gap-loose rounded-card border border-border-primary bg-surface-primary p-loose text-left shadow-card transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-text-primary hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              <CardIcon name={g.icon} />
-              <span className="flex flex-col gap-tight">
-                <span className="text-sm font-medium text-text-secondary">{g.course ? 'Conversational UI course' : 'Start here'}</span>
-                <span className="text-xl font-bold leading-tight text-text-primary">{g.title}</span>
-                <span className="text-sm text-text-secondary">{g.rounds.length} rounds</span>
-              </span>
-            </button>
-          </li>
-        ))}
+    <div className="flex flex-col gap-12">
+      {/* The deck: one card per game, each at a slight tilt like a hand of
+          cards; a card opens its game in a dialog (2026-12-19). */}
+      <ul aria-label="Games" className="grid grid-cols-1 gap-loose sm:grid-cols-2 lg:grid-cols-4">
+        {games.map((g, i) => {
+          const look = CARD_LOOKS[i % CARD_LOOKS.length];
+          const best = progress.best[g.key];
+          return (
+            <li key={g.key}>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setOpen(g.key)}
+                className={`flex h-full min-h-[22rem] w-full flex-col rounded-modal border-2 p-loose text-left shadow-elevated transition-transform duration-200 ease-out hover:-translate-y-1 hover:rotate-0 motion-reduce:transition-none motion-reduce:rotate-0 ${look.card} ${look.tilt}`}
+              >
+                <span className="flex items-center justify-between text-sm font-bold">
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  <span className="flex gap-1" aria-hidden>
+                    {[1, 2, 3].map((d) => (
+                      <span
+                        key={d}
+                        className={`h-2.5 w-2.5 rounded-pill border-2 border-current ${d <= g.level ? 'bg-current' : ''}`}
+                      />
+                    ))}
+                  </span>
+                  <span className="sr-only">Difficulty {g.level} of 3</span>
+                </span>
+                <span className="flex flex-1 items-center justify-center py-loose">
+                  <CardIcon name={g.icon} tile={look.tile} />
+                </span>
+                <span className="flex flex-col gap-1.5">
+                  <span className="text-sm font-bold opacity-80">{g.course ? 'Conversational UI' : 'Start here'}</span>
+                  <span className="text-2xl font-extrabold leading-tight">{g.title}</span>
+                  <span className={`mt-tight flex justify-between border-t pt-tight text-sm font-medium ${look.rule}`}>
+                    <span>{g.rounds.length} rounds</span>
+                    <span>{best === undefined ? 'Not played' : `Best ${best}/${g.rounds.length}`}</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
+
+      {/* Patterns collected so far; the rest show as blanks to find. */}
+      <section aria-labelledby="collection-heading" className="flex flex-col gap-default rounded-modal border border-border-primary bg-surface-primary p-loose">
+        <div className="flex flex-wrap items-baseline justify-between gap-tight">
+          <h2 id="collection-heading" className="text-xl font-extrabold text-text-primary">
+            Your collection
+          </h2>
+          <p className="text-base text-text-secondary">
+            {collected.length} of {patterns.length} patterns collected
+          </p>
+        </div>
+        {collected.length === 0 && (
+          <p className="text-base text-text-secondary">Ship the better screen in a round to collect its pattern.</p>
+        )}
+        <ul className="flex flex-wrap gap-tight">
+          {collected.map((p) => (
+            <li key={p.slug}>
+              <Link
+                href={`/patterns/${p.slug}`}
+                className="inline-flex rounded-pill border-2 border-text-primary bg-text-primary px-snug py-tight text-sm font-bold text-background-primary transition-opacity duration-200 hover:opacity-90"
+              >
+                {p.name}
+              </Link>
+            </li>
+          ))}
+          {Array.from({ length: notYet }, (_, i) => (
+            <li key={`blank-${i}`}>
+              <span className="inline-flex rounded-pill border-2 border-dashed border-border-secondary px-snug py-tight text-sm font-bold text-text-secondary">
+                ? Not yet
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <Dialog open={game !== null} onClose={() => setOpen(null)} size="xl" bare ariaLabel={game?.title ?? 'Game'}>
         {game && (
@@ -167,10 +279,11 @@ export function GameCollection() {
               surface={game.surface}
               learnFrom={game.course ? 'lesson' : 'pattern'}
               showCopyLink={false}
+              onFinish={finished(game.key)}
             />
           </div>
         )}
       </Dialog>
-    </>
+    </div>
   );
 }

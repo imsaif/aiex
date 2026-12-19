@@ -76,12 +76,12 @@ export async function GET() {
       >
         <div style={{ display: 'flex', flexDirection: 'column', width: '520' }}>
           <div style={{ display: 'flex', color: OG.tertiary, fontSize: 28, marginBottom: '20' }}>The AIUX game</div>
-          <div style={{ display: 'flex', flexDirection: 'column', color: OG.white, fontSize: 68, fontWeight: 700, lineHeight: 1.05 }}>
-            <span>Which screen</span>
-            <span>would you ship?</span>
+          <div style={{ display: 'flex', flexDirection: 'column', color: OG.white, fontSize: 60, fontWeight: 700, lineHeight: 1.05 }}>
+            <span>How good is your</span>
+            <span>eye for AI design?</span>
           </div>
           <div style={{ display: 'flex', color: OG.secondary, fontSize: 28, marginTop: '28', lineHeight: 1.35 }}>
-            Four quick rounds. See your score.
+            Two screens. One gets it right.
           </div>
           <div style={{ display: 'flex', color: OG.tertiary, fontSize: 24, marginTop: '40' }}>aiuxdesign.guide/game</div>
         </div>
