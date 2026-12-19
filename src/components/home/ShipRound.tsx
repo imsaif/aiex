@@ -78,15 +78,13 @@ type ShipRoundProps = {
   learnFrom?: 'pattern' | 'lesson';
   /** The copy-link button under the game; off on /game, which has one for all. */
   showCopyLink?: boolean;
-  /** The line under the title; by default, how many rounds and what you get. */
-  intro?: string;
-  /** No card outline of its own, for inside a dialog that already has one. */
+  /** For inside a dialog: no card outline of its own, and the round's moment as the headline. */
   bare?: boolean;
   /** Called once when the score screen shows, with the rounds picked right. */
   onFinish?: (right: ShipRoundData[]) => void;
 };
 
-export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, intro, bare = false, onFinish }: ShipRoundProps) {
+export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, bare = false, onFinish }: ShipRoundProps) {
   const count = rounds.length <= 10 ? COUNT_WORDS[rounds.length] : String(rounds.length);
   // What a missed round links to, and what the link says.
   const learn = (r: ShipRoundData) =>
@@ -230,12 +228,19 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
       {/* Says it is a game and what you get before the first round
           (2026-12-19); each round's scene is below. */}
       {label && <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>}
-      <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
-        {title}
-      </h2>
-      <p className="type-body mb-loose text-center text-balance text-text-secondary">
-        {intro ?? `${count} quick rounds. Pick the screen you'd ship, then see your score.`}
-      </p>
+      {bare ? (
+        // In a dialog the round's moment is the headline, so the name steps back.
+        <h2 className="mb-default text-center text-base font-semibold text-text-secondary">{title}</h2>
+      ) : (
+        <>
+          <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
+            {title}
+          </h2>
+          <p className="type-body mb-loose text-center text-balance text-text-secondary">
+            {count} quick rounds. Pick the screen you&apos;d ship, then see your score.
+          </p>
+        </>
+      )}
 
       <div
         ref={body}
@@ -304,7 +309,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
         ) : (
           <>
             {/* The moment as a picture and a few words, not a paragraph (2026-12-19). */}
-            <div className="mb-roomy flex items-center justify-center gap-default" data-testid="ship-scene">
+            <div className="mb-roomy flex flex-col items-center gap-snug text-center" data-testid="ship-scene">
               <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-card bg-tint-panel text-text-primary">
                 <svg width="44" height="44" viewBox="0 0 96 96" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
                   {round.scene.icon.map((p) => (
@@ -312,9 +317,10 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
                   ))}
                 </svg>
               </span>
-              <p className="flex flex-col">
+              <p className="flex flex-col gap-1">
                 <span className="text-sm font-medium text-text-secondary">{round.scene.place}</span>
-                <span className="text-lg font-bold leading-snug text-text-primary sm:text-xl">{round.scene.moment}</span>
+                <span className={`text-balance font-bold leading-snug text-text-primary ${bare ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{round.scene.moment}</span>
+                {bare && <span className="text-base text-text-secondary">Which one would you ship?</span>}
               </p>
             </div>
             <ShipPair round={round} pick={pick} onPick={choose} />

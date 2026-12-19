@@ -266,7 +266,6 @@ export function GameCollection() {
               learnFrom={game.course ? 'lesson' : 'pattern'}
               showCopyLink={false}
               bare
-              intro="Which one would you ship?"
               onFinish={finished(game.key)}
             />
           </div>
