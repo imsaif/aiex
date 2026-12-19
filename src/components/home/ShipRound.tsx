@@ -164,10 +164,18 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   const [copied, setCopied] = useState<'' | 'game' | 'score'>('');
   const share = async (kind: 'game' | 'score') => {
     const url = `${window.location.origin}/#game`;
-    const text =
-      kind === 'score'
-        ? `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`
-        : 'The AIUX game: four quick rounds of picking which AI screen you would ship.';
+    const text = `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`;
+    // The game button copies the bare link, so it pastes anywhere as a link.
+    if (kind === 'game') {
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied('game');
+        window.setTimeout(() => setCopied(''), 2500);
+      } catch {
+        // No clipboard access: leave the button as it is.
+      }
+      return;
+    }
     if (navigator.share) {
       try {
         await navigator.share({ title: 'The AIUX game', text, url });
@@ -195,23 +203,9 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
       <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
         Which screen would you ship?
       </h2>
-      <p className="type-body mb-snug text-center text-balance text-text-secondary">
+      <p className="type-body mb-loose text-center text-balance text-text-secondary">
         Four quick rounds. Pick the screen you&apos;d ship, then see your score and what to learn next.
       </p>
-      <div className="mb-loose flex justify-center">
-        <button
-          type="button"
-          onClick={() => share('game')}
-          className="inline-flex items-center gap-tight rounded-pill border border-border-primary px-default py-tight text-sm font-semibold text-text-secondary transition-colors duration-200 ease-out hover:border-text-primary hover:text-text-primary motion-reduce:transition-none"
-        >
-          <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
-            <path d="M12 3v13" />
-            <path d="m7 8 5-5 5 5" />
-          </svg>
-          {copied === 'game' ? 'Link copied' : 'Share this game'}
-        </button>
-      </div>
 
       <div
         ref={body}
@@ -363,6 +357,24 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
           </>
         )}
       </div>
+      {/* Below the game while playing; the score screen has its own
+          Challenge a friend. */}
+      {!finished && (
+        <div className="mt-loose flex justify-center border-t border-border-primary pt-loose">
+          <button
+            type="button"
+            onClick={() => share('game')}
+            className="inline-flex items-center gap-tight rounded-pill border border-border-primary px-default py-tight text-sm font-semibold text-text-secondary transition-colors duration-200 ease-out hover:border-text-primary hover:text-text-primary motion-reduce:transition-none"
+          >
+            <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
+              <path d="M12 3v13" />
+              <path d="m7 8 5-5 5 5" />
+            </svg>
+            {copied === 'game' ? 'Link copied' : 'Copy link to this game'}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
