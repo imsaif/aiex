@@ -101,7 +101,7 @@ function allGames(): Game[] {
 // the rest white with a tinted icon tile; each sits at a slight tilt.
 const CARD_LOOKS = [
   { card: 'bg-text-primary text-background-primary border-text-primary', tile: 'bg-background-primary/15', rule: 'border-background-primary/25', tilt: '-rotate-2' },
-  { card: 'bg-surface-primary text-text-primary border-text-primary', tile: 'bg-demo-brand-subtle', rule: 'border-border-primary', tilt: 'rotate-1' },
+  { card: 'bg-surface-primary text-text-primary border-text-primary', tile: 'bg-demo-brand-subtle text-demo-text', rule: 'border-border-primary', tilt: 'rotate-1' },
   { card: 'bg-surface-primary text-text-primary border-text-primary', tile: 'bg-background-tertiary', rule: 'border-border-primary', tilt: '-rotate-1' },
   { card: 'bg-surface-primary text-text-primary border-text-primary', tile: 'bg-accent-subtle', rule: 'border-border-primary', tilt: 'rotate-2' },
 ];
@@ -269,6 +269,7 @@ export function GameCollection() {
               surface={game.surface}
               learnFrom={game.course ? 'lesson' : 'pattern'}
               showCopyLink={false}
+              bare
               scene={game.scene}
               onFinish={finished(game.key)}
             />

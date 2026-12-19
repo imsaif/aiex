@@ -80,11 +80,13 @@ type ShipRoundProps = {
   showCopyLink?: boolean;
   /** One line setting the scene, shown before the round count (/game's course games: who you are and what app this is). */
   scene?: string;
+  /** No card outline of its own, for inside a dialog that already has one. */
+  bare?: boolean;
   /** Called once when the score screen shows, with the rounds picked right. */
   onFinish?: (right: ShipRoundData[]) => void;
 };
 
-export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, scene, onFinish }: ShipRoundProps) {
+export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, scene, bare = false, onFinish }: ShipRoundProps) {
   const count = rounds.length <= 10 ? COUNT_WORDS[rounds.length] : String(rounds.length);
   // What a missed round links to, and what the link says.
   const learn = (r: ShipRoundData) =>
@@ -224,7 +226,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
   const result = !revealed ? '' : pick === round.good ? 'Good call.' : 'That one has a problem.';
 
   return (
-    <div data-cursor-stop className="rounded-modal border border-border-primary bg-surface-primary p-loose shadow-card sm:p-roomy lg:px-roomy lg:py-12">
+    <div data-cursor-stop className={`rounded-modal bg-surface-primary p-loose sm:p-roomy lg:px-roomy lg:py-12 ${bare ? '' : 'border border-border-primary shadow-card'}`}>
       {/* Says it is a game and what you get before the first round
           (2026-12-19); the per-round setup line stays below. */}
       {label && <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>}
