@@ -364,7 +364,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
           <button
             type="button"
             onClick={() => share('game')}
-            className="inline-flex items-center gap-tight rounded-pill border border-border-primary px-default py-tight text-sm font-semibold text-text-secondary transition-colors duration-200 ease-out hover:border-text-primary hover:text-text-primary motion-reduce:transition-none"
+            className="inline-flex items-center gap-tight rounded-pill bg-text-primary px-loose py-snug text-base font-semibold text-background-primary transition-opacity duration-200 ease-out hover:opacity-90 motion-reduce:transition-none"
           >
             <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
