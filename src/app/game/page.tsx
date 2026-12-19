@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function GamePage() {
   return (
-    <main className="min-h-screen bg-background-console bg-dot-pattern text-text-primary">
+    <main className="min-h-screen bg-background-console text-text-primary">
       <Navbar />
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         <header className="mb-12 flex flex-col items-center gap-default text-center md:mb-16">
