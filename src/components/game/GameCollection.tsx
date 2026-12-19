@@ -15,7 +15,16 @@ import { SHIP_ROUNDS } from '@/components/home/ship-rounds';
 import { LESSON_ROUNDS } from '@/components/learn/lesson-rounds';
 import type { ShipRoundData } from '@/components/ship/types';
 
-type CourseGames = { name: string; games: { title: string; lessons: string[] }[] };
+// Card icons, Lucide-style strokes on a 24x24 grid.
+const ICONS = {
+  quick: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
+  chat: ['M7.9 20A9 9 0 1 0 4 16.1L2 22z'],
+  conversation: ['M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z', 'M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'],
+  stakes: ['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z', 'M12 8v4', 'M12 16h.01'],
+} as const;
+type IconName = keyof typeof ICONS;
+
+type CourseGames = { name: string; games: { title: string; icon: IconName; lessons: string[] }[] };
 
 // How each course's rounds are grouped, by lesson slug, in lesson order.
 const COURSES: Record<string, CourseGames> = {
@@ -24,6 +33,7 @@ const COURSES: Record<string, CourseGames> = {
     games: [
       {
         title: 'Chat basics',
+        icon: 'chat',
         lessons: [
           'what-is-conversational-ui-and-what-it-isnt',
           'anatomy-of-a-chat-interface',
@@ -33,6 +43,7 @@ const COURSES: Record<string, CourseGames> = {
       },
       {
         title: 'Keeping the conversation going',
+        icon: 'conversation',
         lessons: [
           'suggested-prompts-and-conversation-starters',
           'managing-conversation-context',
@@ -42,6 +53,7 @@ const COURSES: Record<string, CourseGames> = {
       },
       {
         title: 'When the stakes go up',
+        icon: 'stakes',
         lessons: [
           'accessibility-in-conversational-ui',
           'putting-it-all-together-architecture-checklist',
@@ -52,7 +64,7 @@ const COURSES: Record<string, CourseGames> = {
   },
 };
 
-type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean };
+type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName };
 
 function allGames(): Game[] {
   const quick: Game = {
@@ -62,13 +74,14 @@ function allGames(): Game[] {
     rounds: SHIP_ROUNDS,
     surface: 'game',
     course: false,
+    icon: 'quick',
   };
   const fromCourses = Object.entries(LESSON_ROUNDS).flatMap(([slug, byLesson]) => {
     const course = COURSES[slug];
     const label = `From the course ${course?.name ?? slug}`;
     if (!course) {
       const rounds = Object.values(byLesson);
-      return rounds.length ? [{ key: slug, label, title: slug, rounds, surface: `game:${slug}`, course: true }] : [];
+      return rounds.length ? [{ key: slug, label, title: slug, rounds, surface: `game:${slug}`, course: true, icon: 'chat' as IconName }] : [];
     }
     return course.games
       .map((g, i) => ({
@@ -78,26 +91,22 @@ function allGames(): Game[] {
         rounds: g.lessons.map((l) => byLesson[l]).filter(Boolean),
         surface: `game:${slug}:${i + 1}`,
         course: true,
+        icon: g.icon,
       }))
       .filter((g) => g.rounds.length > 0);
   });
   return [quick, ...fromCourses];
 }
 
-/** Two small screens, A and B, so each card reads as this game at a glance. */
-function CardMark() {
+/** The game's icon on a soft tile. */
+function CardIcon({ name }: { name: IconName }) {
   return (
-    <span aria-hidden className="flex gap-tight">
-      {['A', 'B'].map((l) => (
-        <span
-          key={l}
-          className="flex h-12 w-10 items-start justify-end rounded-input border border-border-primary bg-surface-primary p-1"
-        >
-          <span className="flex h-4 w-4 items-center justify-center rounded-pill bg-text-primary text-xs font-bold leading-none text-background-primary">
-            {l}
-          </span>
-        </span>
-      ))}
+    <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-card bg-background-tertiary text-text-primary">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        {ICONS[name].map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </svg>
     </span>
   );
 }
@@ -132,7 +141,7 @@ export function GameCollection() {
                     : 'border-border-primary bg-surface-primary shadow-card hover:-translate-y-1 hover:border-text-primary motion-reduce:hover:translate-y-0'
                 }`}
               >
-                <CardMark />
+                <CardIcon name={g.icon} />
                 <span className="flex flex-col gap-tight">
                   <span className="text-sm font-medium text-text-secondary">{g.course ? 'Conversational UI course' : 'Start here'}</span>
                   <span className="text-xl font-bold leading-tight text-text-primary">{g.course ? g.title : 'The quick game'}</span>
