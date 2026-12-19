@@ -1523,12 +1523,12 @@ nav[aria-label='On this page']::-webkit-scrollbar,
 }
 
 /* /game: the cards are dealt in one by one on load, as if thrown onto the
-   table. Each card sets --deal-x / --deal-r (where it flies in from) and its
+   table. Each card flies up from below; --deal-x / --deal-r set its angle, and its
    own animation-delay. Reduced motion: the cards are simply there. */
 @keyframes deal-in {
   from {
     opacity: 0;
-    transform: translate(var(--deal-x, 0), -280px) rotate(var(--deal-r, -24deg)) scale(1.08);
+    transform: translate(var(--deal-x, 0), 280px) rotate(var(--deal-r, -24deg)) scale(1.08);
   }
   70% {
     opacity: 1;
