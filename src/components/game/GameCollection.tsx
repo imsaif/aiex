@@ -32,7 +32,7 @@ const COURSES: Record<string, CourseGames> = {
     name: 'Build a Conversational UI',
     games: [
       {
-        title: 'Chat basics',
+        title: 'First impressions',
         icon: 'chat',
         lessons: [
           'what-is-conversational-ui-and-what-it-isnt',
@@ -42,7 +42,7 @@ const COURSES: Record<string, CourseGames> = {
         ],
       },
       {
-        title: 'Keeping the conversation going',
+        title: 'Keep them talking',
         icon: 'conversation',
         lessons: [
           'suggested-prompts-and-conversation-starters',
@@ -52,7 +52,7 @@ const COURSES: Record<string, CourseGames> = {
         ],
       },
       {
-        title: 'When the stakes go up',
+        title: 'High stakes',
         icon: 'stakes',
         lessons: [
           'accessibility-in-conversational-ui',
@@ -69,8 +69,8 @@ type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]
 function allGames(): Game[] {
   const quick: Game = {
     key: 'quick',
-    label: 'The quick game',
-    title: 'Which screen would you ship?',
+    label: 'Start here',
+    title: 'Warm-up',
     rounds: SHIP_ROUNDS,
     surface: 'game',
     course: false,
@@ -144,7 +144,7 @@ export function GameCollection() {
                 <CardIcon name={g.icon} />
                 <span className="flex flex-col gap-tight">
                   <span className="text-sm font-medium text-text-secondary">{g.course ? 'Conversational UI course' : 'Start here'}</span>
-                  <span className="text-xl font-bold leading-tight text-text-primary">{g.course ? g.title : 'The quick game'}</span>
+                  <span className="text-xl font-bold leading-tight text-text-primary">{g.title}</span>
                   <span className="text-sm text-text-secondary">
                     {g.rounds.length} rounds{isOpen ? ', playing below' : ''}
                   </span>
