@@ -158,12 +158,16 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   const missed = rounds.filter((r) => answers[r.id] !== r.good);
   const score = rounds.length - missed.length;
 
-  // Challenge a friend: the phone's share sheet where there is one, else the
-  // link and line are copied. Nothing is sent to us.
-  const [copied, setCopied] = useState(false);
-  const challenge = async () => {
+  // Sharing: the phone's share sheet where there is one, else the line and
+  // link are copied. Nothing is sent to us. Shareable before playing
+  // (2026-12-19) and with the score at the end.
+  const [copied, setCopied] = useState<'' | 'game' | 'score'>('');
+  const share = async (kind: 'game' | 'score') => {
     const url = `${window.location.origin}/#game`;
-    const text = `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`;
+    const text =
+      kind === 'score'
+        ? `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`
+        : 'The AIUX game: four quick rounds of picking which AI screen you would ship.';
     if (navigator.share) {
       try {
         await navigator.share({ title: 'The AIUX game', text, url });
@@ -174,8 +178,8 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     }
     try {
       await navigator.clipboard.writeText(`${text} ${url}`);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      setCopied(kind);
+      window.setTimeout(() => setCopied(''), 2500);
     } catch {
       // No clipboard access: leave the button as it is.
     }
@@ -191,9 +195,23 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
       <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
         Which screen would you ship?
       </h2>
-      <p className="type-body mb-loose text-center text-balance text-text-secondary">
+      <p className="type-body mb-snug text-center text-balance text-text-secondary">
         Four quick rounds. Pick the screen you&apos;d ship, then see your score and what to learn next.
       </p>
+      <div className="mb-loose flex justify-center">
+        <button
+          type="button"
+          onClick={() => share('game')}
+          className="inline-flex items-center gap-tight rounded-pill border border-border-primary px-default py-tight text-sm font-semibold text-text-secondary transition-colors duration-200 ease-out hover:border-text-primary hover:text-text-primary motion-reduce:transition-none"
+        >
+          <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
+            <path d="M12 3v13" />
+            <path d="m7 8 5-5 5 5" />
+          </svg>
+          {copied === 'game' ? 'Link copied' : 'Share this game'}
+        </button>
+      </div>
 
       <div
         ref={body}
@@ -245,10 +263,10 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
               </Link>
               <button
                 type="button"
-                onClick={challenge}
+                onClick={() => share('score')}
                 className="rounded-pill border border-background-primary/40 px-loose py-snug text-base font-semibold text-background-primary transition-colors duration-200 ease-out hover:border-background-primary motion-reduce:transition-none"
               >
-                {copied ? 'Link copied' : 'Challenge a friend'}
+                {copied === 'score' ? 'Link copied' : 'Challenge a friend'}
               </button>
               <button
                 type="button"
