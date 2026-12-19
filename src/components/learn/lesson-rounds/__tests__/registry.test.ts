@@ -33,7 +33,7 @@ describe('lesson rounds', () => {
   it('has no em dashes', () => {
     for (const [, rounds] of courses) {
       const copy = Object.values(rounds)
-        .flatMap((r) => [r.topic, r.setup, ...r.notes.flat().map((n) => n.text), ...r.labels, ...r.verdicts, r.pattern.name])
+        .flatMap((r) => [r.topic, r.setup, r.scene.place, r.scene.moment, ...r.notes.flat().map((n) => n.text), ...r.labels, ...r.verdicts, r.pattern.name])
         .join(' ');
       expect(copy).not.toMatch(/—/);
     }

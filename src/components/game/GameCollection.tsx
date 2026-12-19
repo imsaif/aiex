@@ -19,14 +19,12 @@ import { SHIP_ROUNDS } from '@/components/home/ship-rounds';
 import { LESSON_ROUNDS } from '@/components/learn/lesson-rounds';
 import type { ShipRoundData } from '@/components/ship/types';
 
-/** scene: one line saying who the player is and what app the screens belong to. */
-type CourseGames = { name: string; scene: string; games: { title: string; icon: IconName; lessons: string[] }[] };
+type CourseGames = { name: string; games: { title: string; icon: IconName; lessons: string[] }[] };
 
 // How each course's rounds are grouped, by lesson slug, in lesson order.
 const COURSES: Record<string, CourseGames> = {
   'conversational-ui-guide': {
     name: 'Build a Conversational UI',
-    scene: 'You’re a gym member using its app’s help chat. Each round shows two versions of the same moment.',
     games: [
       {
         title: 'First impressions',
@@ -61,7 +59,7 @@ const COURSES: Record<string, CourseGames> = {
   },
 };
 
-type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName; scene?: string };
+type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName };
 
 function allGames(): Game[] {
   const quick: Game = {
@@ -71,7 +69,6 @@ function allGames(): Game[] {
     rounds: SHIP_ROUNDS,
     surface: 'game',
     course: false,
-    scene: 'Each round puts you in a different AI app and shows two versions of the same moment.',
     icon: 'quick',
   };
   const fromCourses = Object.entries(LESSON_ROUNDS).flatMap(([slug, byLesson]) => {
@@ -89,7 +86,6 @@ function allGames(): Game[] {
         rounds: g.lessons.map((l) => byLesson[l]).filter(Boolean),
         surface: `game:${slug}:${i + 1}`,
         course: true,
-        scene: course.scene,
         icon: g.icon,
       }))
       .filter((g) => g.rounds.length > 0);
@@ -270,7 +266,7 @@ export function GameCollection() {
               learnFrom={game.course ? 'lesson' : 'pattern'}
               showCopyLink={false}
               bare
-              scene={game.scene}
+              intro="Which one would you ship?"
               onFinish={finished(game.key)}
             />
           </div>

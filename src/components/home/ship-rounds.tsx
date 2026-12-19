@@ -24,6 +24,7 @@
 
 import type { ReactNode } from 'react';
 
+import { bin, envelope, pen, search } from '@/components/ship/scene-icons';
 import type { ShipNote, ShipRoundData } from '@/components/ship/types';
 
 export type { ShipNote, ShipRoundData };
@@ -107,6 +108,7 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     topic: 'Answers',
     // Round 1, easy: one answer has a source, one has none.
     setup: 'You asked an AI search tool a health question, and this is its answer.',
+    scene: { icon: search, place: 'AI search', moment: 'You ask a health question.' },
     screens: [
       <Frame key="a" product="Search" input="Ask a follow-up">
         <UserBubble>How much sleep do adults need?</UserBubble>
@@ -140,6 +142,7 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     // Round 2, slightly harder (2026-12-09): both have Stop; the difference
     // is what is left after you press it.
     setup: 'You asked an AI writing assistant for a polite reply to your landlord. It went the wrong way, so you pressed Stop.',
+    scene: { icon: pen, place: 'Writing assistant', moment: 'The reply goes wrong. You press Stop.' },
     screens: [
       <Frame key="a" product="Chat" input="Tell it what to change">
         <UserBubble>Write a polite reply to my landlord.</UserBubble>
@@ -185,6 +188,7 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     // Round 3, harder (2026-12-09): both show the suggestion in grey with Tab
     // to accept; one quietly adds a promise the writer never made.
     setup: 'You are writing to a client in your email app, and the AI offers to finish your sentence.',
+    scene: { icon: envelope, place: 'Email app', moment: 'AI offers to finish your sentence.' },
     screens: [
       <Frame key="a" product="Mail · New message">
         <span>
@@ -231,6 +235,7 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     topic: 'Actions',
     // Round 4, hardest.
     setup: 'You asked your mail assistant to clear out your newsletters.',
+    scene: { icon: bin, place: 'Mail assistant', moment: 'You ask it to clear out newsletters.' },
     // Both screens ask before acting (2026-12-09: the old B just acted, which
     // gave the answer away). The difference is whether you can see what you
     // are agreeing to.

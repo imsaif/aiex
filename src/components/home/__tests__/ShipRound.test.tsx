@@ -24,7 +24,7 @@ describe('ship rounds data', () => {
   });
 
   it('has no em-dashes in copy', () => {
-    const copy = SHIP_ROUNDS.flatMap((r) => [r.topic, r.setup, ...r.notes.flat().map((n) => n.text), ...r.labels, ...r.verdicts, r.pattern.name]).join(' ');
+    const copy = SHIP_ROUNDS.flatMap((r) => [r.topic, r.setup, r.scene.place, r.scene.moment, ...r.notes.flat().map((n) => n.text), ...r.labels, ...r.verdicts, r.pattern.name]).join(' ');
     expect(copy).not.toMatch(/—/);
   });
 });

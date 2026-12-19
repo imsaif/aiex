@@ -10,6 +10,7 @@ const ROUND: ShipRoundData = {
   id: 'c/l',
   topic: 'Test',
   setup: 'Someone asks a question.',
+  scene: { icon: [], place: 'An app', moment: 'Someone asks a question.' },
   screens: [<span key="a">Screen A</span>, <span key="b">Screen B</span>],
   labels: ['First screen', 'Second screen'],
   verdicts: ['A is worse.', 'B is better.'],

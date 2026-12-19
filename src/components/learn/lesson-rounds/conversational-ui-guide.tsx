@@ -9,6 +9,7 @@
  * screens differ in that one thing. The good side alternates.
  */
 
+import { bike, calendar, card, clock, door, eye, friends, mic, offline, plaster, stopwatch } from '@/components/ship/scene-icons';
 import type { ShipRoundData } from '@/components/ship/types';
 import { AiBubble, Chip, Frame, UserBubble } from '@/components/home/ship-rounds';
 
@@ -45,6 +46,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/what-is-conversational-ui-and-what-it-isnt`,
     topic: 'Chat or button',
     setup: 'You want to move your cycling class to Thursday. This is your booking.',
+    scene: { icon: calendar, place: 'Your gym’s app', moment: 'You want cycling on Thursday instead.' },
     screens: [
       <Frame key="a" product={GYM}>
         <ClassCard />
@@ -76,6 +78,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/anatomy-of-a-chat-interface`,
     topic: 'First message',
     setup: 'You open the help chat while looking at your gym membership.',
+    scene: { icon: card, place: 'Your gym’s app', moment: 'You open the chat from your membership.' },
     screens: [
       <Frame key="a" product={GYM} input="Message">
         <AiBubble>Hi! I’m an AI assistant. How can I help you today?</AiBubble>
@@ -107,6 +110,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/building-message-bubbles-in-react`,
     topic: 'Who said what',
     setup: 'You are checking what the gym assistant told you about bringing a friend.',
+    scene: { icon: friends, place: 'Gym assistant', moment: 'Can you bring a friend? You check its answer.' },
     screens: [
       <Frame key="a" product={GYM} input="Message">
         <UserBubble>Can I bring a friend to a class?</UserBubble>
@@ -138,6 +142,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/typing-indicators-and-streaming-responses`,
     topic: 'Waiting',
     setup: 'You asked the gym assistant about your training. It is 10 seconds later.',
+    scene: { icon: stopwatch, place: 'Gym assistant', moment: 'You ask about training. Ten seconds pass.' },
     screens: [
       <Frame key="a" product={GYM} input="Message">
         <UserBubble>{KNEES}</UserBubble>
@@ -171,6 +176,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/suggested-prompts-and-conversation-starters`,
     topic: 'Getting started',
     setup: 'You open the gym’s new help chat for the first time.',
+    scene: { icon: door, place: 'Gym assistant', moment: 'It’s your first time here.' },
     screens: [
       <Frame key="a" product={GYM} input="Ask about classes or your membership">
         <AiBubble>I help with classes, your membership and training.</AiBubble>
@@ -211,6 +217,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/managing-conversation-context`,
     topic: 'Remembering',
     setup: 'Last week you told the gym assistant your knee is sore. Today you ask about classes.',
+    scene: { icon: plaster, place: 'Gym assistant', moment: 'Last week: a sore knee. Today: which class?' },
     screens: [
       <Frame key="a" product={GYM} input="Message">
         <UserBubble>Any classes tonight?</UserBubble>
@@ -241,6 +248,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/error-handling-and-fallback-design`,
     topic: 'When it fails',
     setup: 'You typed a message to the gym assistant, and the connection dropped.',
+    scene: { icon: offline, place: 'Gym assistant', moment: 'You hit send. The connection drops.' },
     screens: [
       <Frame key="a" product={GYM} input={MOVE_CLASS} inputEnd={<Chip solid>Send</Chip>}>
         <AiBubble>Hi, I can help with classes and your membership.</AiBubble>
@@ -272,6 +280,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/voice-interface-design-patterns`,
     topic: 'Voice',
     setup: 'You asked the gym app out loud what classes are on tonight. This is what you see and hear.',
+    scene: { icon: mic, place: 'Your gym’s app', moment: 'You ask out loud: what’s on tonight?' },
     screens: [
       <Frame key="a" product={GYM}>
         <VoiceOrb />
@@ -309,6 +318,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/accessibility-in-conversational-ui`,
     topic: 'Everyone can follow',
     setup: 'A member who cannot tell colours apart is checking what the gym assistant said.',
+    scene: { icon: eye, place: 'Gym assistant', moment: 'You can’t tell colours apart.' },
     screens: [
       <Frame key="a" product={GYM} input="Message">
         <span className="self-end text-sm text-demo-muted">You</span>
@@ -342,6 +352,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/putting-it-all-together-architecture-checklist`,
     topic: 'When it is wrong',
     setup: 'The gym assistant gave you the wrong pool hours.',
+    scene: { icon: clock, place: 'Gym assistant', moment: 'It gave you the wrong pool hours.' },
     screens: [
       <Frame key="a" product={GYM} input="Message">
         <UserBubble>Is the pool open on Sunday?</UserBubble>
@@ -370,6 +381,7 @@ export const CONVERSATIONAL_UI_ROUNDS: Record<string, ShipRoundData> = {
     id: `${C}/agentic-conversational-ui-when-ai-takes-actions`,
     topic: 'Before it acts',
     setup: 'You asked the gym assistant to book you into cycling on Thursday. There’s a 7 am and a 6 pm class.',
+    scene: { icon: bike, place: 'Gym assistant', moment: 'You ask for cycling on Thursday. There are two.' },
     screens: [
       <Frame key="a" product={GYM} input="Message">
         <UserBubble>Book me into cycling on Thursday.</UserBubble>
