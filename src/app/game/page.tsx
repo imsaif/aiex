@@ -17,7 +17,7 @@ const IMAGE = '/api/og/game';
 const ROUNDS = SHIP_ROUNDS.length + Object.values(LESSON_ROUNDS).reduce((n, c) => n + Object.keys(c).length, 0);
 
 export const metadata: Metadata = {
-  title: `${TITLE} | aiuxdesign.guide`,
+  title: TITLE,
   description: DESCRIPTION,
   openGraph: {
     title: TITLE,
