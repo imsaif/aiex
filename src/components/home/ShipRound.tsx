@@ -28,6 +28,7 @@ import { SHIP_ROUNDS } from './ship-rounds';
 import type { ShipRoundData } from '@/components/ship/types';
 import { ShipPair } from '@/components/ship/ShipPair';
 import { trackAuditEvent } from '@/lib/audit/analytics';
+import { CopyGameLink } from '@/components/game/CopyGameLink';
 
 const FADE_MS = 160;
 
@@ -63,7 +64,31 @@ function Confetti() {
 }
 
 
-export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }) {
+const COUNT_WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+
+type ShipRoundProps = {
+  rounds?: ShipRoundData[];
+  /** Small label above the heading. */
+  label?: string;
+  /** The heading. */
+  title?: string;
+  /** Where picks are recorded from: the homepage, or a game on /game. */
+  surface?: string;
+  /** Missed rounds point to their pattern, or (course games) to their lesson at /guides/<round id>. */
+  learnFrom?: 'pattern' | 'lesson';
+  /** The copy-link button under the game; off on /game, which has one for all. */
+  showCopyLink?: boolean;
+  /** For inside a dialog: no card outline of its own, and the round's moment as the headline. */
+  bare?: boolean;
+  /** Called once when the score screen shows, with the rounds picked right. */
+  onFinish?: (right: ShipRoundData[]) => void;
+};
+
+export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, bare = false, onFinish }: ShipRoundProps) {
+  const count = rounds.length <= 10 ? COUNT_WORDS[rounds.length] : String(rounds.length);
+  // What a missed round links to, and what the link says.
+  const learn = (r: ShipRoundData) =>
+    learnFrom === 'lesson' ? { href: `/guides/${r.id}`, name: r.topic } : { href: `/patterns/${r.pattern.slug}`, name: r.pattern.name };
   const [index, setIndex] = useState(0);
   // Each round's pick, kept so a player can step back and recheck an answer
   // (2026-12-09). Rounds answered badly or skipped are what the score screen
@@ -119,7 +144,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     setAnswers((a) => ({ ...a, [round.id]: i }));
     const attempt = (attempts.current[round.id] ?? 0) + 1;
     attempts.current[round.id] = attempt;
-    trackAuditEvent('ship_round_picked', { surface: 'home', round: round.id, correct: i === round.good, attempt });
+    trackAuditEvent('ship_round_picked', { surface, round: round.id, correct: i === round.good, attempt });
   };
 
   const goTo = (i: number) => {
@@ -135,7 +160,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     });
 
   const next = () => {
-    if (!revealed) trackAuditEvent('ship_round_skipped', { surface: 'home', round: round.id });
+    if (!revealed) trackAuditEvent('ship_round_skipped', { surface, round: round.id });
     if (isLast) setHoldHeight(body.current?.offsetHeight);
     transition(() => {
       if (isLast) setFinished(true);
@@ -156,15 +181,66 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     });
 
   const missed = rounds.filter((r) => answers[r.id] !== r.good);
+
+  // Tell the page the result once, when the score screen shows (/game keeps
+  // the best score and the patterns collected).
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!finished) {
+      reported.current = false;
+      return;
+    }
+    if (reported.current) return;
+    reported.current = true;
+    onFinish?.(rounds.filter((r) => answers[r.id] === r.good));
+  }, [finished, answers, rounds, onFinish]);
   const score = rounds.length - missed.length;
+
+  // Sharing: the phone's share sheet where there is one, else the line and
+  // link are copied. Nothing is sent to us. Shareable before playing
+  // (2026-12-19) and with the score at the end.
+  const [copied, setCopied] = useState(false);
+  const challenge = async () => {
+    // /game has the game's own preview card when pasted into a chat.
+    const url = `${window.location.origin}/game`;
+    const text = `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'The AIUX game', text, url });
+      } catch {
+        // Closing the share sheet is not an error.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // No clipboard access: leave the button as it is.
+    }
+  };
 
   const result = !revealed ? '' : pick === round.good ? 'Good call.' : 'That one has a problem.';
 
   return (
-    <div data-cursor-stop className="rounded-modal border border-border-primary bg-surface-primary p-loose shadow-card sm:p-roomy lg:px-roomy lg:py-12">
-      <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
-        Which screen would you ship?
-      </h2>
+    <div data-cursor-stop className={`rounded-modal bg-surface-primary p-loose sm:p-roomy lg:px-roomy lg:py-12 ${bare ? '' : 'border border-border-primary shadow-card'}`}>
+      {/* Says it is a game and what you get before the first round
+          (2026-12-19); each round's scene is below. */}
+      {label && <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>}
+      {bare ? (
+        // In a dialog the round's moment is the headline, so the name steps back.
+        <h2 className="mb-default text-center text-base font-semibold text-text-secondary">{title}</h2>
+      ) : (
+        <>
+          <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
+            {title}
+          </h2>
+          <p className="type-body mb-loose text-center text-balance text-text-secondary">
+            {count} quick rounds. Pick the screen you&apos;d ship, then see your score.
+          </p>
+        </>
+      )}
 
       <div
         ref={body}
@@ -191,16 +267,16 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
               <div className="flex max-w-xl flex-col gap-snug">
                 <p className="type-body text-background-primary/80">
                   {score === 0 ? 'A good place to start.' : 'Nearly there.'} Start with the{' '}
-                  {missed.length === 1 ? 'pattern' : 'patterns'} you missed. Each one has a working demo.
+                  {learnFrom === 'lesson' ? (missed.length === 1 ? 'lesson' : 'lessons') : missed.length === 1 ? 'pattern' : 'patterns'} you missed.{learnFrom === 'pattern' && ' Each one has a working demo.'}
                 </p>
                 <ul className="flex flex-wrap gap-tight">
                   {missed.map((r) => (
                     <li key={r.id}>
                       <Link
-                        href={`/patterns/${r.pattern.slug}`}
+                        href={learn(r).href}
                         className="inline-flex rounded-pill border border-background-primary/30 px-snug py-1 text-sm font-medium text-background-primary transition-colors duration-200 hover:border-background-primary"
                       >
-                        {r.pattern.name}
+                        {learn(r).name}
                       </Link>
                     </li>
                   ))}
@@ -209,11 +285,18 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
             )}
             <div className="flex flex-wrap items-center gap-loose">
               <Link
-                href={missed.length === 0 ? '/guides' : `/patterns/${missed[0].pattern.slug}`}
+                href={missed.length === 0 ? '/guides' : learn(missed[0]).href}
                 className="group inline-flex items-center gap-tight rounded-pill bg-background-primary px-loose py-snug text-base font-semibold text-text-primary transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                {missed.length === 0 ? 'Pick a free course' : `Start with ${missed[0].pattern.name}`}
+                {missed.length === 0 ? 'Pick a free course' : `Start with ${learn(missed[0]).name}`}
               </Link>
+              <button
+                type="button"
+                onClick={challenge}
+                className="rounded-pill border border-background-primary/40 px-loose py-snug text-base font-semibold text-background-primary transition-colors duration-200 ease-out hover:border-background-primary motion-reduce:transition-none"
+              >
+                {copied ? 'Link copied' : 'Challenge a friend'}
+              </button>
               <button
                 type="button"
                 onClick={restart}
@@ -225,7 +308,21 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
           </div>
         ) : (
           <>
-            <p className="type-body mb-roomy text-center text-balance text-text-secondary">{round.setup}</p>
+            {/* The moment as a picture and a few words, not a paragraph (2026-12-19). */}
+            <div className="mb-roomy flex flex-col items-center gap-snug text-center" data-testid="ship-scene">
+              <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-card bg-tint-panel text-text-primary">
+                <svg width="44" height="44" viewBox="0 0 96 96" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+                  {round.scene.icon.map((p) => (
+                    <path key={p.d} d={p.d} strokeWidth={p.w} />
+                  ))}
+                </svg>
+              </span>
+              <p className="flex flex-col gap-1">
+                <span className="text-sm font-medium text-text-secondary">{round.scene.place}</span>
+                <span className={`text-balance font-bold leading-snug text-text-primary ${bare ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{round.scene.moment}</span>
+                {bare && <span className="text-base text-text-secondary">Which one would you ship?</span>}
+              </p>
+            </div>
             <ShipPair round={round} pick={pick} onPick={choose} />
 
             <div className="mt-roomy flex min-h-[2.75rem] flex-wrap items-center justify-between gap-snug">
@@ -309,6 +406,13 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
           </>
         )}
       </div>
+      {/* Below the game while playing; the score screen has its own
+          Challenge a friend. /game shows one copy button for all its games. */}
+      {showCopyLink && !finished && (
+        <div className="mt-loose flex justify-center border-t border-border-primary pt-loose">
+          <CopyGameLink />
+        </div>
+      )}
     </div>
   );
 }

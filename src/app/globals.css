@@ -1521,3 +1521,37 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
+
+/* /game: the cards are dealt in one by one on load, as if thrown onto the
+   table. Each card flies up from below; --deal-x / --deal-r set its angle, and its
+   own animation-delay. Reduced motion: the cards are simply there. */
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--deal-x, 0), 360px) rotate(var(--deal-r, -40deg)) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+  }
+  78% {
+    transform: translate(0, -8px) rotate(0deg) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-deal {
+  animation: deal-in 460ms cubic-bezier(0.25, 0.9, 0.3, 1) both;
+}
+/* Below the 4-across layout the deck is not one row, so throw straight up. */
+@media (max-width: 1023px) {
+  .animate-deal {
+    --deal-x: 0px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-deal {
+    animation: none;
+  }
+}
