@@ -27,9 +27,8 @@ const ICONS = {
 } as const;
 type IconName = keyof typeof ICONS;
 
-/** level: 1 to 3, shown as difficulty dots on the card. */
 /** scene: one line saying who the player is and what app the screens belong to. */
-type CourseGames = { name: string; scene: string; games: { title: string; icon: IconName; level: number; lessons: string[] }[] };
+type CourseGames = { name: string; scene: string; games: { title: string; icon: IconName; lessons: string[] }[] };
 
 // How each course's rounds are grouped, by lesson slug, in lesson order.
 const COURSES: Record<string, CourseGames> = {
@@ -40,7 +39,6 @@ const COURSES: Record<string, CourseGames> = {
       {
         title: 'First impressions',
         icon: 'chat',
-        level: 1,
         lessons: [
           'what-is-conversational-ui-and-what-it-isnt',
           'anatomy-of-a-chat-interface',
@@ -51,7 +49,6 @@ const COURSES: Record<string, CourseGames> = {
       {
         title: 'Keep them talking',
         icon: 'conversation',
-        level: 2,
         lessons: [
           'suggested-prompts-and-conversation-starters',
           'managing-conversation-context',
@@ -62,7 +59,6 @@ const COURSES: Record<string, CourseGames> = {
       {
         title: 'High stakes',
         icon: 'stakes',
-        level: 3,
         lessons: [
           'accessibility-in-conversational-ui',
           'putting-it-all-together-architecture-checklist',
@@ -73,7 +69,7 @@ const COURSES: Record<string, CourseGames> = {
   },
 };
 
-type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName; level: number; scene?: string };
+type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName; scene?: string };
 
 function allGames(): Game[] {
   const quick: Game = {
@@ -85,14 +81,13 @@ function allGames(): Game[] {
     course: false,
     scene: 'Each round puts you in a different AI app and shows two versions of the same moment.',
     icon: 'quick',
-    level: 1,
   };
   const fromCourses = Object.entries(LESSON_ROUNDS).flatMap(([slug, byLesson]) => {
     const course = COURSES[slug];
     const label = `From the course ${course?.name ?? slug}`;
     if (!course) {
       const rounds = Object.values(byLesson);
-      return rounds.length ? [{ key: slug, label, title: slug, rounds, surface: `game:${slug}`, course: true, icon: 'chat' as IconName, level: 2 }] : [];
+      return rounds.length ? [{ key: slug, label, title: slug, rounds, surface: `game:${slug}`, course: true, icon: 'chat' as IconName }] : [];
     }
     return course.games
       .map((g, i) => ({
@@ -104,7 +99,6 @@ function allGames(): Game[] {
         course: true,
         scene: course.scene,
         icon: g.icon,
-        level: g.level,
       }))
       .filter((g) => g.rounds.length > 0);
   });
@@ -189,25 +183,19 @@ export function GameCollection() {
           const look = CARD_LOOKS[i % CARD_LOOKS.length];
           const best = progress.best[g.key];
           return (
-            <li key={g.key}>
+            <li
+              key={g.key}
+              className="animate-deal"
+              // Dealt left to right, 110ms apart, each flying in from a slightly different angle.
+              style={{ animationDelay: `${i * 110}ms`, ['--deal-x' as string]: `${(i % 2 ? 1 : -1) * (40 + i * 12)}px`, ['--deal-r' as string]: `${(i % 2 ? 18 : -22)}deg` }}
+            >
               <button
                 type="button"
                 aria-haspopup="dialog"
                 onClick={() => setOpen(g.key)}
                 className={`flex h-full min-h-[22rem] w-full flex-col rounded-modal border-2 p-loose text-left shadow-elevated transition-transform duration-200 ease-out hover:-translate-y-1 hover:rotate-0 motion-reduce:transition-none motion-reduce:rotate-0 ${look.card} ${look.tilt}`}
               >
-                <span className="flex items-center justify-between text-sm font-bold">
-                  <span>{String(i + 1).padStart(2, '0')}</span>
-                  <span className="flex gap-1" aria-hidden>
-                    {[1, 2, 3].map((d) => (
-                      <span
-                        key={d}
-                        className={`h-2.5 w-2.5 rounded-pill border-2 border-current ${d <= g.level ? 'bg-current' : ''}`}
-                      />
-                    ))}
-                  </span>
-                  <span className="sr-only">Difficulty {g.level} of 3</span>
-                </span>
+                <span className="text-sm font-bold">{String(i + 1).padStart(2, '0')}</span>
                 <span className="flex flex-1 items-center justify-center py-loose">
                   <CardIcon name={g.icon} tile={look.tile} />
                 </span>
