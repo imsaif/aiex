@@ -186,8 +186,14 @@ export function GameCollection() {
             <li
               key={g.key}
               className="animate-deal"
-              // Dealt left to right, 110ms apart, each flying in from a slightly different angle.
-              style={{ animationDelay: `${i * 110}ms`, ['--deal-x' as string]: `${(i % 2 ? 1 : -1) * (40 + i * 12)}px`, ['--deal-r' as string]: `${(i % 2 ? 18 : -22)}deg` }}
+              // Thrown one at a time from one spot, bottom centre (the dealer's
+              // hand): each lands before the next leaves. --deal-x points back
+              // to that spot in card widths; --deal-r is the spin.
+              style={{
+                animationDelay: `${i * 300}ms`,
+                ['--deal-x' as string]: `calc(${(games.length - 1) / 2 - i} * (100% + 1.5rem))`,
+                ['--deal-r' as string]: `${i % 2 ? 35 : -40}deg`,
+              }}
             >
               <button
                 type="button"

@@ -1528,10 +1528,13 @@ nav[aria-label='On this page']::-webkit-scrollbar,
 @keyframes deal-in {
   from {
     opacity: 0;
-    transform: translate(var(--deal-x, 0), 280px) rotate(var(--deal-r, -24deg)) scale(1.08);
+    transform: translate(var(--deal-x, 0), 360px) rotate(var(--deal-r, -40deg)) scale(0.9);
   }
-  70% {
+  20% {
     opacity: 1;
+  }
+  78% {
+    transform: translate(0, -8px) rotate(0deg) scale(1.02);
   }
   to {
     opacity: 1;
@@ -1539,7 +1542,13 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   }
 }
 .animate-deal {
-  animation: deal-in 520ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation: deal-in 460ms cubic-bezier(0.25, 0.9, 0.3, 1) both;
+}
+/* Below the 4-across layout the deck is not one row, so throw straight up. */
+@media (max-width: 1023px) {
+  .animate-deal {
+    --deal-x: 0px !important;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-deal {
