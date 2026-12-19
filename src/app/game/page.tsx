@@ -37,13 +37,12 @@ export default function GamePage() {
     <main className="min-h-screen bg-background-console bg-dot-pattern text-text-primary">
       <Navbar />
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-        <header className="mb-16 flex flex-col items-center gap-default text-center md:mb-24">
+        <header className="mb-12 flex flex-col items-center gap-default text-center md:mb-16">
           <h1 className="type-h1 text-balance" style={{ color: 'var(--text-hero)' }}>
             The AIUX game
           </h1>
           <p className="type-body max-w-xl text-balance text-text-secondary">
-            Pick the AI screen you would ship, round by round. Start with the quick game, then try the ones from the
-            Conversational UI course.
+            Pick a game, then pick the AI screen you would ship, round by round. Start with the quick one.
           </p>
           <CopyGameLink />
         </header>
