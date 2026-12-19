@@ -13,19 +13,11 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Dialog } from '@/components/ui/Dialog';
+import { SKETCH_ICONS, type IconName } from '@/components/game/sketch-icons';
 import { ShipRound } from '@/components/home/ShipRound';
 import { SHIP_ROUNDS } from '@/components/home/ship-rounds';
 import { LESSON_ROUNDS } from '@/components/learn/lesson-rounds';
 import type { ShipRoundData } from '@/components/ship/types';
-
-// Card icons, Lucide-style strokes on a 24x24 grid.
-const ICONS = {
-  quick: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
-  chat: ['M7.9 20A9 9 0 1 0 4 16.1L2 22z'],
-  conversation: ['M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z', 'M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'],
-  stakes: ['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z', 'M12 8v4', 'M12 16h.01'],
-} as const;
-type IconName = keyof typeof ICONS;
 
 /** scene: one line saying who the player is and what app the screens belong to. */
 type CourseGames = { name: string; scene: string; games: { title: string; icon: IconName; lessons: string[] }[] };
@@ -130,13 +122,13 @@ function readProgress(): Progress {
   }
 }
 
-/** The game's icon on a soft tile. */
+/** The game's hand-drawn icon on a soft tile. */
 function CardIcon({ name, tile }: { name: IconName; tile: string }) {
   return (
     <span aria-hidden className={`flex h-24 w-24 items-center justify-center rounded-modal ${tile}`}>
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        {ICONS[name].map((d) => (
-          <path key={d} d={d} />
+      <svg width="64" height="64" viewBox="0 0 96 96" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        {SKETCH_ICONS[name].map((p) => (
+          <path key={p.d} d={p.d} strokeWidth={p.w} />
         ))}
       </svg>
     </span>
