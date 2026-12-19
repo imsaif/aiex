@@ -28,6 +28,7 @@ import { SHIP_ROUNDS } from './ship-rounds';
 import type { ShipRoundData } from '@/components/ship/types';
 import { ShipPair } from '@/components/ship/ShipPair';
 import { trackAuditEvent } from '@/lib/audit/analytics';
+import { CopyGameLink } from '@/components/game/CopyGameLink';
 
 const FADE_MS = 160;
 
@@ -63,7 +64,27 @@ function Confetti() {
 }
 
 
-export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }) {
+const COUNT_WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+
+type ShipRoundProps = {
+  rounds?: ShipRoundData[];
+  /** Small label above the heading. */
+  label?: string;
+  /** The heading. */
+  title?: string;
+  /** Where picks are recorded from: the homepage, or a game on /game. */
+  surface?: string;
+  /** Missed rounds point to their pattern, or (course games) to their lesson at /guides/<round id>. */
+  learnFrom?: 'pattern' | 'lesson';
+  /** The copy-link button under the game; off on /game, which has one for all. */
+  showCopyLink?: boolean;
+};
+
+export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true }: ShipRoundProps) {
+  const count = rounds.length <= 10 ? COUNT_WORDS[rounds.length] : String(rounds.length);
+  // What a missed round links to, and what the link says.
+  const learn = (r: ShipRoundData) =>
+    learnFrom === 'lesson' ? { href: `/guides/${r.id}`, name: r.topic } : { href: `/patterns/${r.pattern.slug}`, name: r.pattern.name };
   const [index, setIndex] = useState(0);
   // Each round's pick, kept so a player can step back and recheck an answer
   // (2026-12-09). Rounds answered badly or skipped are what the score screen
@@ -119,7 +140,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     setAnswers((a) => ({ ...a, [round.id]: i }));
     const attempt = (attempts.current[round.id] ?? 0) + 1;
     attempts.current[round.id] = attempt;
-    trackAuditEvent('ship_round_picked', { surface: 'home', round: round.id, correct: i === round.good, attempt });
+    trackAuditEvent('ship_round_picked', { surface, round: round.id, correct: i === round.good, attempt });
   };
 
   const goTo = (i: number) => {
@@ -135,7 +156,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     });
 
   const next = () => {
-    if (!revealed) trackAuditEvent('ship_round_skipped', { surface: 'home', round: round.id });
+    if (!revealed) trackAuditEvent('ship_round_skipped', { surface, round: round.id });
     if (isLast) setHoldHeight(body.current?.offsetHeight);
     transition(() => {
       if (isLast) setFinished(true);
@@ -161,22 +182,11 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   // Sharing: the phone's share sheet where there is one, else the line and
   // link are copied. Nothing is sent to us. Shareable before playing
   // (2026-12-19) and with the score at the end.
-  const [copied, setCopied] = useState<'' | 'game' | 'score'>('');
-  const share = async (kind: 'game' | 'score') => {
+  const [copied, setCopied] = useState(false);
+  const challenge = async () => {
     // /game has the game's own preview card when pasted into a chat.
     const url = `${window.location.origin}/game`;
     const text = `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`;
-    // The game button copies the bare link, so it pastes anywhere as a link.
-    if (kind === 'game') {
-      try {
-        await navigator.clipboard.writeText(url);
-        setCopied('game');
-        window.setTimeout(() => setCopied(''), 2500);
-      } catch {
-        // No clipboard access: leave the button as it is.
-      }
-      return;
-    }
     if (navigator.share) {
       try {
         await navigator.share({ title: 'The AIUX game', text, url });
@@ -187,8 +197,8 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     }
     try {
       await navigator.clipboard.writeText(`${text} ${url}`);
-      setCopied(kind);
-      window.setTimeout(() => setCopied(''), 2500);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
     } catch {
       // No clipboard access: leave the button as it is.
     }
@@ -200,12 +210,12 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
     <div data-cursor-stop className="rounded-modal border border-border-primary bg-surface-primary p-loose shadow-card sm:p-roomy lg:px-roomy lg:py-12">
       {/* Says it is a game and what you get before the first round
           (2026-12-19); the per-round setup line stays below. */}
-      <p className="mb-tight text-center text-sm font-medium text-text-secondary">The AIUX game</p>
+      <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>
       <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
-        Which screen would you ship?
+        {title}
       </h2>
       <p className="type-body mb-loose text-center text-balance text-text-secondary">
-        Four quick rounds. Pick the screen you&apos;d ship, then see your score and what to learn next.
+        {count} quick rounds. Pick the screen you&apos;d ship, then see your score and what to learn next.
       </p>
 
       <div
@@ -233,16 +243,16 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
               <div className="flex max-w-xl flex-col gap-snug">
                 <p className="type-body text-background-primary/80">
                   {score === 0 ? 'A good place to start.' : 'Nearly there.'} Start with the{' '}
-                  {missed.length === 1 ? 'pattern' : 'patterns'} you missed. Each one has a working demo.
+                  {learnFrom === 'lesson' ? (missed.length === 1 ? 'lesson' : 'lessons') : missed.length === 1 ? 'pattern' : 'patterns'} you missed.{learnFrom === 'pattern' && ' Each one has a working demo.'}
                 </p>
                 <ul className="flex flex-wrap gap-tight">
                   {missed.map((r) => (
                     <li key={r.id}>
                       <Link
-                        href={`/patterns/${r.pattern.slug}`}
+                        href={learn(r).href}
                         className="inline-flex rounded-pill border border-background-primary/30 px-snug py-1 text-sm font-medium text-background-primary transition-colors duration-200 hover:border-background-primary"
                       >
-                        {r.pattern.name}
+                        {learn(r).name}
                       </Link>
                     </li>
                   ))}
@@ -251,17 +261,17 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
             )}
             <div className="flex flex-wrap items-center gap-loose">
               <Link
-                href={missed.length === 0 ? '/guides' : `/patterns/${missed[0].pattern.slug}`}
+                href={missed.length === 0 ? '/guides' : learn(missed[0]).href}
                 className="group inline-flex items-center gap-tight rounded-pill bg-background-primary px-loose py-snug text-base font-semibold text-text-primary transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                {missed.length === 0 ? 'Pick a free course' : `Start with ${missed[0].pattern.name}`}
+                {missed.length === 0 ? 'Pick a free course' : `Start with ${learn(missed[0]).name}`}
               </Link>
               <button
                 type="button"
-                onClick={() => share('score')}
+                onClick={challenge}
                 className="rounded-pill border border-background-primary/40 px-loose py-snug text-base font-semibold text-background-primary transition-colors duration-200 ease-out hover:border-background-primary motion-reduce:transition-none"
               >
-                {copied === 'score' ? 'Link copied' : 'Challenge a friend'}
+                {copied ? 'Link copied' : 'Challenge a friend'}
               </button>
               <button
                 type="button"
@@ -359,21 +369,10 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
         )}
       </div>
       {/* Below the game while playing; the score screen has its own
-          Challenge a friend. */}
-      {!finished && (
+          Challenge a friend. /game shows one copy button for all its games. */}
+      {showCopyLink && !finished && (
         <div className="mt-loose flex justify-center border-t border-border-primary pt-loose">
-          <button
-            type="button"
-            onClick={() => share('game')}
-            className="inline-flex items-center gap-tight rounded-pill bg-text-primary px-loose py-snug text-base font-semibold text-background-primary transition-opacity duration-200 ease-out hover:opacity-90 motion-reduce:transition-none"
-          >
-            <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
-              <path d="M12 3v13" />
-              <path d="m7 8 5-5 5 5" />
-            </svg>
-            {copied === 'game' ? 'Link copied' : 'Copy link to this game'}
-          </button>
+          <CopyGameLink />
         </div>
       )}
     </div>
