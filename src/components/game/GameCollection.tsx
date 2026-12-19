@@ -28,12 +28,14 @@ const ICONS = {
 type IconName = keyof typeof ICONS;
 
 /** level: 1 to 3, shown as difficulty dots on the card. */
-type CourseGames = { name: string; games: { title: string; icon: IconName; level: number; lessons: string[] }[] };
+/** scene: one line saying who the player is and what app the screens belong to. */
+type CourseGames = { name: string; scene: string; games: { title: string; icon: IconName; level: number; lessons: string[] }[] };
 
 // How each course's rounds are grouped, by lesson slug, in lesson order.
 const COURSES: Record<string, CourseGames> = {
   'conversational-ui-guide': {
     name: 'Build a Conversational UI',
+    scene: 'You’re a gym member using its app’s help chat. Each round shows two versions of the same moment.',
     games: [
       {
         title: 'First impressions',
@@ -71,7 +73,7 @@ const COURSES: Record<string, CourseGames> = {
   },
 };
 
-type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName; level: number };
+type Game = { key: string; label: string; title: string; rounds: ShipRoundData[]; surface: string; course: boolean; icon: IconName; level: number; scene?: string };
 
 function allGames(): Game[] {
   const quick: Game = {
@@ -81,6 +83,7 @@ function allGames(): Game[] {
     rounds: SHIP_ROUNDS,
     surface: 'game',
     course: false,
+    scene: 'Each round puts you in a different AI app and shows two versions of the same moment.',
     icon: 'quick',
     level: 1,
   };
@@ -99,6 +102,7 @@ function allGames(): Game[] {
         rounds: g.lessons.map((l) => byLesson[l]).filter(Boolean),
         surface: `game:${slug}:${i + 1}`,
         course: true,
+        scene: course.scene,
         icon: g.icon,
         level: g.level,
       }))
@@ -279,6 +283,7 @@ export function GameCollection() {
               surface={game.surface}
               learnFrom={game.course ? 'lesson' : 'pattern'}
               showCopyLink={false}
+              scene={game.scene}
               onFinish={finished(game.key)}
             />
           </div>

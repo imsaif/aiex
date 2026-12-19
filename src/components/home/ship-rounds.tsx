@@ -106,7 +106,7 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     id: 'sources',
     topic: 'Answers',
     // Round 1, easy: one answer has a source, one has none.
-    setup: 'You asked a health question, and this is the answer.',
+    setup: 'You asked an AI search tool a health question, and this is its answer.',
     screens: [
       <Frame key="a" product="Search" input="Ask a follow-up">
         <UserBubble>How much sleep do adults need?</UserBubble>
@@ -139,7 +139,7 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     topic: 'Writing',
     // Round 2, slightly harder (2026-12-09): both have Stop; the difference
     // is what is left after you press it.
-    setup: 'You asked for a polite reply to your landlord. It went the wrong way, so you pressed Stop.',
+    setup: 'You asked an AI writing assistant for a polite reply to your landlord. It went the wrong way, so you pressed Stop.',
     screens: [
       <Frame key="a" product="Chat" input="Tell it what to change">
         <UserBubble>Write a polite reply to my landlord.</UserBubble>
@@ -184,7 +184,7 @@ export const SHIP_ROUNDS: ShipRoundData[] = [
     topic: 'Suggestions',
     // Round 3, harder (2026-12-09): both show the suggestion in grey with Tab
     // to accept; one quietly adds a promise the writer never made.
-    setup: 'You are writing to a client, and the AI offers to finish your sentence.',
+    setup: 'You are writing to a client in your email app, and the AI offers to finish your sentence.',
     screens: [
       <Frame key="a" product="Mail · New message">
         <span>

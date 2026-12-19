@@ -78,11 +78,13 @@ type ShipRoundProps = {
   learnFrom?: 'pattern' | 'lesson';
   /** The copy-link button under the game; off on /game, which has one for all. */
   showCopyLink?: boolean;
+  /** One line setting the scene, shown before the round count (/game's course games: who you are and what app this is). */
+  scene?: string;
   /** Called once when the score screen shows, with the rounds picked right. */
   onFinish?: (right: ShipRoundData[]) => void;
 };
 
-export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, onFinish }: ShipRoundProps) {
+export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, scene, onFinish }: ShipRoundProps) {
   const count = rounds.length <= 10 ? COUNT_WORDS[rounds.length] : String(rounds.length);
   // What a missed round links to, and what the link says.
   const learn = (r: ShipRoundData) =>
@@ -230,7 +232,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
         {title}
       </h2>
       <p className="type-body mb-loose text-center text-balance text-text-secondary">
-        {count} quick rounds. Pick the screen you&apos;d ship, then see your score.
+        {scene && <>{scene} </>}{count} quick rounds. Pick the screen you&apos;d ship, then see your score.
       </p>
 
       <div
