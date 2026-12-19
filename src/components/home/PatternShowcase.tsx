@@ -108,7 +108,7 @@ const LAST = PATTERNS.length - 1;
 // the homepage ranks for audit searches.
 const INTRO_TITLE = 'What is an AI UX audit?';
 const INTRO_BODY = `We check your AI screen against ${PATTERN_COUNT} patterns and show which are missing. Here are six of them, in an airline chat.`;
-const HOLD_MS = 3200; // each reply stays highlighted this long
+const HOLD_MS = 2500; // each reply stays highlighted this long
 
 // The whole chat shows from the start (2026-12-18): most visitors scroll past
 // before a build-up finishes, so only the highlight moves.

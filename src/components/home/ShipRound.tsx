@@ -158,13 +158,42 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
   const missed = rounds.filter((r) => answers[r.id] !== r.good);
   const score = rounds.length - missed.length;
 
+  // Challenge a friend: the phone's share sheet where there is one, else the
+  // link and line are copied. Nothing is sent to us.
+  const [copied, setCopied] = useState(false);
+  const challenge = async () => {
+    const url = `${window.location.origin}/#game`;
+    const text = `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'The AIUX game', text, url });
+      } catch {
+        // Closing the share sheet is not an error.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // No clipboard access: leave the button as it is.
+    }
+  };
+
   const result = !revealed ? '' : pick === round.good ? 'Good call.' : 'That one has a problem.';
 
   return (
     <div data-cursor-stop className="rounded-modal border border-border-primary bg-surface-primary p-loose shadow-card sm:p-roomy lg:px-roomy lg:py-12">
+      {/* Says it is a game and what you get before the first round
+          (2026-12-19); the per-round setup line stays below. */}
+      <p className="mb-tight text-center text-sm font-medium text-text-secondary">The AIUX game</p>
       <h2 className="type-h2 mb-tight text-center text-balance" style={{ color: 'var(--text-hero)' }}>
         Which screen would you ship?
       </h2>
+      <p className="type-body mb-loose text-center text-balance text-text-secondary">
+        Four quick rounds. Pick the screen you&apos;d ship, then see your score and what to learn next.
+      </p>
 
       <div
         ref={body}
@@ -214,6 +243,13 @@ export function ShipRound({ rounds = SHIP_ROUNDS }: { rounds?: ShipRoundData[] }
               >
                 {missed.length === 0 ? 'Pick a free course' : `Start with ${missed[0].pattern.name}`}
               </Link>
+              <button
+                type="button"
+                onClick={challenge}
+                className="rounded-pill border border-background-primary/40 px-loose py-snug text-base font-semibold text-background-primary transition-colors duration-200 ease-out hover:border-background-primary motion-reduce:transition-none"
+              >
+                {copied ? 'Link copied' : 'Challenge a friend'}
+              </button>
               <button
                 type="button"
                 onClick={restart}
