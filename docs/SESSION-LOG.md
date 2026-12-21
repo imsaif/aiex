@@ -36,6 +36,12 @@
 ## Recent Sessions
 
 _This section tracks the last 10 work sessions across all machines. It's automatically updated by the /save command._
+### Session 2026-12-18 to 12-19 (MacBook)
+- **Pattern:** The AIUX game: homepage game intro and share, a new /game page with four games as a deck of cards, hand-drawn icons, picture-led round intros
+- **Status:** Merged: PRs #217, #218 and #219 on `master`, each verified live, main checkout updated, worktrees removed
+- **Tests Added/Modified:** `src/components/home/__tests__/ShipRound.test.tsx`, `src/components/learn/lesson-rounds/__tests__/registry.test.ts` and `src/components/learn/__tests__/LessonShipRound.test.tsx` now cover each round's scene (60 tests); checked with Playwright playthroughs at 1440 and 390, light and dark, and a live playthrough on production
+- **Notes:** #219 added /game (`src/app/game/page.tsx`, `src/components/game/GameCollection.tsx`): a Warm-up game plus three games built from the 11 Conversational UI lesson rounds, dealt in one by one (`.animate-deal`), each opening in a `Dialog`, with scores and collected patterns in localStorage (`aiux-game`), a "Copy link to this game" button, "Challenge a friend" on the score screen and its own preview image (`/api/og/game`). Card art is our own hand-drawn icons (`sketch-icons.ts`); each round now opens with a hand-drawn scene icon, the app and a few bold words (`ShipRoundData.scene`, `src/components/ship/scene-icons.ts`) instead of a paragraph, and in the dialog the moment is the headline. Lessons keep their one-line `setup`.
+- **The finding worth remembering:** Imran rejected every illustrated direction tried on the design canvas (Open Doodles, tarot, robot-tarot, posters); hand-drawn line icons were the only style he accepted. The root layout already appends "| AI Design Patterns" to page titles, so pages set only their short title (the QA agent caught a doubled one). Open: real phone share sheet and chat-app link previews not checked; Design With Claude was not run on the last dialog change; course-revamp skill and Google Analytics reminder still pending.
 ### Session 2026-12-14 to 12-18 (MacBook)
 - **Pattern:** Conversational UI course rework (touchable "bites" in place of tables), header and audit accessibility, homepage hero fits the window
 - **Status:** Merged: PRs #212 and #213 on `master`, each verified live, main checkout updated, worktrees removed
