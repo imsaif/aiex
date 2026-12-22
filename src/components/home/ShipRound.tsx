@@ -72,11 +72,11 @@ type ShipRoundProps = {
   label?: string;
   /** The heading. */
   title?: string;
-  /** Where picks are recorded from: the homepage, or a game on /game. */
+  /** Where picks are recorded from: the homepage, or a game on /games. */
   surface?: string;
   /** Missed rounds point to their pattern, or (course games) to their lesson at /guides/<round id>. */
   learnFrom?: 'pattern' | 'lesson';
-  /** The copy-link button under the game; off on /game, which has one for all. */
+  /** The copy-link button under the game; off on /games, which has one for all. */
   showCopyLink?: boolean;
   /** For inside a dialog: no card outline of its own, and the round's moment as the headline. */
   bare?: boolean;
@@ -182,7 +182,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
 
   const missed = rounds.filter((r) => answers[r.id] !== r.good);
 
-  // Tell the page the result once, when the score screen shows (/game keeps
+  // Tell the page the result once, when the score screen shows (/games keeps
   // the best score and the patterns collected).
   const reported = useRef(false);
   useEffect(() => {
@@ -201,8 +201,8 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
   // (2026-12-19) and with the score at the end.
   const [copied, setCopied] = useState(false);
   const challenge = async () => {
-    // /game has the game's own preview card when pasted into a chat.
-    const url = `${window.location.origin}/game`;
+    // /games has the game's own preview card when pasted into a chat.
+    const url = `${window.location.origin}/games`;
     const text = `I picked the better AI screen ${score} of ${rounds.length} times on the AIUX game. Can you beat that?`;
     if (navigator.share) {
       try {
@@ -407,7 +407,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
         )}
       </div>
       {/* Below the game while playing; the score screen has its own
-          Challenge a friend. /game shows one copy button for all its games. */}
+          Challenge a friend. /games shows one copy button for all its games. */}
       {showCopyLink && !finished && (
         <div className="mt-loose flex justify-center border-t border-border-primary pt-loose">
           <CopyGameLink />
