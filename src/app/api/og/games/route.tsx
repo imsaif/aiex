@@ -9,7 +9,7 @@ export const runtime = 'nodejs';
 const BUBBLE_USER = 'rgb(237, 233, 254)';
 const BUBBLE_AI = 'rgb(242, 242, 245)';
 
-// Preview card for /game: the question, and the two answers it asks you to
+// Preview card for /games: the question, and the two answers it asks you to
 // choose between (the first round: one cites its source, one does not).
 export async function GET() {
   const fonts = await loadFonts();
@@ -75,7 +75,7 @@ export async function GET() {
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', width: '520' }}>
-          <div style={{ display: 'flex', color: OG.tertiary, fontSize: 28, marginBottom: '20' }}>The AIUX game</div>
+          <div style={{ display: 'flex', color: OG.tertiary, fontSize: 28, marginBottom: '20' }}>The AIUX games</div>
           <div style={{ display: 'flex', flexDirection: 'column', color: OG.white, fontSize: 60, fontWeight: 700, lineHeight: 1.05 }}>
             <span>How good is your</span>
             <span>eye for AI design?</span>
@@ -83,7 +83,7 @@ export async function GET() {
           <div style={{ display: 'flex', color: OG.secondary, fontSize: 28, marginTop: '28', lineHeight: 1.35 }}>
             Two screens. One gets it right.
           </div>
-          <div style={{ display: 'flex', color: OG.tertiary, fontSize: 24, marginTop: '40' }}>aiuxdesign.guide/game</div>
+          <div style={{ display: 'flex', color: OG.tertiary, fontSize: 24, marginTop: '40' }}>aiuxdesign.guide/games</div>
         </div>
         <div style={{ display: 'flex', gap: '24' }}>
           {screen('A', false)}

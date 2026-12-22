@@ -9,10 +9,10 @@ import { LESSON_ROUNDS } from '@/components/learn/lesson-rounds';
 // The game on its own address (2026-12-19), so a shared link gets the
 // game's own preview card instead of the homepage's. The homepage game
 // first, then a longer game for each course with Practice rounds.
-const TITLE = 'The AIUX game: how good is your eye for AI design?';
+const TITLE = 'The AIUX games: how good is your eye for AI design?';
 const DESCRIPTION = 'Two AI screens, and only one gets it right. Pick the one you would ship, round by round, and see how many patterns you can spot.';
-const URL = 'https://www.aiuxdesign.guide/game';
-const IMAGE = '/api/og/game';
+const URL = 'https://www.aiuxdesign.guide/games';
+const IMAGE = '/api/og/games';
 // Rounds across every game: the homepage four plus each course's.
 const ROUNDS = SHIP_ROUNDS.length + Object.values(LESSON_ROUNDS).reduce((n, c) => n + Object.keys(c).length, 0);
 
@@ -43,7 +43,7 @@ export default function GamePage() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         <header className="mb-12 flex flex-col items-center gap-default text-center md:mb-16">
           <p className="rounded-pill bg-text-primary px-snug py-1.5 text-sm font-bold text-background-primary">
-            The AIUX game
+            The AIUX games
           </p>
           <h1 className="type-h1 max-w-3xl text-balance" style={{ color: 'var(--text-hero)' }}>
             How good is your eye for AI design?

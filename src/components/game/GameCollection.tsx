@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Every game on /game (2026-12-19), as a deck of cards; a card opens its game
+ * Every game on /games (2026-12-19), as a deck of cards; a card opens its game
  * in a dialog. The homepage's quick game first, then a course's
  * Practice rounds split into short games of three or four, each with its own
  * title, so each plays like the homepage one. A course with rounds but no

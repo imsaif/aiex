@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 
-/** Copies the bare /game link, so it pastes anywhere as a link with the game's preview card. */
+/** Copies the bare /games link, so it pastes anywhere as a link with the game's preview card. */
 export function CopyGameLink() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/game`);
+      await navigator.clipboard.writeText(`${window.location.origin}/games`);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {

@@ -142,6 +142,8 @@ const nextConfig = {
   // Redirects
   async redirects() {
     return [
+      // The game page became a page of games (2026-12-22); shared links still work.
+      { source: '/game', destination: '/games', permanent: true },
       {
         source: '/simulator',
         destination: '/prompts',
