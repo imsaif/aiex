@@ -36,6 +36,12 @@
 ## Recent Sessions
 
 _This section tracks the last 10 work sessions across all machines. It's automatically updated by the /save command._
+### Session 2026-12-22 (MacBook)
+- **Pattern:** The AIUX game page renamed to /games
+- **Status:** Merged: PR #222 on `master`, verified live, main checkout updated, worktree removed
+- **Tests Added/Modified:** none (60 existing tests, type check and lint pass; checked the redirect, title, preview image and sitemap locally and on production)
+- **Notes:** The page holds four games and more are planned, so it moved from /game to /games (`src/app/games`, `/api/og/games`). A permanent redirect in `next.config.mjs` sends /game to /games so links already shared keep working. The tab title, label, preview image, sitemap, copied link and share link all say /games; the homepage game keeps its name "The AIUX game".
+- **The finding worth remembering:** name a page for what it will hold, not for the first thing on it; a rename is cheap in the first days and costs a redirect forever after.
 ### Session 2026-12-18 to 12-19 (MacBook)
 - **Pattern:** The AIUX game: homepage game intro and share, a new /game page with four games as a deck of cards, hand-drawn icons, picture-led round intros
 - **Status:** Merged: PRs #217, #218 and #219 on `master`, each verified live, main checkout updated, worktrees removed
