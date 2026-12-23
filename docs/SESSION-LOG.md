@@ -36,6 +36,12 @@
 ## Recent Sessions
 
 _This section tracks the last 10 work sessions across all machines. It's automatically updated by the /save command._
+### Session 2026-12-22 to 12-23 (MacBook)
+- **Pattern:** Exploratory study: running the published aiux plugin inside a hosted-agent platform as a code reviewer
+- **Status:** No site code changed. Study notes kept outside this repo
+- **Tests Added/Modified:** none
+- **Notes:** The aiux plugin loaded unchanged (38 skills) into an agent that reviewed recent code changes for AI UX. On this site it found 3 real issues on /games: the copy-link button fails silently, the share text says "Can you beat that?" even after 0 of 4, and a perfect score links to /guides instead of the game's own course. Not fixed yet.
+- **The finding worth remembering:** today's audit is free and anonymous (paywall off since 2026-08-31, no accounts, no audit payments), so any paid offer needs accounts and payments built first.
 ### Session 2026-12-22 (MacBook)
 - **Pattern:** The AIUX game page renamed to /games
 - **Status:** Merged: PR #222 on `master`, verified live, main checkout updated, worktree removed
