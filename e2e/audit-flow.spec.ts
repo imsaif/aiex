@@ -10,7 +10,7 @@ test.describe('audit funnel — happy path', () => {
     await runOneAudit(page);
 
     await expect(
-      page.getByRole('heading', { name: /your audit results/i })
+      page.getByRole('heading', { name: /aiux review of your screenshot/i })
     ).toBeVisible({ timeout: 10_000 });
 
     const count = await page.evaluate(() =>
@@ -40,7 +40,7 @@ test.describe('audit funnel — happy path', () => {
     // And the audit actually runs.
     await runOneAudit(page);
     await expect(
-      page.getByRole('heading', { name: /your audit results/i })
+      page.getByRole('heading', { name: /aiux review of your screenshot/i })
     ).toBeVisible({ timeout: 10_000 });
   });
 
@@ -66,7 +66,7 @@ test.describe('audit funnel — happy path', () => {
     // modal — it lets the user explore their results first (see the comment in
     // AuditClient.runAnalysis). First confirm the results rendered.
     await expect(
-      page.getByRole('heading', { name: /your audit results/i })
+      page.getByRole('heading', { name: /aiux review of your screenshot/i })
     ).toBeVisible({ timeout: 10_000 });
 
     // Then attempt a second audit. With the free limit reached (count = 1),

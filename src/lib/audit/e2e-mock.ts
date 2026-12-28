@@ -63,6 +63,12 @@ export function buildMockResponse({ scenario, productType, imageCount }: MockArg
       finding: 'No visible confidence indicators for AI responses.',
       recommendation: 'Add confidence scores or uncertainty indicators next to responses.',
       resource: 'https://aiuxdesign.guide/patterns/confidence-visualization',
+      effort: 'medium' as const,
+      uiPreview: {
+        before: 'Your order ships on Friday.',
+        after: 'Your order ships on Friday. Likely, based on stock checked 2 min ago.',
+        added: 'Likely, based on stock checked 2 min ago.',
+      },
     },
     {
       pattern: 'Error Recovery',
@@ -77,6 +83,12 @@ export function buildMockResponse({ scenario, productType, imageCount }: MockArg
       finding: 'AI reasoning is opaque to the user.',
       recommendation: 'Add "Show sources" or "Why this response?" affordance.',
       resource: 'https://aiuxdesign.guide/patterns/explainable-ai',
+      effort: 'quick' as const,
+      uiPreview: {
+        before: 'Returns are free within 30 days.',
+        after: 'Returns are free within 30 days. Source: Returns policy',
+        added: 'Source: Returns policy',
+      },
     },
   ];
 

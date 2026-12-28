@@ -149,7 +149,12 @@ If the surface(s) shown don't meaningfully invoke any AI UX patterns (e.g., a pu
       "effort": "quick" | "medium" | "involved",
       "recommendation": "one concrete change for THIS surface, at most 30 words, not a generic pattern restatement",
       "resource": "aiuxdesign.guide/patterns/<pattern-slug>" | null,
-      "screenshotIndex": <1-based index of the screenshot this finding applies to; omit if surface-agnostic>
+      "screenshotIndex": <1-based index of the screenshot this finding applies to; omit if surface-agnostic>,
+      "uiPreview": {
+        "before": "text copied EXACTLY from the screenshot at the spot this finding is about (a reply, label or button text), at most 120 characters",
+        "after": "that same text as it would read with your smallest fix applied, at most 160 characters",
+        "added": "only the new words inside 'after', at most 80 characters"
+      }
     }
   ],
   "worthChecking": ["0-5 short questions about things this one frame cannot show, phrased so the designer can check them (e.g. 'Does hovering the info icon explain the score?')"],
@@ -170,7 +175,8 @@ If the surface(s) shown don't meaningfully invoke any AI UX patterns (e.g., a pu
 - Every \`topGaps\` entry must be SEEN (see Step 3). Anything that could exist on hover, behind a click, off-screen or in another state goes in \`worthChecking\` as a question, never in \`topGaps\`, hedged or not. \`worthChecking\` does not affect the score.
 - Before writing a "missing" finding, re-check the screenshot for the control you're about to claim is absent. If it appears anywhere — including small icons under a message, hover states, or items in your Step-1 inventory — the finding is wrong. False-absence claims (e.g. "no thumbs-up/down" when feedback icons are visible under the message) are the most damaging failure mode for this audit.
 - \`applicablePatterns\` MUST contain AT MOST 8 entries. No exceptions.
-- Return 0 to 10 \`topGaps\` total, NOT a fixed count. An empty array is a valid, useful answer for a surface that doesn't invoke AI UX patterns.
+- \`uiPreview\` is drawn on the report as a before/after of the fix. \`before\` MUST be text you can read in the screenshot, copied exactly, at the spot the finding is about. If there is no readable text at that spot to copy, OMIT \`uiPreview\` for that finding. Never invent the 'before' text. \`after\` keeps \`before\` and changes only what the fix needs; put the new words in \`added\`.
+- Return 0 to 5 \`topGaps\` total, NOT a fixed count. An empty array is a valid, useful answer for a surface that doesn't invoke AI UX patterns.
 - Never list a pattern in \`topGaps\` if it isn't in \`applicablePatterns\`.
 - When \`applicablePatterns\` is empty (the surface is NOT an AI product interface — e.g. a marketing page, checkout, blog, generic website), populate \`generalObservations\` with 2-3 concise, genuinely useful general UX notes about what you see, so the user still gets value. Leave \`generalObservations\` empty (\`[]\`) whenever any AI pattern applies.
 - For multi-screenshot uploads, distribute findings across the screenshots they actually apply to via \`screenshotIndex\`. Do not duplicate the same finding across screens.

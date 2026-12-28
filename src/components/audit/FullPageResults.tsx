@@ -27,7 +27,6 @@ import { productTypeLabel } from '@/lib/audit/handoff';
 const SHOW_RESULTS_CHAT = false;
 import type { SavedAudit } from '@/hooks/useSavedAudits';
 import type { AnalysisResults, TopGap, ProductContext } from '@/types/audit';
-import { GapCard } from './GapCard';
 import { PatternShowcase } from '@/components/home/PatternShowcase';
 import { trackAuditEvent } from '@/lib/audit/analytics';
 import { CHAT_SUGGESTIONS } from './shared';
@@ -38,6 +37,7 @@ import { PATTERN_COUNT } from '@/data/pattern-count';
 import { CyclingToolMark } from '@/components/skills/CyclingToolMark';
 import { HomeHero } from '@/components/home/HomeHero';
 import { WorthChecking } from './WorthChecking';
+import { ReviewReport } from './review/ReviewReport';
 
 interface ExtendedResults extends AnalysisResults {
   topGaps?: TopGap[];
@@ -477,7 +477,6 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
    * could only ever *remove* one. Curating three items is also a decision
    * nobody asked for; anyone wanting fewer can delete a file after unzipping.
    */
-  const packCount = savableSlugs.length;
 
   const relatedGuides = useMemo(
     () => relatedGuidesFor(results?.productContext?.productType),
@@ -842,6 +841,25 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
             background; it now sits in a card with the screenshot that was
             audited and a one-line summary, which replaces the old "What we
             audited" rail panel. */}
+        {/* The review report (2026-12-28, canvas direction G): header bar with
+            the download, ranked findings as cards that open in place. Spans the
+            full width; the sections below keep the two-column layout. The old
+            title card stays for the rare run with nothing to report. */}
+        {topPinnedIssues.length > 0 ? (
+          <div className="lg:max-w-[1140px] lg:mx-auto mb-roomy">
+            <ReviewReport
+              gaps={topPinnedIssues}
+              ratable={!isDemoMode}
+              pack={{
+                available: !isDemoMode && savableSlugs.length > 0,
+                building: packBuilding,
+                done: packDone,
+                error: packError,
+                onDownload: handleDownloadPack,
+              }}
+            />
+          </div>
+        ) : (
         <div className="lg:flex lg:gap-8 lg:justify-center mb-6 sm:mb-8">
           <header className="w-full lg:w-[768px] min-w-0 rounded-card border border-border-primary bg-background-primary shadow-card p-default sm:p-loose flex items-start gap-default">
             {heroScreenshotUrl && !isDemoMode && (
@@ -894,6 +912,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
           </header>
           <div className="hidden lg:block lg:w-[340px] lg:flex-shrink-0" aria-hidden />
         </div>
+        )}
 
         <div className="lg:flex lg:gap-8 lg:items-start lg:justify-center">
 
@@ -908,21 +927,7 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
               two lists, and the note says plainly that these come from one
               screenshot: an eval of 41 audits found most gaps were claims a
               single screenshot can't prove. */}
-          {topPinnedIssues.length > 0 && (
-            <section aria-labelledby="gaps-heading">
-              <h2 id="gaps-heading" className="type-eyebrow text-text-secondary mb-tight">
-                Gaps in this screenshot
-              </h2>
-              <p className="text-sm text-text-secondary mb-snug">
-                Based on one screenshot. Check before you fix: some may already exist elsewhere in your product.
-              </p>
-              <div className="space-y-3">
-                {topPinnedIssues.map((gap, i) => (
-                  <GapCard key={i} gap={gap} index={i + 1} ratable={!isDemoMode} />
-                ))}
-              </div>
-            </section>
-          )}
+          {/* The findings now render in the review report above. */}
 
           {!isDemoMode && (
             <WorthChecking questions={(results as ExtendedResults | null)?.worthChecking || []} />
@@ -1064,48 +1069,8 @@ export function FullPageResults({ results, onNewAudit, isAnalyzing, isDemoMode, 
         <aside className="mt-8 lg:mt-0 lg:w-[340px] lg:flex-shrink-0">
           <div className="lg:sticky lg:top-6 space-y-4">
 
-            {/* Your pack — the single takeaway, and the only place a count
-                lives. Saving a card adds to it; the button downloads whatever is
-                in it. Downloading needs no prior save: with nothing picked, the
-                pack is everything this audit matched, which is what most people
-                want and saves them clicking Save three times to get there.
-
-                Hidden in demo mode: the sample audit describes a product the
-                visitor does not own. */}
-            {!isDemoMode && savableSlugs.length > 0 && (
-              <div className="rounded-2xl border border-border-primary bg-background-primary p-5">
-                <div className="flex items-baseline justify-between gap-2 mb-1">
-                  <p className="text-sm font-semibold text-accent-primary">Your pack</p>
-                  <p className="text-sm font-semibold text-text-primary tabular-nums">
-                    {packCount} skill{packCount === 1 ? '' : 's'}
-                  </p>
-                </div>
-                <p className="text-sm text-text-secondary leading-relaxed mb-3">
-                  Every pattern this audit matched, plus the fixes for your screen.
-                  Open START HERE in the folder to install them.
-                </p>
-                <button
-                  onClick={handleDownloadPack}
-                  disabled={packBuilding}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent-primary text-white dark:text-gray-900 font-semibold text-sm hover:bg-accent-hover transition-colors active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  {packDone ? (
-                    <>
-                      <CheckCircleIcon className="w-5 h-5" />
-                      Downloaded
-                    </>
-                  ) : (
-                    <>
-                      <ArrowDownTrayIcon className="w-5 h-5" />
-                      {packBuilding ? 'Building your pack…' : 'Download skill pack'}
-                    </>
-                  )}
-                </button>
-                {packError && (
-                  <p role="alert" className="mt-2 text-xs text-text-secondary">{packError}</p>
-                )}
-              </div>
-            )}
+            {/* The pack download moved into the review report's header bar and
+                closing line (2026-12-28), so the rail no longer repeats it. */}
 
 
             {/* Run another audit — directly under the pack, because it is the
