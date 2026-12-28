@@ -100,21 +100,21 @@ function AfterText({ preview }: { preview: UiPreview }) {
 export function BeforeAfter({ preview }: { preview: UiPreview }) {
   return (
     <div className="grid sm:grid-cols-2 rounded-card border border-border-primary overflow-hidden">
-      <figure className="m-0 bg-background-primary">
+      <figure className="m-0 bg-background-primary flex flex-col">
         <figcaption className="px-default py-snug border-b border-border-primary text-sm font-semibold text-text-secondary">
           Now
         </figcaption>
-        <div className="bg-background-secondary p-default min-h-24 flex items-center">
+        <div className="flex-1 bg-background-secondary p-default min-h-24 flex items-center">
           <p className="rounded-input bg-background-primary border border-border-primary px-snug py-tight type-body text-text-secondary">
             {preview.before}
           </p>
         </div>
       </figure>
-      <figure className="m-0 bg-background-primary border-t sm:border-t-0 sm:border-l border-border-primary">
+      <figure className="m-0 bg-background-primary flex flex-col border-t sm:border-t-0 sm:border-l border-border-primary">
         <figcaption className="px-default py-snug border-b border-border-primary text-sm font-semibold text-text-primary">
           The smallest fix
         </figcaption>
-        <div className="bg-background-secondary p-default min-h-24 flex items-center">
+        <div className="flex-1 bg-background-secondary p-default min-h-24 flex items-center">
           <p className="rounded-input bg-background-primary border border-border-primary px-snug py-tight type-body text-text-secondary">
             <AfterText preview={preview} />
           </p>
@@ -199,7 +199,7 @@ export function LeadFinding({ gap, ratable }: { gap: TopGap; ratable: boolean })
         ) : null}
         {gap.recommendation && (
           <p className="rounded-input bg-accent-subtle px-default py-snug type-body text-text-primary">
-            <span className="font-semibold">The smallest fix: </span>
+            <span className="font-semibold">{gap.uiPreview ? 'What to change: ' : 'The smallest fix: '}</span>
             {gap.recommendation}
           </p>
         )}
@@ -223,7 +223,7 @@ export function FindingRow({ gap, position, ratable }: { gap: TopGap; position: 
   const added = gap.uiPreview?.added?.trim();
   return (
     <article className={`${CARD} overflow-hidden`}>
-      <div className="grid gap-default md:grid-cols-[12rem_minmax(0,1fr)] md:gap-roomy p-loose">
+      <div className="grid gap-default md:grid-cols-[12rem_minmax(0,1fr)] md:gap-roomy p-loose sm:p-roomy">
         <div className="flex flex-col gap-tight">
           <p className="type-h1 font-black text-text-primary leading-none tabular-nums" aria-hidden>
             {position}
@@ -275,7 +275,7 @@ export function FindingRow({ gap, position, ratable }: { gap: TopGap; position: 
         inert={!open}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-border-primary bg-background-secondary/40 p-loose md:pl-[calc(12rem+4rem)] flex flex-col gap-default">
+          <div className="border-t border-border-primary bg-background-secondary/40 p-loose sm:p-roomy md:pl-[calc(12rem+4rem)] flex flex-col gap-default">
             {gap.uiPreview && <BeforeAfter preview={gap.uiPreview} />}
             <WhatWeSaw gap={gap} />
             {ratable && <UsefulRating gap={gap} position={position} />}
