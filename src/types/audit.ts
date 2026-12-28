@@ -129,6 +129,20 @@ export interface TopGap {
   effort?: 'quick' | 'medium' | 'involved';
   /** 1-based index of the screenshot this finding refers to (when multiple were uploaded). */
   screenshotIndex?: number;
+  /**
+   * The before/after the report draws for this finding (2026-12-28 report
+   * redesign). `before` is text visible in the screenshot where the problem is;
+   * `after` is that same spot with the smallest fix; `added` is the new words
+   * inside `after`, which the report highlights. Older audits don't have it, and
+   * a finding without it simply isn't expandable.
+   */
+  uiPreview?: UiPreview;
+}
+
+export interface UiPreview {
+  before: string;
+  after: string;
+  added?: string;
 }
 
 export interface ContextAwareResults {
@@ -166,6 +180,16 @@ export const TopGapSchema = z.object({
   impact: z.string().optional(),
   effort: z.enum(['quick', 'medium', 'involved']).optional(),
   screenshotIndex: z.number().int().positive().optional(),
+  // A malformed preview is dropped, never allowed to fail the whole audit:
+  // the finding still renders, it just has no before/after.
+  uiPreview: z
+    .object({
+      before: z.string().trim().min(1).max(200),
+      after: z.string().trim().min(1).max(200),
+      added: z.string().trim().min(1).max(100).optional(),
+    })
+    .optional()
+    .catch(undefined),
 });
 
 export const ClaudeAnalysisResponseSchema = z.object({
