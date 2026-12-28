@@ -104,3 +104,13 @@ describe('ReviewReport', () => {
     expect(screen.getByText('One finding from your screenshot.')).toBeInTheDocument();
   });
 });
+
+describe('FindingRow with nothing to reveal', () => {
+  it('shows no expand toggle, just the finding and the rating', () => {
+    const bare = gap({ pattern: 'Graceful Handoff', headline: undefined, finding: 'No way to a person', impact: undefined });
+    render(<ReviewReport gaps={[gaps[0], bare]} ratable pack={pack()} />);
+    expect(screen.queryByRole('button', { name: /No way to a person/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /No way to a person/ })).toBeInTheDocument();
+    expect(screen.getAllByText('Was this useful?')).toHaveLength(2);
+  });
+});

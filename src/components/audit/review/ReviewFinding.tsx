@@ -221,6 +221,32 @@ export function FindingRow({ gap, position, ratable }: { gap: TopGap; position: 
   const panelId = useId();
   const headline = gap.headline?.trim() || gap.finding;
   const added = gap.uiPreview?.added?.trim();
+  // A row with nothing behind it gets no toggle: an expand that reveals only
+  // the rating reads as broken.
+  const hasPanel = Boolean(gap.uiPreview || (gap.headline?.trim() && gap.finding) || gap.impact);
+  if (!hasPanel) {
+    return (
+      <article className={`${CARD} grid gap-default md:grid-cols-[12rem_minmax(0,1fr)] md:gap-roomy p-loose sm:p-roomy`}>
+        <div className="flex flex-col gap-tight">
+          <p className="type-h1 font-black text-text-primary leading-none tabular-nums" aria-hidden>
+            {position}
+          </p>
+          <PatternMark gap={gap} />
+          <EffortTag effort={gap.effort} />
+        </div>
+        <div className="flex flex-col gap-default min-w-0">
+          <div className="flex flex-col gap-1">
+            <h3 className="type-h3 text-text-primary text-balance">
+              <span className="sr-only">Finding {position}: </span>
+              {headline}
+            </h3>
+            {gap.recommendation && <p className="type-body text-text-secondary">{gap.recommendation}</p>}
+          </div>
+          {ratable && <UsefulRating gap={gap} position={position} />}
+        </div>
+      </article>
+    );
+  }
   return (
     <article className={`${CARD} overflow-hidden`}>
       <div className="grid gap-default md:grid-cols-[12rem_minmax(0,1fr)] md:gap-roomy p-loose sm:p-roomy">
