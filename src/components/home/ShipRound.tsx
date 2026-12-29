@@ -244,11 +244,16 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
               {count} quick rounds. Pick the screen you&apos;d ship, then see your score.
             </p>
           </div>
-          {showCopyLink && !finished && (
-            <div className="flex-shrink-0">
-              <CopyGameLink variant="outline" label="Copy link" />
-            </div>
-          )}
+          {/* A way on to the rest of the games (2026-12-29), in place of Copy
+              link: /games has its own copy-link button. */}
+          <Link
+            href="/games"
+            prefetch={false}
+            className="inline-flex min-h-11 flex-shrink-0 items-center gap-tight self-start rounded-pill border border-border-primary bg-surface-primary px-default py-tight text-base font-semibold text-text-primary transition-colors duration-200 ease-out hover:border-text-primary motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 sm:self-auto"
+          >
+            More games
+            <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </Link>
         </div>
       ) : (
         label && <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>
