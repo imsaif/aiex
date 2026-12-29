@@ -100,12 +100,14 @@ function aroundButton(r: DOMRect, base: { left: number; top: number }): Point[] 
 // since the logo line sits close under the hero button on short screens.
 // Each tag hangs below-right of its tip, so the left pair stands far enough
 // off that its tags end before the button.
+// The pair on each side sits on a diagonal, one above the button's top edge
+// and one below its bottom edge, so no arrow lands on the other's tag.
 function besideButton(r: DOMRect): Point[] {
   return [
-    { x: r.left - 150, y: r.top - 14 },
-    { x: r.right + 14, y: r.top - 14 },
-    { x: r.right + 40, y: r.top + 22 },
-    { x: r.left - 122, y: r.top + 22 },
+    { x: r.left - 150, y: r.top - 30 },
+    { x: r.right + 14, y: r.top - 30 },
+    { x: r.right + 46, y: r.top + 34 },
+    { x: r.left - 112, y: r.top + 34 },
   ];
 }
 
@@ -268,6 +270,7 @@ export function CanvasCursors() {
       hops.current.forEach((el) => {
         if (!el) return;
         setHop(el, HOME(), animate);
+        el.classList.remove('is-reviewing');
         rounds.delete(el);
         claimed.delete(el);
       });
@@ -302,6 +305,7 @@ export function CanvasCursors() {
         const home = restPts[i];
         if (!hop || !home) return;
         rounds.delete(hop);
+        hop.classList.remove('is-reviewing');
         pointTimers.push(
           window.setTimeout(() => {
             hop.classList.add('is-pointing');
@@ -314,6 +318,7 @@ export function CanvasCursors() {
         const hop = hops.current[i];
         if (!hop) return;
         rounds.delete(hop);
+        hop.classList.remove('is-reviewing');
         setHop(hop, HOME(), true);
       });
     };
@@ -337,6 +342,7 @@ export function CanvasCursors() {
         const home = restPts[i];
         if (!hop || !home) return;
         rounds.delete(hop);
+        hop.classList.remove('is-reviewing');
         pointTimers.push(
           window.setTimeout(() => setHop(hop, { x: tip.x - home.x, y: tip.y - home.y }, true), 120 + k * 160),
         );
@@ -377,6 +383,7 @@ export function CanvasCursors() {
         const rest = rests[i];
         if (!hop || !rest) return;
         rounds.delete(hop);
+        hop.classList.remove('is-reviewing');
         const to = { x: tip.x - rest.x, y: tip.y - rest.y };
         if (animate) window.setTimeout(() => setHop(hop, to, true), 300 + k * 120);
         else setHop(hop, to, false);
@@ -460,6 +467,9 @@ export function CanvasCursors() {
         if (now < r.nextAt) return;
         const next = r.todo.shift();
         if (!next) return;
+        // A follower hides its tag while it reads something away from its
+        // spot, so the tag never covers the words under the thing it checks.
+        if (!inHero) el.classList.toggle('is-reviewing', next !== HOME);
         const ms = setHop(el, next(), true);
         // Rest on each spot as if reading it; after coming home, stay a while.
         r.nextAt = now + ms + (r.todo.length ? rand(700, 1500) : rand(2500, 6000));
