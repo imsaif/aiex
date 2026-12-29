@@ -1351,11 +1351,13 @@ nav[aria-label='On this page']::-webkit-scrollbar,
   transition: transform 700ms cubic-bezier(0.22, 0.8, 0.24, 1), opacity 300ms ease-out;
 }
 
-/* While pointing at the game's notes, a follower hides its name tag. */
+/* While pointing at the game's notes, or reading something away from its
+   spot, a follower hides its name tag. */
 .cursor-hop > span:last-child {
   transition: opacity 200ms ease-out;
 }
-.cursor-hop.is-pointing > span:last-child {
+.cursor-hop.is-pointing > span:last-child,
+.cursor-hop.is-reviewing > span:last-child {
   opacity: 0;
 }
 

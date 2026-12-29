@@ -141,7 +141,9 @@ export function PatternShowcase() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  // Hover or keyboard focus inside the panel holds the cycle (WCAG 2.2.2).
+  // Keyboard focus inside the panel holds the cycle; picking a tab stops it
+  // (WCAG 2.2.2). Hover no longer holds it (2026-12-29): the card fills most
+  // of the screen, so a resting mouse froze it before it ever moved.
   const [held, setHeld] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -233,8 +235,6 @@ export function PatternShowcase() {
   return (
     <div
       ref={rootRef}
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);

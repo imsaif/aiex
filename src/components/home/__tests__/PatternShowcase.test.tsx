@@ -29,6 +29,13 @@ describe('PatternShowcase', () => {
     expect(pressed()).toBe('Explainable AI');
   });
 
+  it('keeps going while the mouse rests over the card', () => {
+    const { container } = render(<PatternShowcase />);
+    fireEvent.mouseEnter(container.firstChild as Element);
+    act(() => { jest.advanceTimersByTime(2500); });
+    expect(pressed()).toBe('Confidence Visualization');
+  });
+
   it('stops on the pattern a reader picks', () => {
     render(<PatternShowcase />);
     fireEvent.click(screen.getByRole('button', { name: 'Selective Memory' }));
