@@ -274,7 +274,9 @@ export function PatternShowcase() {
               onClick={() => pick(i)}
               className={`inline-flex min-h-11 w-full items-center gap-tight whitespace-nowrap rounded-pill border px-default text-base font-semibold transition-colors duration-200 ease-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 ${
                 i === active
-                  ? 'border-text-primary bg-text-primary text-background-primary'
+                  ? // Secondary, not a filled pill (2026-12-29): a filled navy tab
+                    // competed with the hero's "Get your skills" button.
+                    'border-text-primary bg-tint-panel text-text-primary ring-1 ring-text-primary'
                   : 'border-border-primary bg-surface-primary text-text-secondary hover:border-text-primary hover:text-text-primary'
               }`}
             >
