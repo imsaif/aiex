@@ -26,7 +26,7 @@ export function HomeSections({ onStart, headlines = [] }: { onStart: () => void;
       <div className="relative mx-auto flex max-w-6xl flex-col gap-16 px-4 py-16 sm:px-6 md:gap-32 md:py-24">
         {/* #game: an in-page anchor to the game; shared links use /game. */}
         <div id="game" className="scroll-mt-24">
-          <ShipRound />
+          <ShipRound compact />
         </div>
 
         <ExploreTiles headlines={headlines} />
