@@ -20,6 +20,13 @@
  * `.cursor-hop` element, the glide moves the outer one, so the two never
  * fight over one transform.
  *
+ * Intro (2026-12-29): once the hero sketches have finished drawing, they fade
+ * and the four hero cursors gather round the hero's "Get your skills" button
+ * (`[data-cursor-hero-cta]`), one at each corner with tags showing, and stay
+ * there like a team reviewing it. Scrolling down, the followers take over
+ * from those spots as before. Under reduced motion the sketches stay and the
+ * cursors do not gather. The visitor's own "You" cursor is untouched.
+ *
  * When the "which screen would you ship?" game reveals an answer it fires
  * `cursors:point`: the followers stop reviewing, fly to the notes it pinned
  * (`[data-cursor-point]`), the nearest free cursor to each, and point at them
@@ -39,6 +46,9 @@ const GLIDE_MS = 700;
 const STAGGER_MS = 70;
 /** Hero cursors finish drawing by about this time after load. */
 const HERO_SETTLE_MS = 4000;
+/** Hero cursors start gathering at the button this long after load: the last
+ * sketch is drawn by about 3.7s, and a short pause lets it be seen finished. */
+const HERO_GATHER_MS = 4300;
 /** At most this many cursors are on a round at once; the rest stay put. */
 const MAX_REVIEWING = 2;
 
@@ -67,6 +77,50 @@ function spots(r: DOMRect, base: DOMRect): Point[] {
     { x: left - 78, y: top + r.height * 0.62 },
     { x: left + r.width * 0.64, y: top + r.height + 10 },
   ];
+}
+
+// Four tip positions round a button (r), in the coordinates of base: one per
+// side, each tag hanging below-right of its tip, so the left pair stands well
+// off the button and nothing covers its label. A short link is treated like a
+// full-height button, so the cursors above and below it do not stack.
+function aroundButton(r: DOMRect, base: { left: number; top: number }): Point[] {
+  const pad = Math.max(0, (56 - r.height) / 2);
+  const L = r.left - base.left;
+  const T = r.top - base.top - pad;
+  const H = r.height + pad * 2;
+  return [
+    { x: L - 112, y: T - 10 },
+    { x: L + r.width + 20, y: Math.max(T - 22, r.top - base.top - 12) },
+    { x: L + r.width - 4, y: T + H + 6 },
+    { x: L - 96, y: T + H + 2 },
+  ];
+}
+
+// The hero version: two cursors each side of the button and none below it,
+// since the logo line sits close under the hero button on short screens.
+// Each tag hangs below-right of its tip, so the left pair stands far enough
+// off that its tags end before the button.
+function besideButton(r: DOMRect): Point[] {
+  return [
+    { x: r.left - 150, y: r.top - 14 },
+    { x: r.right + 14, y: r.top - 14 },
+    { x: r.right + 40, y: r.top + 22 },
+    { x: r.left - 122, y: r.top + 22 },
+  ];
+}
+
+/** For each spot in turn, the nearest cursor not yet given one, so nobody crosses the button. */
+function nearestFor(spotsList: Point[], from: (Point | null)[]): number[] {
+  const free = from.map((_, i) => i);
+  return spotsList.map((tip) => {
+    let best = 0;
+    free.forEach((i, j) => {
+      const a = from[i];
+      const b = from[free[best]];
+      if (a && b && Math.hypot(a.x - tip.x, a.y - tip.y) < Math.hypot(b.x - tip.x, b.y - tip.y)) best = j;
+    });
+    return free.splice(best, 1)[0];
+  });
 }
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
@@ -137,6 +191,7 @@ export function CanvasCursors() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let active: HTMLElement | 'hero' = 'hero';
     let heroSettled = false;
+    let heroGathered = false;
     let frame = 0;
     let timer: number | undefined;
     const rounds = new Map<HTMLElement, Round>();
@@ -272,33 +327,12 @@ export function CanvasCursors() {
       if (!cta) return;
       const r = cta.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
-      const base = box.getBoundingClientRect();
-      // Treat a short link like a full-height button, so the cursors above and
-      // below it do not stack on each other.
-      const pad = Math.max(0, (56 - r.height) / 2);
-      const L = r.left - base.left;
-      const T = r.top - base.top - pad;
-      const H = r.height + pad * 2;
-      const spotsAround: Point[] = [
-        // Tip positions; each tag hangs below-right of its tip, so the left
-        // pair stands well off the button and nothing covers its label.
-        { x: L - 112, y: T - 10 },
-        { x: L + r.width + 20, y: Math.max(T - 22, r.top - base.top - 12) },
-        { x: L + r.width - 4, y: T + H + 6 },
-        { x: L - 96, y: T + H + 2 },
-      ];
+      const spotsAround = aroundButton(r, box.getBoundingClientRect());
       stopPointing();
       pointing = true;
-      const free = NAMES.map((_, i) => i);
+      const order = nearestFor(spotsAround, restPts);
       spotsAround.forEach((tip, k) => {
-        // Nearest free cursor takes each spot, so nobody crosses the button.
-        let best = 0;
-        free.forEach((i, j) => {
-          const a = restPts[i];
-          const b = restPts[free[best]];
-          if (a && b && Math.hypot(a.x - tip.x, a.y - tip.y) < Math.hypot(b.x - tip.x, b.y - tip.y)) best = j;
-        });
-        const i = free.splice(best, 1)[0];
+        const i = order[k];
         const hop = hops.current[i];
         const home = restPts[i];
         if (!hop || !home) return;
@@ -306,6 +340,46 @@ export function CanvasCursors() {
         pointTimers.push(
           window.setTimeout(() => setHop(hop, { x: tip.x - home.x, y: tip.y - home.y }, true), 120 + k * 160),
         );
+      });
+    };
+
+    // The intro's last step: the hero sketches fade and the hero cursors
+    // gather round the hero button, then hold there (no more review rounds).
+    // Called again with animate false when the window resizes, so the
+    // cursors stay round the button wherever it moves.
+    const gatherHero = (animate = true) => {
+      if (still || (animate && heroGathered)) return;
+      const cta = hero?.querySelector<HTMLElement>('[data-cursor-hero-cta]');
+      if (!cta) return;
+      heroGathered = true;
+      hero?.querySelectorAll<HTMLElement>('.hero-sketch').forEach((sk) => {
+        sk.style.transition = 'opacity 400ms ease-out';
+        sk.style.opacity = '0';
+      });
+      // Where each hop rests with no hop of its own, in page terms: the
+      // corner of its .hero-pen, which never moves once drawn.
+      const rests = heroHops.map((el): Point | null => {
+        const pen = el?.parentElement;
+        if (!pen) return null;
+        const r = pen.getBoundingClientRect();
+        return { x: r.left, y: r.top };
+      });
+      const now = heroHops.map((el): Point | null => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left, y: r.top };
+      });
+      const spotsAround = besideButton(cta.getBoundingClientRect());
+      const order = nearestFor(spotsAround, now);
+      spotsAround.forEach((tip, k) => {
+        const i = order[k];
+        const hop = heroHops[i];
+        const rest = rests[i];
+        if (!hop || !rest) return;
+        rounds.delete(hop);
+        const to = { x: tip.x - rest.x, y: tip.y - rest.y };
+        if (animate) window.setTimeout(() => setHop(hop, to, true), 300 + k * 120);
+        else setHop(hop, to, false);
       });
     };
 
@@ -374,7 +448,7 @@ export function CanvasCursors() {
     // depends on where the reader is; the other set holds still.
     const reviewTick = () => {
       const inHero = active === 'hero';
-      if (inHero && (!heroSettled || timer !== undefined)) return; // drawing, or followers still landing
+      if (inHero && (!heroSettled || heroGathered || timer !== undefined)) return; // drawing, gathered, or followers still landing
       if (!inHero && pointing) return; // holding on the game's notes
       const set = inHero ? heroHops : hops.current;
       const now = performance.now();
@@ -433,12 +507,20 @@ export function CanvasCursors() {
     window.addEventListener('cursors:point', pointAt);
     window.addEventListener('cursors:release', release);
 
-    const settle = window.setTimeout(() => (heroSettled = true), HERO_SETTLE_MS);
+    // With motion, the hero cursors gather once drawn, and only while the hero
+    // is in view (a reader who has scrolled on keeps the followers where they
+    // are; the hero cursors then review their sketches as before). Review
+    // rounds only start after this moment, so none is mid-hop when they set off.
+    const settle = window.setTimeout(() => (heroSettled = true), still ? HERO_SETTLE_MS : HERO_GATHER_MS);
+    const gatherTimer = window.setTimeout(() => {
+      if (active === 'hero') gatherHero();
+    }, HERO_GATHER_MS);
     const hopper = still ? undefined : window.setInterval(reviewTick, 200);
 
     // The game changes height between rounds, and the window can resize.
     const ro = new ResizeObserver(() => {
       if (active !== 'hero') moveTo(spots(active.getBoundingClientRect(), box.getBoundingClientRect()));
+      else if (heroGathered) gatherHero(false);
     });
     ro.observe(root);
 
@@ -450,6 +532,7 @@ export function CanvasCursors() {
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       window.clearTimeout(settle);
+      window.clearTimeout(gatherTimer);
       window.clearInterval(hopper);
       ro.disconnect();
       showHeroPens(true);
