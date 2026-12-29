@@ -1301,6 +1301,8 @@ function DemoStartForm({
       <button
         type="button"
         onClick={onStart}
+        // The hero cursors gather round this button once their sketches are drawn (CanvasCursors).
+        data-cursor-hero-cta
         className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-accent-primary text-white dark:text-gray-900 text-base font-semibold hover:bg-accent-hover transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
       >
         Get your skills
