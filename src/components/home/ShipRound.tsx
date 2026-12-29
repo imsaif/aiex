@@ -20,6 +20,10 @@
  * hidden with opacity, so the cards keep their height when the answer
  * appears. Plain CSS transitions only: this sits on the homepage (see
  * performance.md on animation libraries).
+ *
+ * `compact` (homepage, 2026-12-29, canvas direction G2): the title, line and
+ * copy-link button share one header bar, and the round's scene is one line
+ * instead of a centred icon block. Was ~915px tall on desktop.
  */
 
 import Link from 'next/link';
@@ -82,9 +86,11 @@ type ShipRoundProps = {
   bare?: boolean;
   /** Called once when the score screen shows, with the rounds picked right. */
   onFinish?: (right: ShipRoundData[]) => void;
+  /** Homepage: header bar with the copy link, one-line scene. */
+  compact?: boolean;
 };
 
-export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, bare = false, onFinish }: ShipRoundProps) {
+export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title = 'Which screen would you ship?', surface = 'home', learnFrom = 'pattern', showCopyLink = true, bare = false, onFinish, compact = false }: ShipRoundProps) {
   const count = rounds.length <= 10 ? COUNT_WORDS[rounds.length] : String(rounds.length);
   // What a missed round links to, and what the link says.
   const learn = (r: ShipRoundData) =>
@@ -224,11 +230,30 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
   const result = !revealed ? '' : pick === round.good ? 'Good call.' : 'That one has a problem.';
 
   return (
-    <div data-cursor-stop className={`rounded-modal bg-surface-primary p-loose sm:p-roomy lg:px-roomy lg:py-12 ${bare ? '' : 'border border-border-primary shadow-card'}`}>
+    <div data-cursor-stop className={`rounded-modal bg-surface-primary p-loose sm:p-roomy lg:px-roomy ${compact ? 'lg:py-10' : 'lg:py-12'} ${bare ? '' : 'border border-border-primary shadow-card'}`}>
       {/* Says it is a game and what you get before the first round
           (2026-12-19); each round's scene is below. */}
-      {label && <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>}
-      {bare ? (
+      {compact ? (
+        <div className="mb-loose flex flex-col gap-default sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-1">
+            {label && <p className="text-sm font-medium text-text-secondary">{label}</p>}
+            <h2 className="type-h2 text-balance" style={{ color: 'var(--text-hero)' }}>
+              {title}
+            </h2>
+            <p className="type-body text-text-secondary">
+              {count} quick rounds. Pick the screen you&apos;d ship, then see your score.
+            </p>
+          </div>
+          {showCopyLink && !finished && (
+            <div className="flex-shrink-0">
+              <CopyGameLink variant="outline" label="Copy link" />
+            </div>
+          )}
+        </div>
+      ) : (
+        label && <p className="mb-tight text-center text-sm font-medium text-text-secondary">{label}</p>
+      )}
+      {compact ? null : bare ? (
         // In a dialog the round's moment is the headline, so the name steps back.
         <h2 className="mb-default text-center text-base font-semibold text-text-secondary">{title}</h2>
       ) : (
@@ -309,23 +334,26 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
         ) : (
           <>
             {/* The moment as a picture and a few words, not a paragraph (2026-12-19). */}
-            <div className="mb-roomy flex flex-col items-center gap-snug text-center" data-testid="ship-scene">
-              <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-card bg-tint-panel text-text-primary">
-                <svg width="44" height="44" viewBox="0 0 96 96" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <div
+              className={compact ? 'mb-default flex items-center gap-snug rounded-card bg-tint-panel px-default py-tight text-left' : 'mb-roomy flex flex-col items-center gap-snug text-center'}
+              data-testid="ship-scene"
+            >
+              <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-card text-text-primary ${compact ? 'h-10 w-10 bg-surface-primary' : 'h-16 w-16 bg-tint-panel'}`}>
+                <svg width={compact ? 26 : 44} height={compact ? 26 : 44} viewBox="0 0 96 96" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
                   {round.scene.icon.map((p) => (
                     <path key={p.d} d={p.d} strokeWidth={p.w} />
                   ))}
                 </svg>
               </span>
-              <p className="flex flex-col gap-1">
+              <p className={compact ? 'flex flex-wrap items-baseline gap-x-tight' : 'flex flex-col gap-1'}>
                 <span className="text-sm font-medium text-text-secondary">{round.scene.place}</span>
-                <span className={`text-balance font-bold leading-snug text-text-primary ${bare ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{round.scene.moment}</span>
+                <span className={`text-balance font-bold leading-snug text-text-primary ${bare ? 'text-2xl sm:text-3xl' : compact ? 'text-lg' : 'text-xl'}`}>{round.scene.moment}</span>
                 {bare && <span className="text-base text-text-secondary">Which one would you ship?</span>}
               </p>
             </div>
             <ShipPair round={round} pick={pick} onPick={choose} />
 
-            <div className="mt-roomy flex min-h-[2.75rem] flex-wrap items-center justify-between gap-snug">
+            <div className={`${compact ? 'mt-default' : 'mt-roomy'} flex min-h-[2.75rem] flex-wrap items-center justify-between gap-snug`}>
               <div className="flex items-center gap-snug text-sm text-text-secondary">
                 {/* Rounds already reached are buttons, so any answer can be
                     rechecked; the hit area is padded beyond the small dot. */}
@@ -408,7 +436,7 @@ export function ShipRound({ rounds = SHIP_ROUNDS, label = 'The AIUX game', title
       </div>
       {/* Below the game while playing; the score screen has its own
           Challenge a friend. /games shows one copy button for all its games. */}
-      {showCopyLink && !finished && (
+      {showCopyLink && !finished && !compact && (
         <div className="mt-loose flex justify-center border-t border-border-primary pt-loose">
           <CopyGameLink />
         </div>
