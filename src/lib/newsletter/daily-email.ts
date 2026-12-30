@@ -117,8 +117,11 @@ export interface DailyEmailInput {
   idea?: { title: string; body: string };
   /** Wrap-up panels after the stories, in order. Rendered after `idea`. */
   panels?: EmailPanel[];
-  /** Label above the cards. Defaults to "TODAY'S STORIES". */
+  /** Label above the cards. Defaults to "Today's stories". */
   storiesLabel?: string;
+  /** One-sentence summary shown above the stories: the draft's summary, which is
+   *  also the inbox preview text. Kept in step with admin edits by syncIntro(). */
+  intro?: string;
   bandSlug: string;
   bandAlt: string;
   stories: DailyEmailStory[];
@@ -179,6 +182,29 @@ export function syncBandTitle(html: string, title: string): string {
   const end = html.indexOf(TITLE_CLOSE);
   if (start === -1 || end === -1 || end < start) return html;
   return html.slice(0, start + TITLE_OPEN.length) + escapeHtml(stripIssuePrefix(title)) + html.slice(end);
+}
+
+const INTRO_OPEN = '<!--aiux:intro-->';
+const INTRO_CLOSE = '<!--/aiux:intro-->';
+
+/** The summary line above the stories. Empty text renders nothing; the caller
+ *  keeps the markers so a summary added later in the admin still appears. */
+export function renderIntro(text: string | undefined): string {
+  const t = (text ?? '').trim();
+  if (!t) return '';
+  return `<p class="aiux-ink" style="margin: 0 8px 20px; font-family: ${FONT}; font-size: 16px; line-height: 1.6; color: ${NAVY};">${escapeHtml(t)}</p>`;
+}
+
+/**
+ * Rewrite the summary line to match `summary`, for the same reason as
+ * syncBandTitle: the admin edits the summary and the HTML separately.
+ * HTML without the markers (issues before Dec 2026) is returned unchanged.
+ */
+export function syncIntro(html: string, summary: string): string {
+  const start = html.indexOf(INTRO_OPEN);
+  const end = html.indexOf(INTRO_CLOSE);
+  if (start === -1 || end === -1 || end < start) return html;
+  return html.slice(0, start + INTRO_OPEN.length) + renderIntro(summary) + html.slice(end);
 }
 
 /** Short form of a pattern name for the phone pill (whose PATTERN label is
@@ -322,7 +348,8 @@ ${emailStyleBlock(input.siteUrl)}
 <table class="aiux-tint" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${TINT}" style="background-color: ${TINT}; border-radius: 16px;">
 ${renderBand(input)}
 <tr><td class="aiux-stories" style="padding: 20px 6px 24px;">
-  <p class="aiux-sub aiux-stories-label" style="margin: 0 0 12px 8px; font-family: ${FONT}; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: ${SLATE};">${escapeHtml(input.storiesLabel ?? "TODAY'S STORIES")}</p>
+  ${INTRO_OPEN}${renderIntro(input.intro)}${INTRO_CLOSE}
+  <p class="aiux-sub aiux-stories-label" style="margin: 0 0 12px 8px; font-family: ${FONT}; font-size: 13px; font-weight: 600; color: ${SLATE};">${escapeHtml(input.storiesLabel ?? "Today's stories")}</p>
   ${stories.join('\n  ')}
   ${panels.map((p) => renderPanel(p, input.siteUrl)).join('\n  ')}
   ${input.cta ? renderCta(input.cta, input.siteUrl) : ''}

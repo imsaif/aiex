@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import DOMPurify from 'dompurify';
-import { syncBandTitle } from '@/lib/newsletter/daily-email';
+import { syncBandTitle, syncIntro } from '@/lib/newsletter/daily-email';
 import { syncBandIcon } from '@/lib/newsletter/band-icons';
 import { BandIconPicker } from './band-icon-picker';
 import { SendPanel } from './send-panel';
@@ -128,7 +128,8 @@ export default function AdminNewsletterClient({
         setActiveDraft(data);
         // The daily email's band repeats the title (the subject line), so keep the
         // two in step: a title saved earlier must already show in the band.
-        setEditedContent(syncBandTitle(data.content ?? '', data.title));
+        // Same for the summary line above the stories.
+        setEditedContent(syncIntro(syncBandTitle(data.content ?? '', data.title), data.summary ?? ''));
         setEditedTitle(data.title);
         setEditedSummary(data.summary);
       }
@@ -620,7 +621,12 @@ export default function AdminNewsletterClient({
                   />
                   <textarea
                     value={editedSummary}
-                    onChange={(e) => setEditedSummary(e.target.value)}
+                    onChange={(e) => {
+                      // The summary is also the line above the stories in the email.
+                      const summary = e.target.value;
+                      setEditedSummary(summary);
+                      setEditedContent((html) => syncIntro(html, summary));
+                    }}
                     className="mt-2 text-sm md:text-base text-text-secondary w-full border border-dashed border-border-secondary rounded px-2 py-1 focus:ring-1 focus:ring-accent-primary focus:border-accent-primary resize-none bg-transparent"
                     rows={2}
                   />
