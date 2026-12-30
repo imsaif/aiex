@@ -1712,6 +1712,7 @@ function generateHTML(
     siteUrl: SITE_URL,
     dateLabel: formatBandDate(new Date()),
     headline: data.title,
+    intro: data.summary,
     idea: { title: data.takeaway.title, body: data.takeaway.body },
     bandSlug,
     bandAlt: `${getPatternTitle(bandSlug)} pattern icon`,
@@ -1765,7 +1766,7 @@ async function getPreviousBandSlug(todayStart: Date): Promise<string | null> {
 // idea's pattern icon (the week's theme; the lead story's pattern is the
 // fallback). Then the story cards and ONE panel, This Week's Idea, with its
 // pattern pill: the weekly counterpart of Today's Idea.
-// data.summary stays out of the body: it is the email's preview text.
+// data.summary is the email's preview text and also the line above the stories.
 function generateWeeklyHTML(data: WeeklyNewsletterData, issueSlug: string, poll: PollDefinition): string {
   const ideaSlug = data.takeaway.patternSlug;
   const ideaIsReal = isValidPatternSlug(ideaSlug);
@@ -1778,7 +1779,8 @@ function generateWeeklyHTML(data: WeeklyNewsletterData, issueSlug: string, poll:
     edition: 'weekly',
     dateLabel: formatWeekLabel(new Date()),
     headline: data.title,
-    storiesLabel: "THIS WEEK'S STORIES",
+    storiesLabel: "This week's stories",
+    intro: data.summary,
     bandSlug,
     bandAlt: `${getPatternTitle(bandSlug)} pattern icon`,
     stories: toEmailStories(data.items),
