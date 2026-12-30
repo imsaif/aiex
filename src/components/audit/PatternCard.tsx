@@ -1,4 +1,5 @@
 import type { PatternResult, ContextData } from '@/types/audit';
+import BoldText from '@/components/ui/BoldText';
 import type { Example } from '@/types';
 import { getContextSpecificDescription } from '@/lib/patterns/detection-prompts';
 import { getPatternSlug } from '@/utils/pattern-links';
@@ -124,7 +125,7 @@ export function PatternCard({ pattern, context, examples = [], onImplementationC
                     {example.title}
                   </div>
                   <div className="text-xs text-text-secondary line-clamp-1">
-                    {example.description}
+                    <BoldText text={example.description} />
                   </div>
                 </div>
               </a>

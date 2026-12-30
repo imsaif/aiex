@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import OptimizedMedia from "./OptimizedMedia";
+import BoldText from "./BoldText";
 
 interface Example {
   image?: string;
@@ -68,7 +69,7 @@ export default function Carousel({ examples }: { examples: Example[] }) {
         <div className="md:col-span-3 p-6 flex flex-col">
           <div className="mb-4">
             <h3 className="font-bold text-xl mb-4 text-text-primary">{example.title}</h3>
-            <p className="text-text-secondary leading-relaxed">{example.description}</p>
+            <p className="text-text-secondary leading-relaxed"><BoldText text={example.description} /></p>
           </div>
 
           {/* Image indicators */}
