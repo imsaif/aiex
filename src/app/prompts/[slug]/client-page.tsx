@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import BoldText from '@/components/ui/BoldText';
 import Link from 'next/link';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
@@ -150,7 +151,7 @@ export default function ClientPage({ pattern, previousPattern, nextPattern }: Cl
               </div>
               <div className="p-6">
                 <p className="text-text-secondary leading-relaxed">
-                  {pattern.content.examples[0].description}
+                  <BoldText text={pattern.content.examples[0].description} />
                 </p>
               </div>
             </div>
