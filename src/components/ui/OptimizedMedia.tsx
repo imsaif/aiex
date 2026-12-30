@@ -86,8 +86,8 @@ const OptimizedMedia: React.FC<OptimizedMediaProps> = ({
     setIsLoading(false);
   };
 
-  // Check if this is claude-feedback.gif, chatgpt-feedback.gif, or bemyeyes to apply object-contain
-  const isFeedbackExample = src?.includes('claude-feedback.gif') || src?.includes('chatgpt-feedback.gif') || src?.includes('bemyeyes');
+  // Show these in full (object-contain) instead of cropping them to fill the frame
+  const isFeedbackExample = src?.includes('claude-feedback.gif') || src?.includes('chatgpt-feedback.gif') || src?.includes('bemyeyes') || src?.includes('/examples/conversational-ui/');
   const objectFitClass = isFeedbackExample ? 'object-contain' : 'object-cover';
 
   // For GIFs, prefer MP4 video (much smaller file size). Fall back to GIF if MP4 fails.

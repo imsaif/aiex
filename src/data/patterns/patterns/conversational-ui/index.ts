@@ -17,7 +17,7 @@ export const conversationalui: Pattern = {
     "chat design patterns",
     "conversational AI",
   ],
-  thumbnail: "/images/examples/slack-ai.gif",
+  thumbnail: "/images/examples/conversational-ui/slackbot-chat.gif",
   introduction: "Conversational UI is a design pattern where users interact with AI through natural language (text or voice) instead of traditional menus, forms, and buttons. Rather than learning a product's interface, users simply describe what they need and the AI interprets their intent.\n\nConversational interfaces come in many forms: text-based chatbots like ChatGPT and Claude, voice assistants like Siri and Alexa, embedded AI assistants like Slack AI and Microsoft Copilot, and hybrid interfaces that combine chat with traditional UI elements.",
   datePublished: "2024-01-15",
   dateModified: "2026-12-30",
@@ -31,37 +31,37 @@ export const conversationalui: Pattern = {
       {
         title: "ChatGPT",
         description: "OpenAI's ChatGPT made the multi-turn chat the default way to use AI. Since October 2026, its answers can mix text with charts, diagrams, buttons, and forms that people use inside the reply. **Why it works:** ChatGPT picks the format to fit the question, so a simple question still gets plain text while a complex one gets something to explore. Follow-ups build on earlier turns, and the visuals stay in the conversation instead of opening a separate tool.",
-        image: "/images/examples/chatgpt-feedback.gif",
+        image: "/images/examples/conversational-ui/chatgpt-interactive-answer.gif",
         altText: "ChatGPT conversational interface with multi-turn dialogue"
       },
       {
         title: "Claude",
         description: "Anthropic's Claude keeps a quiet, text-first chat and adds interface only when it helps. It can ask a question with options to click or tap, and on web and desktop it can draw interactive charts and diagrams inside its replies. **Why it works:** Asking before answering beats guessing when a request is unclear, and tapping an option is faster than typing one. People can still type their own answer, so the options never box them in.",
-        image: "/images/examples/claudeclarifying.gif",
-        altText: "Claude AI conversational interface with a follow-up question"
+        image: "/images/examples/conversational-ui/claude-inline-visual.gif",
+        altText: "Claude chat with an interactive periodic table inside the reply"
       },
       {
         title: "Slack AI (Slackbot)",
         description: "Slackbot was rebuilt in January 2026 as Slack's personal AI agent. People on supported plans ask it in plain language to find answers, summarize discussions, draft content, or organize their work. **Why it works:** It lives where the team already talks, so there is nothing new to install. Answers draw on the conversations, files, and channels that person can already see, which means less explaining up front and no access to anything they couldn't open themselves.",
-        image: "/images/examples/slack-ai.gif",
+        image: "/images/examples/conversational-ui/slackbot-chat.gif",
         altText: "Slack AI feature inside a Slack workspace"
       },
       {
         title: "Microsoft Copilot",
         description: "Microsoft Copilot brings chat into Word, Excel, PowerPoint, Outlook, and Teams. In the May 2026 redesign, the prompt box grows as people type and controls appear when the prompt calls for them. In Word, Excel, and PowerPoint, chat sits in a side panel or starts from a paragraph, cell, or slide. **Why it works:** The conversation stays next to the work and already has the open file as context. Copilot can change the document directly, and people can keep, discard, or refine what it drafts.",
-        image: "/images/examples/microsoft-copilot.gif",
+        image: "/images/examples/conversational-ui/copilot-excel.gif",
         altText: "Microsoft Copilot chat panel beside an Excel workbook"
       },
       {
         title: "Gemini Live",
         description: "Gemini Live is Google's spoken conversation mode in the Gemini mobile app. People talk naturally, interrupt mid-answer, and share their camera or screen so Gemini can see what they mean. It can also work on several requests during the chat and finish them after the conversation ends. **Why it works:** Interrupting feels like normal conversation, and showing something is often easier than describing it. Captions and transcripts give a spoken exchange a written record, and Gemini is designed to ask before actions like sending an email.",
-        image: "/images/examples/geminivoicemode.gif",
+        image: "/images/examples/conversational-ui/gemini-live.gif",
         altText: "Google Gemini voice conversational interface"
       },
       {
         title: "Siri",
         description: "Apple rebuilt Siri in iOS 27 (September 2026). On iPhone 15 Pro and later, in supported languages and regions, people can speak or type, ask follow-up questions, and return to past conversations in a new Siri app. **Why it works:** Siri can use what's on the screen and personal context such as messages, mail, and photos, so requests can be short. It also takes action inside apps, and brief answers appear in the Dynamic Island, so they take up little of the screen.",
-        image: "/images/examples/siri-conversation.gif",
+        image: "/images/examples/conversational-ui/siri-ios-27.webp",
         altText: "Siri voice assistant conversational interface on iOS"
       }
     ],
