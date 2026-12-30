@@ -1,5 +1,6 @@
 {
   "buildCommand": "prisma generate && next build",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)docs' ':(exclude).claude' ':(exclude).github' ':(exclude)tests' ':(exclude)e2e' ':(exclude,glob)**/__tests__/**' ':(exclude,glob)**/*.test.*' ':(exclude,glob)**/*.spec.*' ':(exclude,glob)*.md'",
   "functions": {
     "src/app/api/cron/generate-newsletter/route.ts": {
       "maxDuration": 60
