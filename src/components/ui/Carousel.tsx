@@ -2,12 +2,15 @@
 import { useState } from "react";
 import OptimizedMedia from "./OptimizedMedia";
 import BoldText from "./BoldText";
+import ImageCredit from "./ImageCredit";
 
 interface Example {
   image?: string;
   title: string;
   description: string;
   altText?: string;
+  imageCredit?: string;
+  url?: string;
 }
 
 export default function Carousel({ examples }: { examples: Example[] }) {
@@ -93,6 +96,7 @@ export default function Carousel({ examples }: { examples: Example[] }) {
           {example.altText && (
             <div className="text-right text-xs text-text-tertiary mt-4 italic">{example.altText}</div>
           )}
+          <ImageCredit credit={example.imageCredit} url={example.url} className="text-right mt-2" />
         </div>
       </div>
     </div>

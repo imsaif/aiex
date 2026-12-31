@@ -2,6 +2,7 @@
 
 import { useEffect, useCallback } from 'react';
 import BoldText from '@/components/ui/BoldText';
+import ImageCredit from '@/components/ui/ImageCredit';
 import { XMarkIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 import { CheckCircleIcon, ExclamationTriangleIcon, XCircleIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
@@ -192,6 +193,7 @@ export function PatternModal({ isOpen, onClose, pattern }: PatternModalProps) {
                           <div className="text-xs text-text-secondary line-clamp-2 mt-1">
                             <BoldText text={example.description} />
                           </div>
+                          <ImageCredit credit={example.imageCredit} url={example.url} className="mt-1" />
                         </div>
                       </div>
                     ))}

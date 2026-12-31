@@ -9,6 +9,18 @@ jest.mock('../OptimizedMedia', () => ({
 
 const example = (description: string) => [{ title: 'Demo', image: '/demo.png', description }];
 
+describe('Carousel image credit', () => {
+  it('links the credit to its source and shows nothing without one', () => {
+    const [slide] = example('Text');
+    const { rerender } = render(
+      <Carousel examples={[{ ...slide, imageCredit: 'Someone, CC BY 4.0', url: 'https://example.com/source' }]} />
+    );
+    expect(screen.getByRole('link', { name: 'Someone, CC BY 4.0' })).toHaveAttribute('href', 'https://example.com/source');
+    rerender(<Carousel examples={[{ ...slide, url: 'https://example.com/source' }]} />);
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+});
+
 describe('Carousel descriptions', () => {
   it('renders **phrases** as bold text without the asterisks', () => {
     const { container } = render(
