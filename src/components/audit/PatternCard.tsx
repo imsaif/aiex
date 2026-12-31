@@ -1,5 +1,6 @@
 import type { PatternResult, ContextData } from '@/types/audit';
 import BoldText from '@/components/ui/BoldText';
+import ImageCredit from '@/components/ui/ImageCredit';
 import type { Example } from '@/types';
 import { getContextSpecificDescription } from '@/lib/patterns/detection-prompts';
 import { getPatternSlug } from '@/utils/pattern-links';
@@ -127,6 +128,7 @@ export function PatternCard({ pattern, context, examples = [], onImplementationC
                   <div className="text-xs text-text-secondary line-clamp-1">
                     <BoldText text={example.description} />
                   </div>
+                  <ImageCredit credit={example.imageCredit} className="mt-1" />
                 </div>
               </a>
             ))}

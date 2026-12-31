@@ -87,7 +87,7 @@ const OptimizedMedia: React.FC<OptimizedMediaProps> = ({
   };
 
   // Show these in full (object-contain) instead of cropping them to fill the frame
-  const isFeedbackExample = src?.includes('claude-feedback.gif') || src?.includes('chatgpt-feedback.gif') || src?.includes('bemyeyes') || src?.includes('/examples/conversational-ui/');
+  const isFeedbackExample = src?.includes('claude-feedback.gif') || src?.includes('chatgpt-feedback.gif') || src?.includes('bemyeyes') || src?.includes('/examples/conversational-ui/') || src?.includes('/examples/confidence-visualization/') || src?.includes('/examples/gptzero-');
   const objectFitClass = isFeedbackExample ? 'object-contain' : 'object-cover';
 
   // For GIFs, prefer MP4 video (much smaller file size). Fall back to GIF if MP4 fails.
@@ -120,7 +120,7 @@ const OptimizedMedia: React.FC<OptimizedMediaProps> = ({
       src={src || '/placeholder-image.png'}
       alt={alt}
       {...(fill ? { fill: true, sizes: sizes || '100vw' } : { width, height })}
-      className={`${objectFitClass} ${fill ? 'absolute inset-0' : ''}`}
+      className={`${objectFitClass} ${isFeedbackExample ? 'w-full h-full' : ''} ${fill ? 'absolute inset-0' : ''}`}
       onLoad={handleLoadComplete}
       onError={handleLoadError}
       onClick={onClick}
